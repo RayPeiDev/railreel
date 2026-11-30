@@ -188,12 +188,9 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 .sw[aria-checked=true]{background:#3cc8ff;border-color:#3cc8ff}
 .sw[aria-checked=true] i{transform:translateX(28px)}
 .coinBox{display:flex;align-items:center;gap:8px;font:800 20px/1 Rajdhani,system-ui,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.cn{width:22px;height:22px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle closest-side,#ffd24a 66%,#ffe58a 67% 76%,#ffd24a 77% 90%,#b8801a 91%);box-shadow:0 1px 0 #8a5a10;position:relative} /* コイン：プレビューのB（立体フチ）＝細いふち＋金色＋内側の明るい輪（間に金色のすき間）＋下に少しはみ出す影の厚み＋左上のツヤ。大きさが変わっても比率が保たれるよう、ふちと輪はグラデーションで描く。リザルトだけは下の #ovCoin .cn で別デザイン */
+.cn{width:22px;height:22px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle closest-side,#ffd24a 66%,#ffe58a 67% 76%,#ffd24a 77% 90%,#b8801a 91%);box-shadow:0 1px 0 #8a5a10;position:relative} /* コイン：プレビューのB（立体フチ）＝細いふち＋金色＋内側の明るい輪（間に金色のすき間）＋下に少しはみ出す影の厚み＋左上のツヤ。大きさが変わっても比率が保たれるよう、ふちと輪はグラデーションで描く。リザルトのコインの山（drawCoin2D）だけは別デザイン（ハイライト）。右上のコイン欄は他の画面と同じこのデザイン */
 .cn::after{content:'';position:absolute;left:16%;top:16%;width:68%;height:68%;border-radius:50%;box-sizing:border-box;border:1.6px solid transparent;border-top-color:#fffbe6;transform:rotate(-45deg)} /* ツヤ：線（弧） */
 .cn::before{content:'';position:absolute;left:calc(47.6% - .8px);top:calc(13.1% - .8px);width:1.6px;height:1.6px;border-radius:50%;background:#fffbe6} /* ツヤ：点（弧の先の少し外側） */
-#ovCoin .cn::before{display:none}
-#ovCoin .cn::after{left:14.4%;top:14.4%;width:71.2%;height:71.2%;border:0;transform:none;background:conic-gradient(from 290deg,#fff3b0 0 60deg,transparent 0);-webkit-mask:radial-gradient(circle closest-side,transparent 82%,#000 84%);mask:radial-gradient(circle closest-side,transparent 82%,#000 84%)} /* プレビューAのツヤ：半径26・200°〜260°・太さ5（コインの山と同じ） */
-#ovCoin .cn{background:radial-gradient(circle closest-side,#ffd24a 82%,#b8801a 83%);box-shadow:none} /* リザルト：プレビューのA（ハイライト）＝太めのふち＋金色＋左上のツヤ（輪も影もなし）。コインの山の演出（drawCoin2D）も同じデザイン */
 #coinHome{position:absolute;right:18px;top:calc(14px + env(safe-area-inset-top,0px));z-index:1}
 #shopRow{flex:1;display:flex;align-items:center;gap:14px;padding:0 24px calc(24px + env(safe-area-inset-bottom,0px));overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .tc{flex:0 0 auto;scroll-snap-align:center;width:clamp(150px,40vw,180px);height:clamp(320px,66vh,460px);box-sizing:border-box;padding:18px 14px 16px;border-radius:16px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;text-align:center}
