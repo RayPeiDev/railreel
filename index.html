@@ -146,10 +146,14 @@ body.test.play #skip{display:block} /* テストモード中のプレイ画面�
 .chr.ok{border-color:#ffd24a;background:rgba(255,210,74,.12);box-shadow:0 0 16px rgba(255,210,74,.25)}.chr.done{opacity:.45}
 .chr .tx{flex:1;text-align:left}.chr .nm{font:800 17px/1.25 Rajdhani,system-ui,sans-serif}.chr .pg{margin-top:6px;font:600 13px/1 Rajdhani,system-ui,sans-serif;opacity:.75}
 .chr .rw{display:flex;align-items:center;gap:4px;font:800 18px/1 Rajdhani,system-ui,sans-serif;color:#ffd24a;white-space:nowrap}
-.chr .rw .cn{width:18px;height:18px;border-width:2px;box-shadow:inset 0 0 0 2px #ffe58a}
+.chr .rw .cn{width:18px;height:18px;border-width:2px;box-shadow:inset 0 0 0 2px #ffe58a,0 1.5px 0 #8a5a10}
+.chr.lock .rw{filter:grayscale(1);opacity:.7} /* まだ取れない（未クリア）時は、金額とコインを灰色に */
 #chTix{transition:transform .1s}
 #chFx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 #chFx .chc{position:absolute;left:0;top:0;width:20px;height:20px;will-change:transform}
+#chFx .chc i{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;box-sizing:border-box;will-change:transform}
+#chFx .chRim{background:#8a5a10} /* 受け取りで飛ぶコインの厚み：顔の後ろに、少し横にずらした暗い円を重ねる（回転で向きが入れ替わる） */
+#chFx .chFace{box-shadow:inset 0 0 0 3px #ffe58a}
 #chFx .chp{position:absolute;font:900 26px/1 Rajdhani,system-ui,sans-serif;color:#ffd24a;text-shadow:0 2px 8px rgba(0,0,0,.8);transform:translate(-50%,0);animation:chPlus 1s ease-out forwards}
 @keyframes chPlus{0%{opacity:0;margin-top:0}15%{opacity:1}100%{opacity:0;margin-top:-56px}}
 .chr button{padding:10px 18px;border:none;border-radius:999px;background:linear-gradient(145deg,#ffb347,#ff5e7a);color:#fff;font:800 15px/1 Rajdhani,system-ui,sans-serif;cursor:pointer}
@@ -184,7 +188,9 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 .sw[aria-checked=true]{background:#3cc8ff;border-color:#3cc8ff}
 .sw[aria-checked=true] i{transform:translateX(28px)}
 .coinBox{display:flex;align-items:center;gap:8px;font:800 20px/1 Rajdhani,system-ui,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.cn{width:22px;height:22px;border-radius:50%;box-sizing:border-box;background:#ffd24a;border:3px solid #b8801a;box-shadow:inset 0 0 0 3px #ffe58a}
+.cn{width:22px;height:22px;border-radius:50%;box-sizing:border-box;background:#ffd24a;border:3px solid #b8801a;box-shadow:inset 0 0 0 3px #ffe58a,0 2px 0 #8a5a10;position:relative} /* コイン：立体フチ（下の影で厚み＋内側の明るい輪＋左上のツヤ）。リザルトだけは下の #ovCoin .cn で別デザイン */
+.cn::after{content:'';position:absolute;left:24%;top:24%;width:52%;height:52%;border-radius:50%;border:1.5px solid transparent;border-top-color:#fff7d0;transform:rotate(-45deg)}
+#ovCoin .cn{box-shadow:none} /* リザルト：ハイライト（影も内側の輪もなし。ふち＋金色＋左上のツヤ）。コインの山の演出（drawCoin2D）も同じデザイン */
 #coinHome{position:absolute;right:18px;top:calc(14px + env(safe-area-inset-top,0px));z-index:1}
 #shopRow{flex:1;display:flex;align-items:center;gap:14px;padding:0 24px calc(24px + env(safe-area-inset-bottom,0px));overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .tc{flex:0 0 auto;scroll-snap-align:center;width:clamp(150px,40vw,180px);height:clamp(320px,66vh,460px);box-sizing:border-box;padding:18px 14px 16px;border-radius:16px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -232,7 +238,7 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 #gacha.rdy .gcBtns{opacity:1;pointer-events:auto;transition:opacity .3s}
 .gcb{padding:13px 26px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:700 17px/1 Rajdhani,system-ui,sans-serif;letter-spacing:1px;cursor:pointer;display:flex;align-items:center;gap:6px}
 .gcb.buy{border:none;background:linear-gradient(145deg,#ffb347,#ff5e7a)}.gcb.off{opacity:.45}
-.gcb .cn{width:16px;height:16px;border-width:2px;box-shadow:inset 0 0 0 2px #ffe58a}
+.gcb .cn{width:16px;height:16px;border-width:2px;box-shadow:inset 0 0 0 2px #ffe58a,0 1.5px 0 #8a5a10}
 #shopRow.up .tc .lv{gap:3px;flex-wrap:wrap}#shopRow.up .tc .lv i{width:12px}
 #shopRow.up .tc button{grid-column:3;grid-row:1/4;width:auto;min-width:72px;padding:12px 14px}
 .tc.eq{border-color:#ffb347;box-shadow:0 0 22px rgba(255,179,71,.35)}
@@ -245,7 +251,7 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 .tc button{width:100%;padding:12px 0;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:700 14px/1 Rajdhani,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .tc button.buy{border:none;background:linear-gradient(145deg,#ffb347,#ff5e7a)}
 .tc button.off{opacity:.45}
-.tc button .cn{width:16px;height:16px;border-width:2px;box-shadow:inset 0 0 0 2px #ffe58a}
+.tc button .cn{width:16px;height:16px;border-width:2px;box-shadow:inset 0 0 0 2px #ffe58a,0 1.5px 0 #8a5a10}
 </style></head><body>
 <div id="game"></div>
 <div id="hud"><div id="hp"></div><div id="tcHud"></div><div id="eb"><div id="stg"></div><div id="ebb"><div id="ebf"></div></div></div><div id="combo"></div><div id="msg"></div></div>
@@ -1595,7 +1601,7 @@ function renderCh(){
   const S=chS(),o=st=>st===1?0:st===0?1:2; // クリア（未受け取り）→未クリア→受け取り済み
   const rows=CHALL.map((c,i)=>({c,i,st:save.ch[c.id]||0})).sort((a,b)=>o(a.st)-o(b.st)||a.i-b.i);
   if(!chFly)chSetCoin(save.coins); // 飛んでいる最中は、コインが着くたびに数字を増やすので触らない
-  chList.innerHTML=rows.map(({c,st})=>'<div class="chr'+(st===1?' ok':st===2?' done':'')+'"><div class="tx"><div class="nm">'+c.nm+'</div>'+(st===0?'<div class="pg">'+c.pg(S)+'</div>':'')+'</div><div class="rw"><i class="cn"></i>×'+c.rw+'</div>'+(st===1?'<button type="button" data-id="'+c.id+'">Claim</button>':st===2?'<em style="font-style:normal;opacity:.8">Claimed</em>':'')+'</div>').join('');
+  chList.innerHTML=rows.map(({c,st})=>'<div class="chr'+(st===1?' ok':st===2?' done':' lock')+'"><div class="tx"><div class="nm">'+c.nm+'</div>'+(st===0?'<div class="pg">'+c.pg(S)+'</div>':'')+'</div><div class="rw"><i class="cn"></i>×'+c.rw+'</div>'+(st===1?'<button type="button" data-id="'+c.id+'">Claim</button>':st===2?'<em style="font-style:normal;opacity:.8">Claimed</em>':'')+'</div>').join('');
 }
 document.getElementById('chBtn').addEventListener('pointerup',()=>{renderCh();chEl.style.display='flex';chList.scrollTop=0;});
 document.getElementById('chBack').addEventListener('pointerup',()=>{chEl.style.display='none';});
@@ -1612,9 +1618,9 @@ function chCoinFly(btn,rw){
   const pl=document.createElement('div');pl.className='chp';pl.textContent='+'+rw;pl.style.left=sx+'px';pl.style.top=(sy-40)+'px';chFx.appendChild(pl);setTimeout(()=>pl.remove(),1000);
   const n=clamp(Math.round(rw/50),8,26),cs=[];
   for(let i=0;i<n;i++){ // 枚数は報酬額に比例。着いた時に増える額の合計がちょうど報酬額になるよう按分する
-    const el=document.createElement('i');el.className='cn chc';chFx.appendChild(el);
+    const el=document.createElement('i');el.className='chc';el.innerHTML='<i class="chRim"></i><i class="cn chFace"></i>';chFx.appendChild(el);
     const a=rnd(0,6.283),sp=rnd(80,260);
-    cs.push({el,x:sx,y:sy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rnd(100,240),t:0,fd:0.3+i*0.02+rnd(0,0.12),ph:0,ft:0,fx:0,fy:0,sp:rnd(0,6.283),sr:rnd(8,14),add:Math.round(rw*(i+1)/n)-Math.round(rw*i/n)});
+    cs.push({el,rim:el.firstChild,face:el.lastChild,x:sx,y:sy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rnd(100,240),t:0,fd:0.3+i*0.02+rnd(0,0.12),ph:0,ft:0,fx:0,fy:0,sp:rnd(0,6.283),sr:rnd(8,14),add:Math.round(rw*(i+1)/n)-Math.round(rw*i/n)});
   }
   chFly+=n;let last=performance.now(),pulseT=0,lastSnd=0;
   const step=now=>{
@@ -1638,7 +1644,7 @@ function chCoinFly(btn,rw){
           continue;
         }
       }
-      live++;c.el.style.transform='translate('+(c.x-10)+'px,'+(c.y-10)+'px) scaleX('+Math.max(0.2,Math.abs(Math.cos(c.sp)))+')';
+      live++;c.el.style.transform='translate('+(c.x-10)+'px,'+(c.y-10)+'px)';const cv=Math.cos(c.sp),cx=Math.max(0.2,Math.abs(cv));c.face.style.transform='scaleX('+cx+')';c.rim.style.transform='translateX('+(cv<0?-3:3)+'px) scaleX('+cx+')'; // 厚み：回転の向きに合わせて、暗い円を3pxずらす
     }
     if(live)requestAnimationFrame(step);else if(!chFly)chSetCoin(save.coins);
   };
@@ -1762,12 +1768,11 @@ function coinArrive(C){
   if(C.arr>=C.total){setOvCoin(save.coins);C.phase='hold';C.ht=C.t;}
 }
 function star4(c,x,y,s){c.beginPath();c.moveTo(x,y-s);c.quadraticCurveTo(x,y,x+s,y);c.quadraticCurveTo(x,y,x,y+s);c.quadraticCurveTo(x,y,x-s,y);c.quadraticCurveTo(x,y,x,y-s);c.fill();}
-function drawCoin2D(c,r,spin,tw){ // 縦軸まわりに回転する金貨（厚みつき）＋時々キラッと光る
+function drawCoin2D(c,r,spin,tw){ // リザルトの金貨：ハイライト（ふち＋金色＋左上のツヤ。縦軸まわりに回転）＋時々キラッと光る。山のように大量に描くので、図形は少なく
   const cs=Math.cos(spin),sx=Math.max(0.14,Math.abs(cs)),sg=cs<0?-1:1;
-  c.fillStyle='#a8731a';c.beginPath();c.ellipse(r*0.13*sg,0,r*sx,r,0,0,7);c.fill(); // 厚み
-  c.fillStyle='#ffd24a';c.beginPath();c.ellipse(0,0,r*sx,r,0,0,7);c.fill();
-  c.strokeStyle='#d99a22';c.lineWidth=Math.max(1,r*0.12);c.stroke();
-  if(sx>0.35){c.save();c.scale(sx,1);c.lineWidth=Math.max(1,r*0.09);c.beginPath();c.arc(0,0,r*0.62,0,7);c.stroke();c.fillStyle='#d99a22';c.fillRect(-r*0.08,-r*0.3,r*0.16,r*0.6);c.restore();}
+  c.fillStyle='#b8801a';c.beginPath();c.ellipse(0,0,r*sx,r,0,0,7);c.fill();
+  c.fillStyle='#ffd24a';c.beginPath();c.ellipse(0,0,r*sx*0.825,r*0.825,0,0,7);c.fill();
+  if(sx>0.35){c.save();c.scale(sx,1);c.strokeStyle='#fff3b0';c.lineWidth=Math.max(1,r*0.125);c.lineCap='round';c.beginPath();c.arc(0,0,r*0.65,3.49,4.54);c.stroke();c.restore();}
   const a=Math.pow(Math.max(0,Math.sin(tw)),10);
   if(a>0.04){c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,255,225,'+a+')';star4(c,-r*0.25*sg,-r*0.3,r*(0.9+2.2*a));c.beginPath();c.arc(-r*0.25*sg,-r*0.3,r*0.4*a,0,7);c.fill();c.globalCompositeOperation='source-over';}
 }
