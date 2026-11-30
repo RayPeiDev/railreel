@@ -129,7 +129,7 @@ body.test.play #skip{display:block} /* テストモード中のプレイ画面�
 #shop{position:fixed;inset:0;display:none;flex-direction:column;z-index:25;color:#fff;font-family:Rajdhani,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 38%,#1c2750 0%,#0b1020 55%,#070a12 100%)}
 #shopTop{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 0}
 #shopTop .pill{margin:0;padding:10px 22px;font-size:15px}
-#shopTabs{display:flex;justify-content:center;gap:8px;padding:14px 18px 0}#shopTabs button{flex:0 1 160px;padding:11px 0;border-radius:999px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff;font:800 15px/1 Rajdhani,system-ui,sans-serif;letter-spacing:1px;cursor:pointer}#shopTabs button.on{border-color:transparent;background:linear-gradient(145deg,#ffb347,#ff5e7a)}
+#shopTabs{display:flex;justify-content:center;gap:8px;padding:14px 18px 6px}#shopTabs button{flex:0 1 160px;padding:11px 0;border-radius:999px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff;font:800 15px/1 Rajdhani,system-ui,sans-serif;letter-spacing:1px;cursor:pointer}#shopTabs button.on{border-color:transparent;background:linear-gradient(145deg,#ffb347,#ff5e7a)}
 .tc .lv{margin-top:12px;display:flex;gap:4px}.tc .lv i{width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)}.tc .lv i.on{background:#ffb347}
 #set{position:fixed;inset:0;display:none;flex-direction:column;z-index:25;color:#fff;font-family:Rajdhani,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 38%,#1c2750 0%,#0b1020 55%,#070a12 100%)}
 #setTop{display:flex;align-items:center;gap:16px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 0}
@@ -189,7 +189,7 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 #shopRow{flex:1;display:flex;align-items:center;gap:14px;padding:0 24px calc(24px + env(safe-area-inset-bottom,0px));overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .tc{flex:0 0 auto;scroll-snap-align:center;width:clamp(150px,40vw,180px);height:clamp(320px,66vh,460px);box-sizing:border-box;padding:18px 14px 16px;border-radius:16px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;text-align:center}
 /* Upgradesタブ：スマホで全項目が見えるよう、縦並びの横長カード（左：アイコン／中：名前・説明／右：ボタン）にして、はみ出す分だけ縦スクロール */
-#shopRow.up{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;min-height:0;padding:6px 14px calc(20px + env(safe-area-inset-bottom,0px));overflow-x:hidden;overflow-y:auto;touch-action:pan-y;scroll-snap-type:none}
+#shopRow.up{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;min-height:0;padding:0 14px calc(20px + env(safe-area-inset-bottom,0px));overflow-x:hidden;overflow-y:auto;touch-action:pan-y;scroll-snap-type:none}
 #shopRow.up .tc{flex:none;width:auto;height:auto;display:grid;grid-template-columns:56px 1fr auto;column-gap:12px;align-items:center;text-align:left;padding:10px 12px}
 #shopRow.up .tc svg{grid-column:1;grid-row:1/4;width:44px;height:44px;margin:0;justify-self:center}
 #shopRow.up .tc b{grid-column:2;grid-row:1;margin:0;font-size:17px}
@@ -198,10 +198,10 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 #shopRow.up .tc .sp{display:none}
 /* 宝箱ガチャ：スキンタブの一番上のカードと、引く時の演出画面 */
 #shopRow.up .tc canvas.ship{grid-column:1;grid-row:1/4;width:56px;height:56px;margin:0;justify-self:center}
-#shopRow.up .tc.gc{grid-template-columns:96px 1fr auto;border-color:#ffd24a;box-shadow:0 0 22px rgba(255,210,74,.3);padding:12px}
+#shopRow.up .tc.gc{grid-template-columns:96px 1fr auto;border-color:#ffd24a;box-shadow:0 0 22px rgba(255,210,74,.3);padding:12px;position:sticky;top:0;z-index:5;background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07)),#121a33} /* スクロールしても宝箱は常に上部に固定（下を通るカードが透けないよう不透明な背景） */
 #shopRow.up .tc.gc svg{width:92px;height:auto;margin:0}
-#shopRow .tc svg.gcIcon{stroke:none;animation:gcIdle 2.4s ease-in-out infinite;transform-origin:50% 90%}
-@keyframes gcIdle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
+#shopRow .tc svg.gcIcon{stroke:none;animation:gcIdle 2.4s ease-in-out infinite;transform-origin:50% 84%} /* 揺れの軸＝2つの車輪の真ん中（x=170,車軸y=182） */
+@keyframes gcIdle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 #gacha{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:40;color:#fff;font-family:Rajdhani,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 42%,#1c2750 0%,#0b1020 60%,#070a12 100%)}
 #gcScene{width:min(94vw,440px)}#gcScene svg{display:block;width:100%;height:auto;overflow:visible}
 #gcFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
@@ -1129,7 +1129,7 @@ const TURRETS=[
   {id:'firework',name:'Fireworks',desc:'While stuck, sparks run along the rope like a fuse. When they reach the enemy, a fixed-power firework goes off and deals damage (no knockback).',price:5000,icon:IC.firework},
   {id:'bomb',name:'Bomb',desc:'Explodes when it sticks, dealing fixed damage.',price:5000,icon:IC.bomb},
   {id:'frost',name:'Frost',desc:'The harpoon tip is an icicle. An enemy it sticks into freezes over. The next time a frozen enemy hits a wall, the ice shatters and that hit deals double damage.',price:6000,icon:IC.frost},
-  {id:'jackpot',name:'Slot Machine',desc:'The barrel is a slot-machine reel strip. Jackpot chance is doubled.',fx:'Jackpot chance ×2',price:7000},
+  {id:'jackpot',name:'Slot Machine',desc:'The barrel is a slot-machine reel strip. Jackpot chance is tripled.',fx:'Jackpot chance ×3',price:7000},
   {id:'teleport',name:'Teleport',desc:'Wheels are portals and the muzzle is a warp ring. You start with one Dodge.',fx:'Start with 1 Dodge',price:5000},
   {id:'turbo',name:'Turbo',desc:'Swept wings and speed stripes. The ship starts 20% faster.',fx:'Move speed +20%',price:4000},
   {id:'guard',name:'Guard',desc:'Hexagon armor and bumpers. You start with two shield layers.',fx:'Start with 2 shields',price:5000},
@@ -2558,7 +2558,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(!this.pickOn||save.tix<=0||performance.now()-this.upgAt<300)return;
     save.tix--;save.chp.tu=(save.chp.tu||0)+1;persist();chkCh(this);this.rerolls+=TK_REROLL;this.updRr();sfx(700,1500,0.15,0.3,'triangle');
   }
-  jpP(){return TEST_MODE&&/[?&]jackpot/.test(TEST_URL)?0.5:JP_P*(this.eq()==='jackpot'?2:1);} // テスト用：URLに?jackpotを付けると、確率が50%になる
+  jpP(){return TEST_MODE&&/[?&]jackpot/.test(TEST_URL)?0.5:JP_P*(this.eq()==='jackpot'?3:1);} // テスト用：URLに?jackpotを付けると、確率が50%になる
   jpEnd(){upgEl.classList.remove('jp','jp2');const c=document.getElementById('upgFx');if(c)c.innerHTML='';this.jpN=0;}
   jackpot(){save.chp.jp=(save.chp.jp||0)+1;this.runJp=(this.runJp||0)+1;chkCh(this); // ジャックポット：選んだあとも画面を閉じず、背景が金色になって、新しい三択でもう一度選べる。もう一度選んだあとも、また抽選する（続けて当たるほど豪華）
     const n=this.jpN=(this.jpN||0)+1,big=n>=2;
