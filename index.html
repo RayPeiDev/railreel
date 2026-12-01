@@ -215,6 +215,7 @@ body.play.rally #ralExit{display:block}
 #rrS{font:700 18px/1.3 Rajdhani,system-ui,sans-serif;letter-spacing:2px;color:rgba(255,255,255,.75)}
 #rrN{display:none;font:400 30px/1 Bungee,Rajdhani,system-ui,sans-serif;font-style:italic;color:#ffd24a;animation:ralp .5s ease-in-out infinite}
 #rrRow{display:flex;gap:16px;margin-top:10px}
+.shr{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px;max-width:300px}.shr button{padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:700 12px/1 Rajdhani,system-ui,sans-serif;letter-spacing:.5px;cursor:pointer;text-shadow:none}.shr button:active{background:rgba(255,255,255,.28)}
 #fsHintX{flex:0 0 auto;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:rgba(255,255,255,.7);font:400 22px/1 system-ui,sans-serif;cursor:pointer}
 #fsBtn .x{display:none}
 body.isfs #fsBtn .e{display:none}
@@ -385,9 +386,9 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 <div id="fb">FIRE</div>
 <button id="skip" type="button">Skip ▶▶</button><button id="tutSkip" type="button">Skip ▶▶</button>
 <div id="pauseDim">PAUSED<div id="pauseRow"><button id="pauseResume" class="pbtn" type="button" aria-label="Resume"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button><button id="pauseEnd" class="pbtn" type="button" aria-label="End run"><svg viewBox="0 0 24 24"><rect x="4.8" y="3.5" width="2.4" height="17.5" rx="1.2"/><path d="M7 4.6h11.6l-3.1 4.4 3.1 4.4H7z"/></svg></button></div></div><button id="pauseBtn" type="button" aria-label="Pause"><svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg></button><button id="fsBtn" type="button" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><g class="e"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></g><g class="x"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></g></svg></button><div id="fsHint" role="status"><span id="fsHintTx"></span><button id="fsHintX" type="button" aria-label="Close">×</button></div>
-<div id="ralRes"><div id="rrT">RALLY OVER</div><canvas id="rrM" width="320" height="320"></canvas><div id="rrE"></div><div id="rrD"></div><div id="rrS"></div><div id="rrN">NEW BEST!</div><div id="rrRow"><button id="rrRetry" class="pill" type="button">Retry</button><button id="rrHome" class="pill" type="button">Home</button></div></div><button id="ralExit" type="button">Exit</button>
+<div id="ralRes"><div id="rrT">RALLY OVER</div><canvas id="rrM" width="320" height="320"></canvas><div id="rrE"></div><div id="rrD"></div><div id="rrS"></div><div id="rrN">NEW BEST!</div><div id="rrRow"><button id="rrRetry" class="pill" type="button">Retry</button><button id="rrHome" class="pill" type="button">Home</button></div><div class="shr" id="rrShr"></div></div><button id="ralExit" type="button">Exit</button>
 <div id="over"><canvas id="pile"></canvas>
-  <div id="ovc"><div id="ovNew">NEW RECORD!</div><b id="ovb"></b><span id="ovs"></span><div id="ovPk"></div><div id="tap">Tap to retry</div><button id="homeBtn" class="pill" type="button">Home</button></div><div id="ovCoin" class="coinBox"><i class="cn"></i><span id="ovCoinN">0</span></div><div id="ovGain"></div></div>
+  <div id="ovc"><div id="ovNew">NEW RECORD!</div><b id="ovb"></b><span id="ovs"></span><div id="ovPk"></div><div id="tap">Tap to retry</div><button id="homeBtn" class="pill" type="button">Home</button><div class="shr" id="ovShr"></div></div><div id="ovCoin" class="coinBox"><i class="cn"></i><span id="ovCoinN">0</span></div><div id="ovGain"></div></div>
 <div id="set"><div id="setTop"><button id="setBack" class="pill" type="button">Back</button><div id="setT">Settings</div></div><div id="setList"><div class="srow"><span>Sound FX</span><button id="sfxSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Sound FX"><i></i></button></div><div class="srow" id="fsRow"><span>Auto fullscreen</span><button id="fsSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto fullscreen"><i></i></button></div><div id="fsNote"></div><div class="srow"><span>Stick type</span><button id="ctlBtn" class="pill" type="button" style="margin:0;padding:10px 22px">Circle (Follow)</button></div><div class="srow"><span>Total play time</span><span id="ptVal">0m 0s</span></div><div class="srow stR"><span>Plays (all)</span><span id="stPl">-</span></div><div class="srow stR"><span>Time (all)</span><span id="stTm">-</span></div><div class="srow"><span>How to play</span><button id="tutRe" class="pill" type="button">Watch again</button></div></div></div>
 <div id="shop"><div id="shopTop"><button id="shopBack" class="pill" type="button">Back</button><div class="coinBox"><i class="cn"></i><span id="shopCoin">0</span></div></div><div id="shopTabs"><button type="button" data-t="up">Upgrades</button><button type="button" data-t="sk">Skins</button></div><div id="shopRow"></div></div>
 <div id="ch"><div id="chTop"><button id="chBack" class="pill" type="button">Back</button><div id="chT">Challenges</div><div id="chTix" class="coinBox"><i class="cn"></i><span id="chCoin">0</span></div></div><div id="chList"></div></div>
@@ -549,7 +550,6 @@ const LASER_KB=1500; // レーザーで刺された敵が吹き飛ぶ速さの�
 const BOSS_REST_ADD=0.06;  // ボスの壁との反発：通常の反発に足す量（上限なし。空気抵抗で勢いは減る）
 const KB_V=320;         // 銛が刺さった時に敵が押される速さ（px/秒）
 const EPAL={prism:{n:6,c1:0x57c8ff,c0:0x0b2a40,c2:0x9fe4ff},norm:{n:8,c1:0xff5e7a,c0:0x3a1624,c2:0xff6e8c},chaser:{n:6,c1:0x4fd8ff,c0:0x0e2a3a,c2:0x7fe3ff},eyes:{n:6,c1:0xc77dff,c0:0x1a0f2a,c2:0xd9a6ff},boss:{n:10,c1:0xffb347,c0:0x2a1a0a,c2:0xffd27a},clam:{n:6,c1:0x5be3b0,c0:0x0c2a24,c2:0x9ff5d3},beamer:{n:6,c1:0xff9a3c,c0:0x2a1608,c2:0xffc27a},gboss:{n:10,c1:0x9aa3b2,c0:0x1d2028,c2:0xc9d0dc},iboss:{n:10,c1:0x8a94a0,c0:0x3a4048,c2:0xd5dce4},iceboss:{n:10,c1:0xf2f8ff,c0:0xc3cfdc,c2:0xffffff}}; // 敵の種類ごとの見た目（トゲの数・色）
-const MOR_COMBO=50,MOR_NEAR=140,MOR_T=2.4,MOR_V=0.3; // Combo Rallyの形の変化：このコンボで始まる／玉がアリーナの中心からこの距離(px)以内にいる時に始める／変化の長さ(実時間・秒)／その間の時間の進み
 const SHAPES=['line','square','circle','tri']; // ステージ5つごとに、この順で変わる（直線→四角形→円→三角形→直線…）
 const BOSS_AT={5:'boss',10:'eboss',15:'gboss',20:'pboss',25:'iboss',30:'iceboss'};
 const ICE_ORB=95,ICE_TIP=26,ICE_CHG=1.1,ICE_FIRE=3.2,ICE_ROT=0.25,ICE_W=36,ICE_WAIT=[1.8,2.8],ICE_FAR=2600,ICE_BRK=110,ICE_MINLEN=100,ICE_LIFE=10,ICE_REV=15,ICE_FADE=0.7,ICE_BF=0.5; // 氷のボス：ICE_ORB＝結晶が浮かぶ距離の目安／ICE_TIP＝雪の結晶の腕の長さ／ICE_CHG＝ビームの溜め（予告線）の秒数／ICE_FIRE＝ビームが出ている秒数／ICE_ROT＝ビームの回る速さ(rad/秒)／ICE_W＝ビームの太さ／ICE_WAIT＝次の攻撃までの間隔の範囲／ICE_FAR＝ビームの長さ（壁を突き抜けて画面の外まで）
@@ -699,7 +699,7 @@ const lerpC=(a,b,t)=>{t=Math.max(0,Math.min(1,t));const r=((a>>16)&255)+(((b>>16
 /* --- 多面カットのガラス：光は世界で一定の向き（世界の座標の左上。カメラが回ると、画面上の光の向きも一緒に回る）から当たる。面は体にくっついているので、体が回ると、各面への光の当たり方（明るさ・きらめき）が変わる --- */
 let GLASS_ROT=0,GLASS_CAM=0; // 今描いている敵の体の回転角／カメラの回転（今は光の計算には使わない。光は世界に固定）
 /* --- Combo Rally のビー玉：合計ダメージが増えるほど、空のガラス玉に光が宿っていく。光は玉の中に固定（自分では回らず、玉の回転で一緒に回る）。ゲーム(Phaser)と結果パネル(Canvas)で共通 --- */
-const RAL_MAX=300000; // エネルギー100％になる合計ダメージ
+const RAL_MAX=300; // エネルギー100％になるコンボ数
 const RAL_OUT=0x1c2742,RAL_FLOOR=0x101728; // Combo Rallyの色：ステージの外側（通常の床の見た目と同じ色）／ステージの内側＝床（通常の背景色。内外を入れ替えている）
 const RAL_COL_E=[0.12,0.25,0.4,0.55,0.75,0.95]; // 合計ダメージの数字の色の区切り（エネルギー）：個別ダメージと同じ順＝白→橙(0.12〜)→赤(0.25〜)→紫(0.4〜)→黒(0.55〜)→白で輝く(0.75〜)→虹(0.95〜＝エネルギー最大の辺り)
 function ralNumStyle(el,dmg,sw){ // 数字の色・縁取り・光を、合計ダメージ（エネルギー）に合わせて決める。色は段階の間をなめらかにつなぐ。sw＝縁取りの太さ(px)
@@ -710,7 +710,7 @@ function ralNumStyle(el,dmg,sw){ // 数字の色・縁取り・光を、合計�
   const st=el.style;st.color=hex(col);st.webkitTextStroke=sw+'px '+hex(stk);st.paintOrder='stroke fill';st.textShadow=glow;
 }
 const RAL_END_T=1.6,RAL_END_V=0.12; // ラリーの終わりのスローモーション：長さ(実時間・秒)／その間の時間の進み
-const ralEnergyRaw=d=>Math.sqrt(Math.max(0,d)/RAL_MAX),ralEnergy=d=>Math.min(1,ralEnergyRaw(d)); // Raw＝上限なし（結果の％表示用）／ralEnergy＝見た目用（最大1）
+const ralEnergyRaw=d=>Math.max(0,d)/RAL_MAX,ralEnergy=d=>Math.min(1,ralEnergyRaw(d)); // Raw＝上限なし（結果の％表示用）／ralEnergy＝見た目用（最大1）
 // // 合計ダメージ→エネルギー(0〜1)。合計ダメージはコンボ数のほぼ2乗で増える（1発＝基本×(1＋0.18×(コンボ−1))）ので、平方根にすると育ち具合がコンボ数にほぼ比例する（最大の半分のコンボ数≒エネルギー約0.5）
 const mbSS=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 function mbHsl(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;const a=s*Math.min(l,1-l),k=n=>(n+h/30)%12,f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return(Math.round(f(0)*255)<<16)|(Math.round(f(8)*255)<<8)|Math.round(f(4)*255);} // HSL(度,%,%)→0xRRGGBB
@@ -1220,13 +1220,13 @@ function inputX(){
 }
 const held=()=>fireId!==null||kfire;
 overEl.addEventListener('pointerup',e=>{ // ホーム画面へボタン以外は、どこをタップしてもリトライ
-  if(e.target.closest('#homeBtn,#ovPk'))return; // 一覧のスクロール・タップではリトライしない
+  if(e.target.closest('#homeBtn,#ovPk,.shr'))return; // 一覧のスクロール・タップではリトライしない
   const sc=game.scene.scenes[0];if(sc&&sc.over&&performance.now()-ovAt>500){fireQ=false;dismissOver(openPick);}
 });
 
 /* ===== セーブ（コイン・買った砲台・装備中） ===== */
-const SAVE_KEY='railreel.save.v1',save={coins:0,owned:{std:1},equip:'std',best:0,maxDmg:0,sfx:true,fsAuto:true,stkMode:'follow',rallyBest:0,tut:0,upg:{},playSec:0,tix:0,ch:{},chp:{}}; // tut＝チュートリアルを終えたら1
-try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(typeof d.coins==='number')save.coins=d.coins;if(typeof d.best==='number')save.best=d.best;if(typeof d.maxDmg==='number')save.maxDmg=d.maxDmg;if(typeof d.sfx==='boolean')save.sfx=d.sfx;if(typeof d.fsAuto==='boolean')save.fsAuto=d.fsAuto;if(d.stkMode==='follow'||d.stkMode==='fixed'||d.stkMode==='slider'||d.stkMode==='sfixed')save.stkMode=d.stkMode;if(typeof d.rallyBest==='number')save.rallyBest=d.rallyBest;if(typeof d.tut==='number')save.tut=d.tut;if(typeof d.playSec==='number'&&d.playSec>=0)save.playSec=d.playSec;if(typeof d.tix==='number'&&d.tix>=0)save.tix=Math.floor(d.tix);if(d.ch&&typeof d.ch==='object')Object.assign(save.ch,d.ch);if(d.chp&&typeof d.chp==='object')Object.assign(save.chp,d.chp);if(d.owned)Object.assign(save.owned,d.owned);if(d.upg&&typeof d.upg==='object')Object.assign(save.upg,d.upg);if(d.equip&&save.owned[d.equip])save.equip=d.equip;}catch(e){}
+const SAVE_KEY='railreel.save.v1',save={coins:0,owned:{std:1},equip:'std',best:0,maxDmg:0,sfx:true,fsAuto:true,stkMode:'follow',rallyBest:0,rallyBestC:0,tut:0,upg:{},playSec:0,tix:0,ch:{},chp:{}}; // tut＝チュートリアルを終えたら1
+try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(typeof d.coins==='number')save.coins=d.coins;if(typeof d.best==='number')save.best=d.best;if(typeof d.maxDmg==='number')save.maxDmg=d.maxDmg;if(typeof d.sfx==='boolean')save.sfx=d.sfx;if(typeof d.fsAuto==='boolean')save.fsAuto=d.fsAuto;if(d.stkMode==='follow'||d.stkMode==='fixed'||d.stkMode==='slider'||d.stkMode==='sfixed')save.stkMode=d.stkMode;if(typeof d.rallyBest==='number')save.rallyBest=d.rallyBest;if(typeof d.rallyBestC==='number')save.rallyBestC=d.rallyBestC;if(typeof d.tut==='number')save.tut=d.tut;if(typeof d.playSec==='number'&&d.playSec>=0)save.playSec=d.playSec;if(typeof d.tix==='number'&&d.tix>=0)save.tix=Math.floor(d.tix);if(d.ch&&typeof d.ch==='object')Object.assign(save.ch,d.ch);if(d.chp&&typeof d.chp==='object')Object.assign(save.chp,d.chp);if(d.owned)Object.assign(save.owned,d.owned);if(d.upg&&typeof d.upg==='object')Object.assign(save.upg,d.upg);if(d.equip&&save.owned[d.equip])save.equip=d.equip;}catch(e){}
 applyCtl();
 try{save.pu={};const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(d.pu&&typeof d.pu==='object')for(const k in d.pu){const n=Math.floor(+d.pu[k]);if(n>0)save.pu[k]=n;}}catch(e){save.pu={};} // pu＝ショップで買う恒久強化（id→レベル）
 const persist=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}};
@@ -2214,6 +2214,35 @@ function ralMarbleShow(dmg){ // 結果パネル：ビー玉を大きく出す（
     c.clearRect(0,0,W,W);c.save();c.translate(W/2,W/2);c.rotate(ang);marbleRender(P,W*0.4,t,e,ang);c.restore();requestAnimationFrame(f);};
   requestAnimationFrame(f);
 }
+/* ===== SNSシェア：ラリー終了・ゲーム終了の画面に、小さなボタンを並べる ===== */
+const SHARE_SITES=[['X',(u,t)=>'https://twitter.com/intent/tweet?text='+t+'&url='+u],['LINE',(u,t)=>'https://social-plugins.line.me/lineit/share?url='+u+'&text='+t],['Facebook',(u,t)=>'https://www.facebook.com/sharer/sharer.php?u='+u],['Bluesky',(u,t)=>'https://bsky.app/intent/compose?text='+t+'%20'+u],['Threads',(u,t)=>'https://www.threads.net/intent/post?text='+t+'%20'+u]];
+function shareUrl(){return location.protocol==='file:'?'':location.origin+location.pathname;}
+function shareCard(d){ // シェア用の結果カード画像（正方形1080px）：ラリーはガラス玉つき
+  const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d'),F='Bungee,Rajdhani,system-ui,sans-serif';
+  const g=x.createRadialGradient(540,1080,0,540,1080,1100);g.addColorStop(0,'#1a2140');g.addColorStop(0.72,'#070a12');g.addColorStop(1,'#070a12');x.fillStyle=g;x.fillRect(0,0,1080,1080);
+  x.textAlign='center';x.fillStyle='rgba(255,255,255,.75)';x.font='700 54px Rajdhani,system-ui,sans-serif';
+  try{x.letterSpacing='10px';}catch(_){}
+  x.fillText('RAIL REEL',540,110);x.font='700 40px Rajdhani,system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.55)';x.fillText(d.label,540,170);
+  try{x.letterSpacing='0px';}catch(_){}
+  let y=620;
+  if(d.marble){try{x.drawImage(rrM,260,210,560,560);}catch(_){}y=880;}
+  x.fillStyle='#ffd24a';x.font='italic 400 '+(d.big.length>9?120:160)+'px '+F;x.fillText(d.big,540,y);
+  x.fillStyle='rgba(255,255,255,.85)';x.font='700 46px Rajdhani,system-ui,sans-serif';x.fillText(d.sub,540,y+80);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+function mkShare(id,getText,getCard){ // 共有ボタン1つ（端末の共有メニュー経由。どのSNSでも画像つきで出せる）。共有メニューが使えない端末だけ、画像の保存と、文章だけのSNSリンクを出す
+  const el=document.getElementById(id);if(!el)return;el.innerHTML='';
+  const canFiles=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}));}catch(_){return false;}})();
+  const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('pointerup',e=>{e.stopPropagation();try{fn();}catch(_){}});el.appendChild(b);};
+  const card=cb=>shareCard(getCard()).then(bl=>{if(bl)cb(bl,new File([bl],'rail-reel.png',{type:'image/png'}));}).catch(()=>{});
+  if(canFiles){
+    btn('Share',()=>card((bl,f)=>{const tx=getText(),u=shareUrl();navigator.share(u?{files:[f],text:tx,url:u}:{files:[f],text:tx}).catch(()=>{});}));
+    return;
+  }
+  btn('Save image',()=>card(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='rail-reel.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}));
+  for(const [nm,mk] of SHARE_SITES)btn(nm,()=>{const tx=getText(),u=shareUrl();window.open(mk(encodeURIComponent(u),encodeURIComponent(tx)),'_blank','noopener');});
+  if(navigator.share)btn('More',()=>{const tx=getText(),u=shareUrl();navigator.share(u?{text:tx,url:u}:{text:tx}).catch(()=>{});});
+}
 const ralD=document.getElementById('ralD'),ralN=document.getElementById('ralN'),ralB=document.getElementById('ralB'),ralRes=document.getElementById('ralRes');
 function ralStart(){freeNext=true;rallyNext=true;testPick='default';ralRes.classList.remove('on');runGame();} // 壊れない玉で始める（free practiceと同じ仕組み＋ラリー）
 document.getElementById('rlBtn').addEventListener('pointerup',ralStart);
@@ -2232,7 +2261,7 @@ class Main extends Phaser.Scene{
     setShape((this.tutOn||this.prac)?'line':shapeFor(startStage()),this.scale.width,this.scale.height);
     this.s=RAIL.s0;this.vel=0;this.acc=0;this.freeze=0;this.punch=0;this.ts=1;this.slowT=0;this.slowLen=0;this.slowCD=0;this.recoil=0;this.cool=0;this.hcool=0;
     this.h=null;this.ex=[];this.ld=new Array(LDN).fill(0);this.rope=null;this.ropeLen=0;this.holdT=0;this.reeling=false;this.taut=false;this.lbl='';
-    this.maxhp=MAXHP+(this.tutOn?0:puLv('hp'));this.php=this.maxhp;this.rev=this.tutOn?0:puLv('rev');this.pickOn=false;this.upgT=0;this.inv=0;this.shn=this.eq()==='guard'?3:0;this.shInv=0;this.shA=0;this.over=false;this.gone=false;this.stage=this.tutOn?0:this.prac?1:startStage();this.kills=0;this.runMax=0;this.spkN=0;this.log=[];this.tc={};this.tcOrder=[];if(!this.tutOn&&TC.some(z=>z.id===save.equip)){this.tc[save.equip]=1;this.tcOrder.push(save.equip);}this.dmgTaken=false;this.bossHit=false;this.runJp=0;this.shN=0;this.runSec=0;this.f10done=false;this.picks=[];this.slmOn=false;this.slmN=0;this.slmRed=0;this.dmgAdd=0;this.drones=[];this.dbul=[];this.tcHud();this.pieces=[];this.bul=[];this.hintArm=false;this.hintDef=false;
+    this.maxhp=MAXHP+(this.tutOn?0:puLv('hp'));this.php=this.maxhp;this.rev=this.tutOn?0:puLv('rev');this.pickOn=false;this.upgT=0;this.inv=0;this.shn=this.eq()==='guard'?3:0;this.shInv=0;this.shA=0;this.over=false;this.gone=false;this.stage=this.tutOn?0:this.prac?1:startStage();this.kills=0;this.runMax=0;this.spkN=0;this.log=[];this.tc={};this.tcOrder=[];if(!this.tutOn&&TC.some(z=>z.id===this.eq())){this.tc[this.eq()]=1;this.tcOrder.push(this.eq());}this.dmgTaken=false;this.bossHit=false;this.runJp=0;this.shN=0;this.runSec=0;this.f10done=false;this.picks=[];this.slmOn=false;this.slmN=0;this.slmRed=0;this.dmgAdd=0;this.drones=[];this.dbul=[];this.tcHud();this.pieces=[];this.bul=[];this.hintArm=false;this.hintDef=false;
     this.es=[];(this.dmgT||[]).forEach(t=>t.destroy());this.dmgT=[];this.combo=0;this.comboT=0;this.wallF=0;this.imps=[];this.bolts=[];this.shards=[];this.fwk=[];this.fwf=[];this.chunks=[];this.resT=0;this.msgT=0;this.yankC=0;
     this.reelGrace=0;this.wasHeld=false;this.pressFired=false;this.jerkT=0;this.pullCD=0;this.snapT=0;this.tautT=0;this.jerkFx=false;
     this.rerolls=1;this.mv=1+(this.eq()==='turbo'?0.5:0);this.rest=TUNE.rest;this.spd=SPD_BASE;this.stuckT=STUCK_BASE;this.pullM=1;this.dg=this.eq()==='teleport'?3:0;this.dgT=[];this.dgPop=[];this.dgR=0;this.dgD=1;this.dgAc=0;this.afi=[];this.cells=null;this.spkCD=0;this.wp=wallPath(); // 強化で変わる値（銛の速さ・刺さっていられる時間・引く力の倍率）とトゲ地帯
@@ -2241,7 +2270,7 @@ class Main extends Phaser.Scene{
     {const w=document.getElementById('mvw');if(this.mv0){w.innerHTML='Move<small>'+(TUT_TOUCH?'Drag the stick':'WASD / Arrow keys')+'</small><i><b></b></i>';w.className='on';this.mvBar=w.querySelector('b');}else if(this.pu0){w.innerHTML='Shoot<small>'+(TUT_TOUCH?'Tap FIRE':'Space key')+' ('+(puCnt+1)+' / '+PU_N+')</small><i><b></b></i>';w.className='on';this.mvBar=w.querySelector('b');if(this.mvBar)this.mvBar.style.width=(puCnt/PU_N*100)+'%';}else if(this.sh0||this.pl0){w.innerHTML='Shoot<small>'+(TUT_TOUCH?'Tap FIRE':'Space key')+(this.sh0?' ('+(shCnt+1)+' / '+SH_N+')':'')+'</small>'+(this.sh0?'<i><b></b></i>':'');w.className='on';if(this.sh0){this.mvBar=w.querySelector('b');if(this.mvBar)this.mvBar.style.width=(shCnt/SH_N*100)+'%';}}else w.className='';}
         this.trFin=false;this.vdTime=0;this.vdDur=VD_LOOP;this.vdWall=0;this.vdCi=-1;this.vdRect=null;this.cameras.main.setViewport(0,0,this.scale.width,this.scale.height); // 次の工程へ進む二重処理の防止／お手本の動画の時計・窓
     this.free=false;this.freeTest=false;this.slamN=0;this.freeDmg=0;this.freeFin=false;this.freeGoing=false;{const gb=document.getElementById('frGo');if(gb)gb.classList.remove('on');}document.body.classList.remove('free');if(this.prac){this.free=true;this.freeTest=freeNext;freeNext=false;document.body.classList.add('free');this.slcUpd();} /* 実践パート（敵は攻撃せず、ライフなし）。テストモードの設定画面からも、いつでも入れる */document.body.classList.toggle('vd',!!this.vd);document.body.classList.toggle('tut',this.tutOn);document.body.classList.remove('tutF','tutS','tutSlow');fb.classList.remove('tutp');stk.classList.remove('tutp');tutEl.classList.remove('on');tutCEl.classList.remove('on');tutLast='';
-    rallyNext=false;this.mor=null;this.morG=null;this.ralDmg=0;this.ralEd=0;this.ralOn=false;this.ralEnd=false;this.ralEnding=false;this.ralEndT=0;this.ralMaxC=0;this.ralBest0=save.rallyBest||0; // Combo Rally：最初の叩きつけで始まり、コンボが切れたら終わり
+    rallyNext=false;this.ralDmg=0;this.ralEd=0;this.ralOn=false;this.ralEnd=false;this.ralEnding=false;this.ralEndT=0;this.ralMaxC=0;this.ralBest0=save.rallyBestC||0; // Combo Rally：最初の叩きつけで始まり、コンボが切れたら終わり
     document.body.classList.toggle('rally',this.rally);ralRes.classList.remove('on');this.ralUpd();
 
     if(!this.textures.exists('spark')){
@@ -2322,81 +2351,29 @@ class Main extends Phaser.Scene{
     if(this.ralEnd||this.ralEnding)return;this.ralOn=true;this.ralDmg+=n;this.ralMaxC=Math.max(this.ralMaxC,this.combo);this.ralUpd();
   }
   ralUpd(){
-    ralD.textContent=this.ralOn?'DMG '+this.ralDmg.toLocaleString():'';if(this.ralOn)ralNumStyle(ralD,this.ralDmg,7);
-    ralN.style.display=(this.ralOn&&this.ralBest0>0&&this.ralDmg>this.ralBest0)?'block':'none'; // 前回までの記録を超えている間、出し続ける
-    ralB.textContent=this.ralBest0>0?'BEST '+this.ralBest0.toLocaleString():'';
+    ralD.textContent=this.ralOn?'COMBO '+this.ralMaxC.toLocaleString():'';if(this.ralOn)ralNumStyle(ralD,this.ralMaxC,7);
+    ralN.style.display=(this.ralOn&&this.ralBest0>0&&this.ralMaxC>this.ralBest0)?'block':'none'; // 前回までの記録を超えている間、出し続ける
+    ralB.textContent=this.ralBest0>0?'BEST COMBO '+this.ralBest0.toLocaleString():'';
   }
   ralBegin(){ // ラリーの終わり（コンボが切れた／玉が自機に当たった）：少しスローモーションにしてから結果を出す
     if(this.ralEnd||this.ralEnding)return;this.ralEnding=true;this.ralEndT=RAL_END_T;sfx(300,70,0.35,0.3,'sine');
   }
   ralFinish(){
     if(this.ralEnd)return;this.ralEnd=true;
-    const isNew=this.ralDmg>this.ralBest0;if(isNew){save.rallyBest=this.ralDmg;persist();}
-    document.getElementById('rrD').textContent=this.ralDmg.toLocaleString();ralNumStyle(document.getElementById('rrD'),this.ralDmg,14);ralMarbleShow(this.ralDmg);
-    document.getElementById('rrS').textContent='MAX COMBO '+this.ralMaxC+' HIT  /  BEST '+Math.max(save.rallyBest||0,this.ralDmg).toLocaleString();
+    const isNew=this.ralMaxC>this.ralBest0;if(isNew){save.rallyBestC=this.ralMaxC;persist();}
+    document.getElementById('rrD').textContent=this.ralMaxC.toLocaleString();ralNumStyle(document.getElementById('rrD'),this.ralMaxC,14);ralMarbleShow(this.ralMaxC);
+    document.getElementById('rrS').textContent='BEST COMBO '+Math.max(save.rallyBestC||0,this.ralMaxC).toLocaleString();
     document.getElementById('rrN').style.display=(isNew&&this.ralBest0>0)?'block':'none';
-    ralRes.classList.add('on');sfx(660,990,0.12,0.2,'sine');
+    {const c=this.ralMaxC;mkShare('rrShr',()=>'Rail Reel Combo Rally: '+c+' COMBO!',()=>({label:'COMBO RALLY',big:c+' COMBO',sub:'MAX COMBO',marble:true}));}ralRes.classList.add('on');sfx(660,990,0.12,0.2,'sine');
   }
   drawMarble(g){ // ガラス玉：合計ダメージ(ralDmg/RAL_MAX)に応じて光が宿る。エネルギーはなめらかに追従
-    const tg=ralEnergy(this.ralDmg||0);this.ralEd=(this.ralEd||0)+(tg-(this.ralEd||0))*0.12;
+    const tg=ralEnergy(this.ralMaxC||0);this.ralEd=(this.ralEd||0)+(tg-(this.ralEd||0))*0.12;
     marbleRender(mbPh(g),ER,performance.now()/1000,this.ralEd,GLASS_ROT);
   }
   /* --- Combo Rally：コンボが続くと、直線のステージが四角に変わる（見た目はなめらかに、当たり判定は上の壁と横の壁だけ少しずつ動かし、最後に四角へ作り直す） --- */
-  morTick(dr){
-    if(this.ralEnding&&!this.ralEnd){this.ralEndT-=dr;if(this.ralEndT<=0)this.ralFinish();} // 終わりのスローモーションが終わったら結果を出す
-    if(this.ralOn&&!this.ralEnd&&ralEnergyRaw(this.ralDmg)>=RAL_COL_E[5])ralNumStyle(ralD,this.ralDmg,7); // 虹の間は、毎フレーム色相を回す
-    if(this.ralEnd)return;
-    if(!this.mor){
-      const e=this.e;
-      if(this.ralOn&&RAIL.name==='line'&&this.combo>=MOR_COMBO&&e&&!e.dead&&Math.hypot(e.x,e.y-(AR.rect.y0+AR.rect.y1)/2)<MOR_NEAR)this.morStart(); // 玉が真ん中あたりにいる時だけ始める（壁際に押し込まない）
-      return;
-    }
-    const m=this.mor;m.t+=dr;const x=Math.min(1,m.t/MOR_T);m.u=x*x*(3-2*x);
-    this.morApply();this.morDraw();
-    if(x>=1)this.morEnd();
-  }
-  morStart(){
-    this.mor={t:0,u:0,rect:{x0:AR.rect.x0,x1:AR.rect.x1,y0:AR.rect.y0,y1:AR.rect.y1}};
-    if(this.stg)this.stg.setVisible(false);
-    this.morG=this.add.graphics().setDepth(0);if(this.vdBg)this.morG.cameraFilter&=~this.vdBg.id;
-    sfx(220,110,0.25,0.25,'sine');
-  }
-  morApply(){ // 当たり判定：上の壁は下がり、横の壁は少し広がる（底の壁は動かない）
-    const m=this.mor,u=m.u,yt=m.rect.y0+(240-2*HS-m.rect.y0)*u;
-    AR.pl[1].d=-(yt+RW*u);AR.pl[2].d=AR.pl[3].d=336+(WALL-336)*u;
-  }
-  morZoom(W,H){
-    const zL=lineView(W,H,this.mor.rect).z,rm=Math.SQRT2*(HS-R)+R,zS=W>H?Math.min((H/2-8)/(rm+22),W/VIEW_W):Math.min(ZOOM_RATE*H,W/VIEW_W);
-    return zL+(zS-zL)*this.mor.u;
-  }
-  morCy(W,H){return lineView(W,H,this.mor.rect).cy*(1-this.mor.u)+(240-HS)*this.mor.u;} // 変化が終わる時の四角の中心（直線の座標で y=240−HS）へ
-  morPt(d,hx,yt,yb,r){ // 角の丸い長方形のレールの上の点：底の真ん中から d だけ進んだ所（法線は外向き）
-    const b=hx-r,hv=yb-yt-2*r,ar=Math.PI*r/2;let x,y,tx,ty;
-    if(d<=b){x=d;y=yb;tx=1;ty=0;}
-    else if(d<=b+ar){const f=Math.PI/2-(d-b)/r;x=b+r*Math.cos(f);y=yb-r+r*Math.sin(f);tx=Math.sin(f);ty=-Math.cos(f);}
-    else if(d<=b+ar+hv){x=hx;y=yb-r-(d-b-ar);tx=0;ty=-1;}
-    else if(d<=b+2*ar+hv){const f=-(d-b-ar-hv)/r;x=b+r*Math.cos(f);y=yt+r+r*Math.sin(f);tx=Math.sin(f);ty=-Math.cos(f);}
-    else{x=b-(d-b-2*ar-hv);y=yt;tx=-1;ty=0;}
-    return{x,y,nx:-ty,ny:tx};
-  }
-  morDraw(){
-    const m=this.mor,u=m.u,g=this.morG;g.clear();
-    const hx=336+10*u,yb=240,yt=m.rect.y0+(240-2*HS-m.rect.y0)*u,r=16+10*u;
-    g.fillStyle(RAL_FLOOR,1);g.fillRoundedRect(-hx,yt,2*hx,yb-yt,26*u);
-    if(u<1){g.lineStyle(2,0x7896ff,0.2*(1-u));g.strokeRect(-hx,yt,2*hx,233-yt);}
-    g.lineStyle(1.2,0x7896ff,0.08);
-    for(let i=-1100;i<=1100;i+=100){g.lineBetween(i,-1100,i,1100);g.lineBetween(-1100,i,1100,i);}
-    const b=hx-r,Lh=2*b+Math.PI*r+(yb-yt-2*r),len=320+(Lh-320)*u,P=d=>{const q=this.morPt(Math.min(Math.abs(d),Lh),hx,yt,yb,r),sg=d<0?-1:1;return{x:q.x*sg,y:q.y,nx:q.nx*sg,ny:q.ny};};
-    g.lineStyle(5,0x2a2438,1);
-    for(let k=Math.ceil((-len+320)/18);-320+18*k<=len;k++){const q=P(-320+18*k);g.lineBetween(q.x-q.nx*13,q.y-q.ny*13,q.x+q.nx*13,q.y+q.ny*13);} // 枕木：直線の時と同じ位置から並べる
-    g.lineStyle(3.5,0x8fa3d6,1);
-    for(const off of[-RW,RW]){g.beginPath();for(let d=-len,first=true;d<=len+0.01;d+=3){const q=P(d),x=q.x+q.nx*off,y=q.y+q.ny*off;if(first){g.moveTo(x,y);first=false;}else g.lineTo(x,y);}g.strokePath();}
-    if(u<1){g.lineStyle(6,0x8fa3d6,1);for(const sg of[-1,1]){const q=P(sg*len);g.lineBetween(q.x-q.nx*12,q.y-q.ny*12,q.x+q.nx*12,q.y+q.ny*12);}} // レールの両端の止め
-  }
-  morEnd(){ // 四角に作り直す：世界の座標が変わる分（底のレール y=240→346）、玉をずらす。自機は新しいレールの定位置へ（銛はしまう）
-    const dy=HS-240;for(const e of this.es)e.y+=dy;
-    this.changeShape('square',true); // 銛は外さない
-    this.mor=null;if(this.morG){this.morG.destroy();this.morG=null;}
+  morTick(dr){ // Combo Rallyの終わりのスローモーションが終わったら、結果を出す
+    if(this.ralEnding&&!this.ralEnd){this.ralEndT-=dr;if(this.ralEndT<=0)this.ralFinish();}
+    if(this.ralOn&&!this.ralEnd&&ralEnergyRaw(this.ralMaxC)>=RAL_COL_E[5])ralNumStyle(ralD,this.ralMaxC,7); // 虹の間は、毎フレーム色相を回す
   }
   freeGo(){ // 「先へ進む」ボタン：実践パートの敵を倒して、本編のSTAGE1へ
     if(!this.free||!this.freeFin||this.freeGoing)return;this.freeGoing=true;{const gb=document.getElementById('frGo');if(gb)gb.classList.remove('on');} // 押した瞬間にボタンを消す（二重に押せない）
@@ -2667,13 +2644,13 @@ class Main extends Phaser.Scene{
     if(RAIL.open){const a0=at(0),a1=at(L);st.lineStyle(6,0x8fa3d6,1);st.lineBetween(a0.x,a0.y-12,a0.x,a0.y+12);st.lineBetween(a1.x,a1.y-12,a1.x,a1.y+12);} // 直線の両端の止め
     if(AR.circ){for(let k=0;k<4;k++){const a=k*Math.PI/2,x=Math.cos(a)*(AR.rc+24),y=Math.sin(a)*(AR.rc+24);st.fillStyle(0xffb347,0.22);st.fillCircle(x,y,12);st.fillStyle(0xffb347,1);st.fillCircle(x,y,6);}} // 円は回っているのが分からないので、外側の四方に目印の点
   }
-  changeShape(name,keepH){ // ステージ5つごとにレールの形を変える：自機は新しいレールの定位置へ、銛はしまう（keepH＝true：刺さっている銛はそのまま残す。Combo Rallyの形の変化用）
+  changeShape(name){ // ステージ5つごとにレールの形を変える：自機は新しいレールの定位置へ、銛はしまう
     setShape(name,this.scale.width,this.scale.height);
     this.s=RAIL.s0;this.vel=0;
-    if(keepH&&this.h&&this.h.st==='stuck'){this.pieces=[];this.bul=[];} // 刺さった銛・紐・散弾の銛は触らない（銛は敵の相対位置で刺さっているので、敵がずれても追従する）
-    else{this.h=null;this.ex=[];this.ld=new Array(LDN).fill(0);this.rope=null;this.ropeLen=0;this.reeling=false;this.taut=false;this.jerkT=0;this.snapT=0;this.pieces=[];this.bul=[];}
+    this.h=null;this.ex=[];this.ld=new Array(LDN).fill(0);this.rope=null;this.ropeLen=0;this.reeling=false;this.taut=false;this.jerkT=0;this.snapT=0;this.pieces=[];this.bul=[];
     this.drawStatic();this.wp=wallPath();this.ensureCells();this.buildSpk();
   }
+
   spawn(){
     const sn=this.stage<1?'line':shapeFor(this.stage);if(sn!==RAIL.name)this.changeShape(sn);
     this.pieces=[];this.bul=[];this.es=[];this.fz=null;this.spawnA0=rnd(0,6.283);this.dbul=[];this.droneExpire();
@@ -3314,7 +3291,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   }
   finish(){ // ゲームオーバー（やられた時／一時停止メニューの「終了」）：結果を確定して、倒された瞬間の画面をしばらく見せてから結果画面を出す
       this.over=true;const gain=Math.round(coinsFor(this.stage)*(1+0.1*puLv('coin'))),isNew=this.stage>save.best;if(isNew)save.best=this.stage;const rm=this.runMax||0,isNewD=rm>save.maxDmg;if(isNewD)save.maxDmg=rm;save.coins+=gain;if(!this.tutOn&&!this.free){save.chp.runs=(save.chp.runs||0)+1;if(gain>(save.chp.rc||0))save.chp.rc=gain;}persist();chkCh(this);document.getElementById('ovNew').style.display=isNew?'block':'none';updCoin();lastGain=gain;document.getElementById('ovCoinN').textContent=save.coins-gain;ovGainEl.classList.remove('show');
-      document.getElementById('ovb').textContent='STAGE '+this.stage;this.fillPicks();ovs.innerHTML='Kills '+this.kills+' / Coins +'+gain+'<br>Max damage '+rm+(isNewD?' <em>NEW!</em>':' (Best: '+save.maxDmg+')');
+      {const sg=this.stage,kl=this.kills,rmx=this.runMax||0;mkShare('ovShr',()=>'Rail Reel: reached STAGE '+sg+' ('+kl+' kills)',()=>({label:'GAME OVER',big:'STAGE '+sg,sub:'Kills '+kl+'  /  Max damage '+rmx,marble:false}));}document.getElementById('ovb').textContent='STAGE '+this.stage;this.fillPicks();ovs.innerHTML='Kills '+this.kills+' / Coins +'+gain+'<br>Max damage '+rm+(isNewD?' <em>NEW!</em>':' (Best: '+save.maxDmg+')');
       ovAt=performance.now()+DEATH_WAIT*1000;setTimeout(()=>{overEl.style.display='flex';ovAt=performance.now();startPile(this.log);},DEATH_WAIT*1000); // 倒された瞬間の画面をしばらく見せてから、結果画面を出す
   }
   endRun(){ // 一時停止メニューの「終了」：その場で自機が爆発（音は爆弾の砲台と同じ boom）して、結果画面へ
@@ -3707,6 +3684,10 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   }
 
   /* --- 物理（敵本体・ちぎれた盾で共通）：巻き取り・移動・ロープ拘束・壁バウンド --- */
+  multiPull(o){ // 散弾：同じ敵に刺さっている銛の本数に応じた、引く力の倍率（1本＝×1、2本＝×1.5、3本＝×2。以降も1本ごとに+0.5）
+    let n=1;for(const x of this.ex||[])if(x.h&&x.h.st==='stuck'&&x.h.tg===o)n++;
+    return 1+0.5*(n-1);
+  }
   stepBody(o,q){
     const e=o,h=this.h,st=!!h&&h.st==='stuck'&&h.tg===o,EIo=e.I||e.r*e.r*2;
     const sl=o.slT===undefined?1e9:(o.slT+=STEP);
@@ -3730,7 +3711,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       const T=this.tail(),LT=this.liftTarget(q,e,T),dx=LT.x-T.x,dy=LT.y-T.y,d=Math.hypot(dx,dy)||1,nx=dx/d,ny=dy/d;
       const rx=T.x-e.x,ry=T.y-e.y,rc=rx*ny-ry*nx; // 接続点の腕の長さ（トルク用。てこの長さ）
       const vr=e.vx*nx+e.vy*ny+e.w*rc;
-      const kk=(o.tut?(this.pl0?PL_PULL_K:TUT_PULL_K):REEL_MAX*this.pullM*TUNE.pull*rubberF(Math.hypot(T.x-q.pvx,T.y-q.pvy)))*(o.type==='boss'&&o.arms.some(a=>a.alive)?BRACE:1)*rmp; // 盾がある間のボスは踏ん張る
+      const kk=(o.tut?(this.pl0?PL_PULL_K:TUT_PULL_K):REEL_MAX*this.pullM*TUNE.pull*rubberF(Math.hypot(T.x-q.pvx,T.y-q.pvy)))*(o.type==='boss'&&o.arms.some(a=>a.alive)?BRACE:1)*rmp*this.multiPull(o); // 盾がある間のボスは踏ん張る／散弾で複数の銛が刺さっている間は力が増す
       if(vr<PULLMAX*kk){const a=Math.min(PULLA*kk*STEP,PULLMAX*kk-vr)/(e.m||1)/(1+rc*rc/EIo);e.vx+=nx*a;e.vy+=ny*a;e.w=clamp(e.w+rc*a/EIo,-20,20);}
     }
     // 移動
@@ -4505,7 +4486,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(this.dgR>0&&RAIL.open&&(this.s<=0||this.s>=L)){this.dgR=0;this.vel=0;} // レールの端に着いたら、ダッシュはそこで終わり
     this.cool-=STEP;this.hcool-=STEP;this.yankC-=STEP;if(this.ld)for(let i=0;i<LDN;i++)if(this.ld[i]>0)this.ld[i]-=STEP;
     this.inv=Math.max(0,this.inv-STEP);this.shInv=Math.max(0,this.shInv-STEP);this.shA+=PSH_W*STEP;
-    if(this.comboT>0){if(!this.mor)this.comboT-=STEP;if(this.cbi)this.cbi.style.transform='scaleX('+Math.max(0,this.comboT/1.4)+')';if(this.comboT<=0){this.combo=0;comboEl.style.opacity=0;if(this.rally&&this.ralOn)this.ralBegin();}}
+    if(this.comboT>0){this.comboT-=STEP;if(this.cbi)this.cbi.style.transform='scaleX('+Math.max(0,this.comboT/1.4)+')';if(this.comboT<=0){this.combo=0;comboEl.style.opacity=0;if(this.rally&&this.ralOn)this.ralBegin();}}
     this.recoil*=Math.exp(-18*STEP);
     // ボタン：刺さっている時は、押した瞬間に1回グイッと引く（次に引けるまで少し間がある）
     const hd=held();
@@ -5160,7 +5141,7 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
     if(this.slowCD>0)this.slowCD-=dr;
     if(this.slowT>0){this.slowT-=dr;this.slowLen+=dr;if(this.slowLen>SLOW_MAX){this.slowT=0;this.slowLen=0;this.slowCD=SLOW_CD;}}
     else if(this.slowLen>0){this.slowLen=0;this.slowCD=SLOW_CD;}
-    if(this.tutOn)this.ts=this.tutUpdate(dr);else this.ts+=((this.ralEnding?RAL_END_V:this.mor?MOR_V:this.slowT>0?SLOW_V:1)-this.ts)*(1-Math.exp(-18*dr)); // スローの入り・戻りはなめらかに（チュートリアル中は専用の進み方）
+    if(this.tutOn)this.ts=this.tutUpdate(dr);else this.ts+=((this.ralEnding?RAL_END_V:this.slowT>0?SLOW_V:1)-this.ts)*(1-Math.exp(-18*dr)); // スローの入り・戻りはなめらかに（チュートリアル中は専用の進み方）
     if(this.freeze>0)this.freeze-=dr;
     else{this.acc+=dr;while(this.acc>=STEP0){STEP=STEP0*this.ts;this.step();this.acc-=STEP0;}STEP=STEP0;} // スローは、1ステップが進める時間を短くして表現する（ステップの回数は減らさないので、カクつかない）
     } // ←台本の再生中でなければ、ここまでが物理
@@ -5169,10 +5150,10 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
     const q=this.gp(),p=q.p,cam=this.cameras.main,vr=this.vdRect,W=vr?vr.w:this.scale.width,H=vr?vr.h:this.scale.height; // お手本の動画の間は、窓の大きさで映す
     // カメラ：自機→中心が画面の真上を向くよう回す。アリーナ全体が見える大きさに合わせる
     const lv=RAIL.open?lineView(W,H,AR.rect):null;if(this.rep&&lv){const vw=this.rep.vw,vh=this.rep.vh,v=lineView(vw,vh,AR.rect),k=Math.min(W/vw,H/vh);lv.z=v.z*k;lv.cy=v.cy;} /* 台本の再生中は、撮影した画面（vw×vh）で見えていた範囲を、そのまま今の画面に収まる大きさで映す（端末の縦横比に関係なく同じ見え方。余った所は背景） */
-    const zb0=lv?lv.z:(W>H&&AR.rmax?Math.min((H/2-8)/(AR.rmax+22),W/VIEW_W):Math.min(ZOOM_RATE*H,W/VIEW_W)),zb=this.mor?this.morZoom(W,H):zb0,z=zb*(1+this.punch); // 直線はlineViewの大きさ。四角・円・三角：縦画面は幅・高さに比例したズーム／横画面は、レールの一番遠い点（rmax＋壁と自機のはみ出し22）が画面の上下に収まる大きさ（縦幅をほぼいっぱいに使う。カメラは自機に合わせて回るので、角・頂点でも自機が画面の外に出ない）
+    const zb0=lv?lv.z:(W>H&&AR.rmax?Math.min((H/2-8)/(AR.rmax+22),W/VIEW_W):Math.min(ZOOM_RATE*H,W/VIEW_W)),zb=zb0,z=zb*(1+this.punch); // 直線はlineViewの大きさ。四角・円・三角：縦画面は幅・高さに比例したズーム／横画面は、レールの一番遠い点（rmax＋壁と自機のはみ出し22）が画面の上下に収まる大きさ（縦幅をほぼいっぱいに使う。カメラは自機に合わせて回るので、角・頂点でも自機が画面の外に出ない）
     cam.setZoom(z);
-    if(RAIL.open){cam.setRotation(0);cam.centerOn(0,this.mor?this.morCy(W,H):lv.cy);} // 直線：回さず、横は中央に固定
-    else{const dd=Math.hypot(p.x,p.y)||1,dx=-p.x/dd,dy=-p.y/dd;cam.setRotation(-Math.PI/2-Math.atan2(dy,dx));cam.centerOn(0,this.mor?this.morCy(W,H):0);} FC_CR=cam.rotation; // アリーナの中心を画面の真ん中に置く（自機は回転で常に下側。以前は自機寄りに0.35ずらしていた）
+    if(RAIL.open){cam.setRotation(0);cam.centerOn(0,lv.cy);} // 直線：回さず、横は中央に固定
+    else{const dd=Math.hypot(p.x,p.y)||1,dx=-p.x/dd,dy=-p.y/dd;cam.setRotation(-Math.PI/2-Math.atan2(dy,dx));cam.centerOn(0,0);} FC_CR=cam.rotation; // アリーナの中心を画面の真ん中に置く（自機は回転で常に下側。以前は自機寄りに0.35ずらしていた）
     if(this.vdBg&&RAIL.open){const bz=lineView(this.scale.width,this.scale.height,AR.rect);this.vdBg.setZoom(bz.z);this.vdBg.setRotation(0);this.vdBg.centerOn(0,bz.cy);}
     for(const t of this.dmgT){ // ダメージ数値：ドンと大きく出て縮み（ばね）、上へ少し昇りながら、後半で薄くなって消える。画面に対して正立・画面上で同じ大きさ
       t.age+=dr;const a=t.age,u=Math.min(1,a/0.16),e3=1-Math.pow(1-u,3);
