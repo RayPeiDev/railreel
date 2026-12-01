@@ -3411,6 +3411,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(e.type==='boss'){if(e.limp>0)e.limp=Math.max(0,e.limp-STEP);else e.grip=Math.max(0,(e.grip||0)-GRIP_DECAY*STEP);} // 本体の連打ゲージは時間で戻る
     if(e.cool>0){e.cool-=STEP;const k=Math.exp(-3*STEP);e.vx*=k;e.vy*=k;} // 分離したばかりの小さい敵：高熱で光っている間は、動きが止まっていき、攻撃もしない
     else if(e.type==='boss'){if(e.kind==='eyes')this.eyeBossAI(q,e,st);else if(e.kind==='prism')this.prismBossAI(q,e,st);else if(e.kind==='glass')this.glassBossAI(q,e,st);else if(e.kind==='iron')this.ironBossAI(q,e,st);else if(e.kind==='ice')this.iceBossAI(q,e,st);else this.bossAI(q,e,st);}
+    else if(this.free||this.rally){} // Free practice・Combo Rally：敵は自分からは一切動かない（うろうろ・突進・追尾・攻撃なし。叩かれた勢いだけで動く）
     else if(e.type==='eyes')this.eyesAI(q,e,st);
     else if(e.type==='beamer')this.beamerAI(q,e,st);
     else if(e.type==='clam')this.clamAI(q,e,st);
@@ -3435,7 +3436,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       }
     }
     }
-    if(!(e.type==='boss'&&e.sp>0))this.tangentPush(q,e);
+    if(!(e.type==='boss'&&e.sp>0)&&!(this.free||this.rally))this.tangentPush(q,e); // 射線上の敵を横へ押す補助も、free/rallyでは無し
     this.stepBody(e,q);
     if(e.fixed){e.x=e.bx;e.y=e.by;e.vx=e.vy=0;} // ビームを撃っている間は空間に固定（押されても動かない）
     if(e.dead)return;
