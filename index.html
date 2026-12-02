@@ -8,6 +8,28 @@
   ・録画データ（<script id="rep"> の中の window.REPLAY='GZ1:…'。約8万文字。行末\ で複数行）
   読み方：行番号は編集でずれるので当てにしない。上の目印（タグ・変数名・@font-face）を検索して、行番号を毎回取り直す。データの範囲（Phaser の script の中、@font-face とその続きの行、snd の script の中、REPLAY とその続きの行）は view / cat / 無制限の grep で開かない。それ以外のコードは、view の行範囲指定で普通に読んでよい。データ付近を表示する時は Python で行ごとに読み、各行を line[:200] のように切る（grep の出力を cut -c で切ると日本語が壊れるので、これもPythonで）。
   編集は、必要な行だけを文字列置換する。データの文字列を差し替える時は、継続行をまとめて1ブロックとして置き換える（途中の行だけ変えない）。 -->
+<!-- Third-party software / fonts bundled in this file -->
+<!--
+Phaser 3.90.0 (including its bundled Matter.js physics engine) — https://phaser.io
+  The MIT License (MIT)
+  Copyright (c) 2024 Phaser Studio Inc.
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Matter.js — https://brm.io/matter-js/
+  The MIT License (MIT)
+  Copyright (c) 2014 Liam Brummitt
+  (Same MIT permission notice and disclaimer as above.)
+
+Rajdhani (embedded as base64 web fonts, Light-to-Bold subset)
+  Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).
+  Licensed under the SIL Open Font License, Version 1.1 — https://openfontlicense.org (full text: https://scripts.sil.org/OFL)
+
+Bungee (embedded as a base64 web font)
+  Copyright 2008 The Bungee Project Authors (david@djr.com)
+  Licensed under the SIL Open Font License, Version 1.1 — https://openfontlicense.org (full text: https://scripts.sil.org/OFL)
+-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Rail Reel</title>
@@ -301,6 +323,7 @@ body.test.play:not(.tut):not(.free) #skip{display:block} /* テストモード�
 .pkr{flex:none;width:48px;height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid var(--c);border-radius:9px;background:linear-gradient(160deg,var(--b1),var(--b2));box-shadow:0 0 calc(var(--g)*.4) var(--c);text-shadow:none}.pkr em{font-style:normal;color:var(--c);font-size:15px;width:100%;height:100%;display:flex;justify-content:center;align-items:center;white-space:nowrap}.pkr em .ui{filter:drop-shadow(0 0 3px var(--c))}.pkr canvas{width:34px;height:34px;display:block}.pkr.sp{--c:#5df2d6;--b1:#123a3a;--b2:#0a1a24;--g:0px;border-color:transparent;box-shadow:none;background:linear-gradient(160deg,var(--b1),var(--b2)) padding-box,conic-gradient(from var(--a,0deg),#5df2d6,#7a8cff,#ff7ad9,#ffd24a,#5df2d6) border-box;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);animation:tcs 3s linear infinite} /* 特殊カードと同じ：切り欠きのある形＋流れる虹色の枠＋同じ背景 */
 body:not(.play) #tcHud,body.free #tcHud{display:none}
 .uc.lk{--c:#59627a;--b1:#1a1f2e;--b2:#0e1119;--g:0px;color:#59627a}.uc.lk em{text-shadow:none}
+#credits{font:500 11px/1.6 Rajdhani,system-ui,sans-serif;color:rgba(255,255,255,.45);text-align:center;padding:6px 8px 0;letter-spacing:.3px}#credits:first-line{font-weight:700;opacity:.8}
 #setList{width:min(92%,460px);margin:28px auto 0;display:flex;flex-direction:column;gap:12px;overflow-y:auto;touch-action:pan-y;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .tnR{gap:12px}.tnR span{flex:none;min-width:112px}.tnR input[type=range]{flex:1;min-width:0;accent-color:#3cc8ff}.tnR b{flex:none;min-width:54px;text-align:right;font-size:15px}
 .srow{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font:700 18px/1 Rajdhani,system-ui,sans-serif}
@@ -394,7 +417,7 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 <div id="ralRes"><div id="rrT">RALLY OVER</div><canvas id="rrM" width="320" height="320"></canvas><div id="rrE"></div><div id="rrD"></div><div id="rrS"></div><div id="rrN">NEW BEST!</div><div id="rrRow"><button id="rrRetry" class="pill" type="button">Retry</button><button id="rrHome" class="pill" type="button">Home</button></div><div class="shr" id="rrShr"></div></div><button id="ralExit" type="button">Exit</button>
 <div id="over"><canvas id="pile"></canvas>
   <div id="ovc"><div id="ovNew">NEW RECORD!</div><b id="ovb"></b><span id="ovs"></span><div id="ovPk"></div><div id="tap">Tap to retry</div><button id="homeBtn" class="pill" type="button">Home</button><div class="shr" id="ovShr"></div></div><div id="ovCoin" class="coinBox"><i class="cn"></i><span id="ovCoinN">0</span></div><div id="ovGain"></div></div>
-<div id="set"><div id="setTop"><button id="setBack" class="pill" type="button">Back</button><div id="setT">Settings</div></div><div id="setList"><div class="srow"><span>Sound FX</span><button id="sfxSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Sound FX"><i></i></button></div><div class="srow" id="fsRow"><span>Auto fullscreen</span><button id="fsSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto fullscreen"><i></i></button></div><div id="fsNote"></div><div class="srow"><span>Stick type</span><button id="ctlBtn" class="pill" type="button" style="margin:0;padding:10px 22px">Circle (Follow)</button></div><div class="srow"><span>Total play time</span><span id="ptVal">0m 0s</span></div><div class="srow stR"><span>Plays (all)</span><span id="stPl">-</span></div><div class="srow stR"><span>Time (all)</span><span id="stTm">-</span></div><div class="srow"><span>How to play</span><button id="tutRe" class="pill" type="button">Watch again</button></div></div></div>
+<div id="set"><div id="setTop"><button id="setBack" class="pill" type="button">Back</button><div id="setT">Settings</div></div><div id="setList"><div class="srow"><span>Sound FX</span><button id="sfxSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Sound FX"><i></i></button></div><div class="srow" id="fsRow"><span>Auto fullscreen</span><button id="fsSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto fullscreen"><i></i></button></div><div id="fsNote"></div><div class="srow"><span>Stick type</span><button id="ctlBtn" class="pill" type="button" style="margin:0;padding:10px 22px">Circle (Follow)</button></div><div class="srow"><span>Total play time</span><span id="ptVal">0m 0s</span></div><div class="srow stR"><span>Plays (all)</span><span id="stPl">-</span></div><div class="srow stR"><span>Time (all)</span><span id="stTm">-</span></div><div class="srow"><span>How to play</span><button id="tutRe" class="pill" type="button">Watch again</button></div><div id="credits">Credits<br>Phaser &copy; 2024 Phaser Studio Inc. (MIT)<br>Matter.js &copy; 2014 Liam Brummitt (MIT)<br>Rajdhani &copy; 2014 Indian Type Foundry (OFL 1.1)<br>Bungee &copy; 2008 The Bungee Project Authors (OFL 1.1)</div></div></div>
 <div id="shop"><div id="shopTop"><button id="shopBack" class="pill" type="button">Back</button><div class="coinBox"><i class="cn"></i><span id="shopCoin">0</span></div></div><div id="shopTabs"><button type="button" data-t="up">Upgrades</button><button type="button" data-t="sk">Skins</button></div><div id="shopRow"></div></div>
 <div id="ch"><div id="chTop"><button id="chBack" class="pill" type="button">Back</button><div id="chT">Challenges</div><div id="chTix" class="coinBox"><i class="cn"></i><span id="chCoin">0</span></div></div><div id="chList"></div></div>
 <div id="zk"><div id="zkTop"><button id="zkBack" class="pill" type="button">Back</button><div id="zkT">Upgrade Codex</div><div id="zkCnt"></div></div><div id="zkList"></div></div>
