@@ -2004,7 +2004,7 @@ const CHALL=[ // test＝達成の条件／pg＝進み具合の文／rw＝報酬�
   chGE('stdA30','Clear Stage 30 using only the Standard Harpoon',1500,'std',30,'Best run '),
   chGE('stdA50','Clear Stage 50 using only the Standard Harpoon',2000,'std',50,'Best run '),
   chGE('noh20','Clear Stage 20 without taking damage',800,'noHit',20,'Best run '),
-  {id:'fast10',nm:'Clear Stage 10 within 3 minutes',rw:400,test:S=>S.f10>0&&S.f10<=180,pg:S=>S.f10?'Best '+mmss(S.f10):'Not yet',pr:S=>[S.f10?Math.min(1,180/S.f10):0,1]},
+  {id:'fast10',nm:'Clear Stage 10 within 90 seconds',rw:400,test:S=>S.f10>0&&S.f10<=90,pg:S=>S.f10?'Best '+mmss(S.f10):'Not yet',pr:S=>[S.f10?Math.min(1,90/S.f10):0,1]},
   chGE('cards5','Hold 5 weapon cards in one run',300,'cards',5,'Best run '),
   chGE('laser3','Hold 3 Laser cards at once',300,'laser',3,'Best run '),
   chGE('shield10','Take 10 shield upgrades in one run',400,'shields',10,'Best run '),
@@ -2105,6 +2105,7 @@ const pile=document.getElementById('pile'),pctx=pile.getContext('2d');
 const hex=c=>'#'+c.toString(16).padStart(6,'0');
 function tri2(c,ax,ay,bx,by,cx,cy){c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.lineTo(cx,cy);c.closePath();c.fill();}
 function line2(c,w,col,al,x0,y0,x1,y1){c.globalAlpha=al;c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.globalAlpha=1;}
+function pileBig(ty){return ty==='pboss'||ty==='gboss'||ty==='iboss'||ty==='iceboss';} // 積もる時に「通常の敵を大きくした姿」で出すボス（色はそれぞれのボスのパレット。材質や細かい形は再現しない）
 function drawFoe2D(c,type){ // 実ゲームの見た目（盾つきボス含む）をCanvas2Dで再現
   const pal=type==='eboss'?EPAL.eyes:type==='pboss'?EPAL.prism:(EPAL[type]||EPAL.norm),c0=hex(pal.c0),c1=hex(pal.c1),c2=hex(pal.c2);
   if(type==='eboss'){ // 砲台のボス：紫の本体に、正面向きの二つの目と左右一つずつの砲台
@@ -2147,7 +2148,7 @@ function drawFoe2D(c,type){ // 実ゲームの見た目（盾つきボス含む�
       c.beginPath();qd.forEach((p,k)=>k?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.lineWidth=3;c.strokeStyle=c2;c.stroke();
     }
   }else{
-    c.save();if(type==='pboss')c.scale(BR/ER,BR/ER); // プリズムのボスは、目玉の敵を大きくした姿
+    c.save();if(pileBig(type))c.scale(BR/ER,BR/ER); // プリズムのボスは、目玉の敵を大きくした姿
     c.fillStyle=c1;
     for(let i=0;i<pal.n;i++){const a=i*Math.PI*2/pal.n,co=Math.cos(a),si=Math.sin(a),r0=ER-4;tri2(c,co*r0-si*9,si*r0+co*9,co*r0+si*9,si*r0-co*9,co*(ER+11),si*(ER+11));}
     c.fillStyle=c0;c.beginPath();c.arc(0,0,ER,0,7);c.fill();
@@ -2159,7 +2160,7 @@ function drawFoe2D(c,type){ // 実ゲームの見た目（盾つきボス含む�
 }
 // 物理はPhaser同梱のMatter.jsを利用（回転・摩擦・反発つき。追加の読み込み不要）
 const M=Phaser.Physics.Matter.Matter;
-const PRAD=ty=>ty==='boss'?63:ty==='eboss'?70:ty==='pboss'?BR+14:36; // 積もる時の敵の半径
+const PRAD=ty=>ty==='boss'?63:ty==='eboss'?70:pileBig(ty)?BR+14:36; // 積もる時の敵の半径
 const ovCoinBox=document.getElementById('ovCoin'),ovGainEl=document.getElementById('ovGain');
 const CHG=0.14,BOUNCE=1.3,FLYD=0.5; // 溜め／跳ね回る／コインが所持金へ飛ぶ（各秒数）
 let pileRaf=0,pileCtl=null;
@@ -2175,7 +2176,7 @@ function burstCoins(C){ // 溜め終わり：敵が一斉に弾けてコイン�
   const{eng,k,W,H}=C;
   eng.gravity.y=1.1;eng.enableSleeping=false;
   M.Composite.add(eng.world,M.Bodies.rectangle(W/2,-50,W*3,100,{isStatic:true,restitution:0.9})); // 天井を足して、画面全体を箱にする
-  const wt=ty=>ty==='boss'||ty==='eboss'||ty==='pboss'?3:1;let sw=0;for(const b of C.bodies)sw+=wt(b.label);
+  const wt=ty=>ty==='boss'||ty==='eboss'||pileBig(ty)?3:1;let sw=0;for(const b of C.bodies)sw+=wt(b.label);
   const want=clamp(Math.round(lastGain/3),6,300),rb=clamp(8*k,5,10),coins=[];let sparkLeft=240;
   for(const b of C.bodies){
     const R=PRAD(b.label)*k,n=Math.max(1,Math.round(want*wt(b.label)/sw)),cx=b.position.x,cy=b.position.y;
