@@ -965,10 +965,13 @@ const unlock=()=>{try{
     const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     navigator.audioSession.type=ios?'playback':'ambient';
   }
-  if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  // 'suspended' だけでなく、iOS独自の 'interrupted' でも再開する
+  if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
   loadSnds(); // 埋め込み音声（ファイル末尾のSOUNDS）のデコードを始める
 }catch(_){}};
 ['pointerdown','pointerup','touchend','keydown'].forEach(t=>addEventListener(t,unlock,{passive:true}));
+// 裏から復帰した時にも再開を試す（失敗しても次のタップで unlock が再試行する）
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlock();});
 /* --- 埋め込み音声：ファイル末尾近く（<script id="rep"> の1つ前）の <script id="snd"> に window.SOUNDS={名前:'data:audio/...;base64,...'} で入れてある。playSnd('名前',音量) で鳴らす（まだ読み込めていない時はfalseを返すので、従来の合成音に切り替える） --- */
 const SND_BUF={};
 const SND_PEND={}; // デコード中の音の目印（終わったら解決する）。最初の操作が「撃つ」のとき、読み込みを待って本物の音を鳴らすのに使う
@@ -1860,7 +1863,8 @@ ctlBtn.addEventListener('pointerup',e=>{e.stopPropagation();save.stkMode=({follo
 document.getElementById('tutRe').addEventListener('pointerup',e=>{save.tut=0;tutReset();persist();e.target.textContent='Starts next play';});
 document.getElementById('setBtn').addEventListener('pointerup',()=>{updSet();setEl.style.display='flex';stShow();});
 document.getElementById('setBack').addEventListener('pointerup',()=>{setEl.style.display='none';});
-sfxSw.addEventListener('pointerup',()=>{save.sfx=!save.sfx;persist();updSet();if(save.sfx){unlock();sfx(900,1500,0.1,0.3,'triangle');}else if(AC&&AC.state==='running')AC.suspend();}); // オフにしたら音声機能も止めて、他の再生を邪魔しない // 効果音のオン／オフ（オンにした時だけ確認音）
+// オフにした時は、iPhoneの音声モードを 'ambient' に戻して、他アプリの音楽を邪魔しないようにする
+sfxSw.addEventListener('pointerup',()=>{save.sfx=!save.sfx;persist();updSet();if(save.sfx){unlock();sfx(900,1500,0.1,0.3,'triangle');}else{try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(_){}if(AC&&AC.state!=='suspended')AC.suspend();}}); // オフにしたら音声機能も止めて、他の再生を邪魔しない // 効果音のオン／オフ（オンにした時だけ確認音）
 /* ===== テストモード用の調整：設定画面のスライダー（壁の反発・空気抵抗・自機のサイズ・引く力）。値は端末に保存。通常モードでは作らない ===== */
 if(TEST_MODE){(()=>{
 const list=document.getElementById('setList'),how=document.getElementById('tutRe').parentNode;
