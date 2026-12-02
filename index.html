@@ -5172,6 +5172,11 @@ g.lineStyle(1.5,0xffffff,0.85*al);g.strokeTriangle(ax,ay,bx,by,cx,cy);
 g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
     for(const e of this.es)if(e.kind==='prism'&&!e.dead)this.drawPrism(g,e.pr); // プリズム（敵より下に描く）
     this.holeDraw(g); // ブラックホール（敵より下に描く）
+    if(!this.gone){ // 敵より下に描く。銛は本体・左右とも、真ん中の銛（装飾つき）を一番上に描く（左右の銛・紐は本体の下、紐は本体の上）
+      const hl=[{h,rope:this.rope,main:true,taut:undefined}];for(const x of this.ex)hl.push({h:x.h,rope:x.rope,main:false,taut:x.taut});
+      hl.sort((a,b)=>(a.h&&!a.h.slot?1:0)-(b.h&&!b.h.slot?1:0));
+      for(const o of hl)this.drawHarp(g,q,o.h,o.rope,o.main,o.taut,'harp');
+    }
     // 敵
     for(const e of this.es){
       if(e.hIn)continue; // 穴の中に入った敵は見えない
@@ -5255,11 +5260,6 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
       const ux=Math.cos(q.psi),uy=Math.sin(q.psi),dist=Math.hypot(aimT.x-q.pvx,aimT.y-q.pvy);
       g.lineStyle(2,aimT.crystal?0x7fe9ff:0xffb347,0.28);
       for(let t=40;t<dist-(aimT.r||ER)-6;t+=15)g.lineBetween(q.pvx+ux*t,q.pvy+uy*t,q.pvx+ux*(t+6),q.pvy+uy*(t+6));
-    }
-    { // 銛は本体・左右とも、真ん中の銛（装飾つき）を一番上に描く（左右の銛・紐は本体の下、紐は本体の上）
-      const hl=[{h,rope:this.rope,main:true,taut:undefined}];for(const x of this.ex)hl.push({h:x.h,rope:x.rope,main:false,taut:x.taut});
-      hl.sort((a,b)=>(a.h&&!a.h.slot?1:0)-(b.h&&!b.h.slot?1:0));
-      for(const o of hl)this.drawHarp(g,q,o.h,o.rope,o.main,o.taut,'harp');
     }
     if(this.shn>0){ // シールド（自機・スタミナより下に描く。中は塗らず枠線のみ）：自機を覆って回る正方形。1枚目が本体を覆い、2枚目以降は同じ角度でほんの少し外側に重なる。色は枚数ごとに変わる
       const cx=q.p.x+Math.cos(q.phi)*8,cy=q.p.y+Math.sin(q.phi)*8;
