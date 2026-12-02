@@ -997,7 +997,10 @@ const unlock=()=>{try{
 }catch(_){}};
 ['pointerdown','pointerup','touchend','keydown'].forEach(t=>addEventListener(t,unlock,{passive:true}));
 // 裏から復帰した時にも再開を試す（失敗しても次のタップで unlock が再試行する）
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlock();});
+// 裏→表に戻った時：iPhoneなどでは、音声の状態が 'running' のまま実際には無音になることがある（設定でオフ→オンにすると直る）。同じ手順（一度止めてから、音声モードを付け直して再開）を自動で行う
+const acReset=()=>{if(!AC||!save.sfx)return;let p;try{p=AC.suspend();}catch(_){}Promise.resolve(p).catch(()=>{}).then(()=>{try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(_){}unlock();});};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(AC)acReset();else unlock();}});
+addEventListener('pageshow',e=>{if(e.persisted)acReset();});
 /* --- 埋め込み音声：ファイル末尾近く（<script id="rep"> の1つ前）の <script id="snd"> に window.SOUNDS={名前:'data:audio/...;base64,...'} で入れてある。playSnd('名前',音量) で鳴らす（まだ読み込めていない時はfalseを返すので、従来の合成音に切り替える） --- */
 const SND_BUF={};
 const SND_PEND={}; // デコード中の音の目印（終わったら解決する）。最初の操作が「撃つ」のとき、読み込みを待って本物の音を鳴らすのに使う
@@ -2420,7 +2423,8 @@ function ralStart(){freeNext=true;rallyNext=true;testPick='default';ralRes.class
 document.getElementById('rlBtn').addEventListener('pointerup',ralStart);
 document.getElementById('rrRetry').addEventListener('pointerup',e=>{e.stopPropagation();ralStart();});
 document.getElementById('rrHome').addEventListener('pointerup',e=>{e.stopPropagation();ralRes.classList.remove('on');goHome();});
-document.getElementById('ralExit').addEventListener('pointerup',e=>{e.stopPropagation();ralRes.classList.remove('on');comboEl.style.opacity=0;goHome();});
+document.getElementById('ralExit').addEventListener('pointerup',e=>{e.stopPropagation();const sc=game.scene.scenes[0];if(sc&&sc.rally&&sc.ralFinish&&!sc.ralEnd){sc.ralEnding=true;sc.ralFinish();return;} // Exit：スローを待たず、その時点の記録でリザルト画面へ
+ralRes.classList.remove('on');comboEl.style.opacity=0;goHome();});
 /* ===== シーン ===== */
 class Main extends Phaser.Scene{
   create(){
