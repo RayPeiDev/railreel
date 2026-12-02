@@ -583,7 +583,7 @@ const SHAPES=['line','square','circle','tri']; // ステージ5つごとに、�
 const BOSS_AT={5:'boss',10:'eboss',15:'gboss',20:'pboss',25:'iboss',30:'iceboss'};
 const ICE_ORB=95,ICE_TIP=26,ICE_CHG=1.1,ICE_FIRE=3.2,ICE_ROT=0.25,ICE_W=36,ICE_WAIT=[1.8,2.8],ICE_FAR=2600,ICE_BRK=110,ICE_MINLEN=100,ICE_LIFE=10,ICE_REV=15,ICE_FADE=0.7,ICE_BF=0.5; // 氷のボス：ICE_ORB＝結晶が浮かぶ距離の目安／ICE_TIP＝雪の結晶の腕の長さ／ICE_CHG＝ビームの溜め（予告線）の秒数／ICE_FIRE＝ビームが出ている秒数／ICE_ROT＝ビームの回る速さ(rad/秒)／ICE_W＝ビームの太さ／ICE_WAIT＝次の攻撃までの間隔の範囲／ICE_FAR＝ビームの長さ（壁を突き抜けて画面の外まで）
 const IB_N=4,IB_GAP=0.55,IB_FORM=0.35,IB_SHAKE=0.9,IB_WAIT=[2.8,3.8],IB_ACC=3200,IB_VMAX=1700,IB_HB=[60,76]; // 鉄のボス：IB_N＝1回に作る塊の数／IB_GAP＝塊を作る間隔(秒)／IB_FORM＝作られる時間／IB_SHAKE＝振動して予告する時間／IB_WAIT＝次の攻撃までの間隔の範囲／IB_ACC・IB_VMAX＝落ちる加速と最高速／IB_HB＝塊の一辺の半分の大きさの範囲
-const PB_N=6,PB_GAP=0.32,PB_WAIT=2.6,PB_CHG=0.14,PB_SPD=700,PB_EMIT=0.1,PB_IN=PB_SPD,PB_REF=10,PB_R=78,PB_ROT=0.35,PB_ORB=175,PB_COL=0x7fe3ff,PB_HIT=0xdaf6ff; // プリズムのボス：1回に撃つ光線の数／光線どうしの間隔(秒)／撃ち終わってから次までの待ち(秒)／溜め(秒)／光線の速さ／出続ける時間(秒)／プリズムの中を進む速さ／プリズム内の反射回数／プリズムの大きさ(外接円の半径)／プリズムの回る速さ(rad/秒)／本体がプリズムのまわりを回る半径／光線の色・当たった点の色
+const PB_N=6,PB_GAP=0.32,PB_WAIT=2.6,PB_CHG=0.14,PB_SPD=500,PB_EMIT=0.1,PB_IN=PB_SPD,PB_REF=10,PB_R=78,PB_ROT=0.35,PB_ORB=175,PB_COL=0x7fe3ff,PB_HIT=0xdaf6ff; // プリズムのボス：1回に撃つ光線の数／光線どうしの間隔(秒)／撃ち終わってから次までの待ち(秒)／溜め(秒)／光線の速さ／出続ける時間(秒)／プリズムの中を進む速さ／プリズム内の反射回数／プリズムの大きさ(外接円の半径)／プリズムの回る速さ(rad/秒)／本体がプリズムのまわりを回る半径／光線の色・当たった点の色
 const BOSS_HP_SLOPE=45.6,BOSS_HP_K=2; // ボスのHPのステージごとの伸び（雑魚はENEMY_HP_SLOPE）／ボスのHPの倍率。HP＝(100＋伸び×(ステージ−1))×倍率
 const GL_MAX=6,GL_SW=0.8,GL_KR=20,GL_KHP=10,GL_KNX=[3.5,6]; // GL_KNX＝小さい敵が次に動く（突進する）までの間隔(秒)の範囲。大きくするほど突進が減る
 // // ガラスのボス：小さい敵が同時にいられる数／玉が膨らんで分離するまでの時間(秒)／小さい敵の半径／小さい敵のHP
