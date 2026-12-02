@@ -125,7 +125,7 @@ body:not(.play) #tutc{display:none}
 #pile{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #ovc{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:8vh;text-shadow:0 2px 10px rgba(0,0,0,.9)}
 #ovc{isolation:isolate}#ovc.fo{opacity:0;pointer-events:none}#ovc::before{content:"";position:absolute;z-index:-1;inset:-40px -70px calc(8vh - 20px);background:radial-gradient(ellipse at center,rgba(6,8,18,.6) 0%,rgba(6,8,18,.5) 55%,rgba(6,8,18,0) 100%);pointer-events:none} /* 文字・ボタンの後ろの暗い下地（積もった敵と混ざらないように） */
-#ovc b{font-size:38px}#ovc span{font-size:17px;opacity:1;line-height:1.6;text-align:center}#ovc span em{color:#ffd24a;font-style:italic;font-weight:900}
+#ovc b{font-size:38px}#ovc span{font-size:17px;opacity:1;line-height:1.6;text-align:center}#ovc .ovK{color:#ff7a7a;font-weight:800;-webkit-text-stroke:.5px currentColor}#ovc .ovC{color:#ffd24a;font-weight:800;-webkit-text-stroke:.5px currentColor}#ovc span em{color:#ffd24a;font-style:italic;font-weight:900}
 #tap{margin-top:30px;font:900 34px/1.2 Rajdhani,system-ui,sans-serif;color:#ffd24a;white-space:nowrap;animation:tapz 1s ease-in-out infinite alternate;text-shadow:0 0 18px rgba(255,179,71,.7),0 3px 10px rgba(0,0,0,.9)}
 @keyframes tapz{from{transform:scale(.82)}to{transform:scale(1.22)}}
 .pill{margin-top:34px;padding:13px 30px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:700 17px/1 Rajdhani,system-ui,sans-serif;letter-spacing:1px;cursor:pointer;text-shadow:none}
@@ -297,8 +297,8 @@ body.test.play:not(.tut):not(.free) #skip{display:block} /* テストモード�
 .hbar{display:inline-block;box-sizing:border-box;height:.5em;margin-right:.5em;border:2px solid #ff6e8c;border-radius:6px;background:rgba(255,110,140,.15);overflow:hidden}
 .hbar i{display:block;height:100%;background:#ff6e8c}
 #tcHud{position:absolute;left:16px;top:calc(84px + env(safe-area-inset-top,0px));display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100vw - 32px);pointer-events:none}.tch{position:relative;width:30px;height:30px;border:1px solid #5df2d6;border-radius:8px;background:rgba(10,26,36,.7)}.tch canvas{width:100%;height:100%;display:block}.tch b{position:absolute;right:-3px;bottom:-5px;font:900 11px/1 Rajdhani,system-ui;color:#5df2d6}.tch.empty{border:1px dashed rgba(93,242,214,.4);background:rgba(10,26,36,.3)}.tch.multi{border:2px solid #ffb347;box-shadow:0 0 8px rgba(255,179,71,.55);background:rgba(48,28,8,.75)}.tch.multi b{right:-4px;bottom:-6px;padding:1px 3px;border-radius:5px;background:#ffb347;color:#2a1600;font-size:12px}
-#ovPk{display:none;flex-direction:column;gap:3px;width:min(92vw,330px);max-height:26vh;overflow-y:auto;padding:4px 6px;border-radius:10px;background:rgba(6,8,18,.55);-webkit-overflow-scrolling:touch;pointer-events:auto}
-.pkr{display:flex;align-items:center;gap:8px;padding:2px 6px;border-left:3px solid var(--c);border-radius:4px;background:rgba(255,255,255,.05);text-shadow:none;text-align:left}.pkr s{text-decoration:none;font:700 11px/1 Rajdhani,system-ui;opacity:.55;width:18px;text-align:right}.pkr em{font-style:normal;color:var(--c);font-size:15px;width:44px;display:flex;justify-content:center;align-items:center;white-space:nowrap}.pkr canvas{width:26px;height:26px;display:block}.pkr p{margin:0;flex:1;font:700 14px/1.2 Rajdhani,system-ui;color:#fff}.pkr i{font:700 11px/1 Rajdhani,system-ui;opacity:.6;font-style:normal}.pkr.sp{--c:#5df2d6}
+#ovPk{display:none;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:5px;width:min(92vw,330px);max-height:26vh;overflow-y:auto;padding:4px 6px;border-radius:10px;background:rgba(6,8,18,.55);-webkit-overflow-scrolling:touch;pointer-events:auto}
+.pkr{flex:none;width:48px;height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid var(--c);border-radius:9px;background:linear-gradient(160deg,var(--b1),var(--b2));box-shadow:0 0 calc(var(--g)*.4) var(--c);text-shadow:none}.pkr em{font-style:normal;color:var(--c);font-size:15px;width:100%;height:100%;display:flex;justify-content:center;align-items:center;white-space:nowrap}.pkr em .ui{filter:drop-shadow(0 0 3px var(--c))}.pkr canvas{width:34px;height:34px;display:block}.pkr.sp{--c:#5df2d6;--b1:#123a3a;--b2:#0a1a24;--g:0px;border-color:transparent;box-shadow:none;background:linear-gradient(160deg,var(--b1),var(--b2)) padding-box,conic-gradient(from var(--a,0deg),#5df2d6,#7a8cff,#ff7ad9,#ffd24a,#5df2d6) border-box;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);animation:tcs 3s linear infinite} /* 特殊カードと同じ：切り欠きのある形＋流れる虹色の枠＋同じ背景 */
 body:not(.play) #tcHud,body.free #tcHud{display:none}
 .uc.lk{--c:#59627a;--b1:#1a1f2e;--b2:#0e1119;--g:0px;color:#59627a}.uc.lk em{text-shadow:none}
 #setList{width:min(92%,460px);margin:28px auto 0;display:flex;flex-direction:column;gap:12px;overflow-y:auto;touch-action:pan-y;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
@@ -2416,13 +2416,13 @@ class Main extends Phaser.Scene{
   tcPool(){ // 特殊カードの候補：取るほど出にくくなる（×TC_DECAYずつ）。上限のあるものは取りきったら出ない
     return TC.filter(t=>this.n(t.id)<t.max&&this.heldN()<this.slotN()).map(t=>({id:'tc_'+t.id,tc:1,tid:t.id,rk:-1,w:TC_W*Math.pow(TC_DECAY,this.n(t.id)),nm:t.nm,ds:this.n(t.id)?t.up:t.ds}));
   }
-  fillPicks(){ // リザルト画面：今回取った強化を、取った順に一覧にする（通常カードはランク色、特殊カードは虹色の枠）
+  fillPicks(){ // リザルト画面：今回取った強化を、取った順に、アイコンだけの四角いタイルで並べる（通常カードはランク色、特殊カードは強化カードと同じ虹色の枠）
     const el=document.getElementById('ovPk');if(!el)return;el.innerHTML='';el.style.display=this.picks.length?'flex':'none';
     this.picks.forEach((p,i)=>{
       const sp=p.id.slice(0,3)==='tc_',u=sp?TC.find(t=>t.id===p.id.slice(3)):UPG.find(t=>t.id===p.id);if(!u)return;
       const r=document.createElement('div');r.className='pkr '+(sp?'sp':'r'+u.rk);
-      r.innerHTML='<s>'+(i+1)+'</s><em></em><p>'+u.nm+'</p><i>ST '+p.st+'</i>';
-      const em=r.querySelector('em');if(sp)em.appendChild(tcCanvas(u.id,1,26));else em.innerHTML=ucIc(u.ic);
+      r.innerHTML='<em></em>';r.title=u.nm+' ST '+p.st; // 四角いタイルにアイコンだけ（名前・順番・STは出さない）
+      const em=r.querySelector('em');if(sp)em.appendChild(tcCanvas(u.id,1,34));else em.innerHTML=ucIc(u.ic);
       el.appendChild(r);
     });
     el.scrollTop=0;
@@ -3510,7 +3510,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   }
   finish(){ // ゲームオーバー（やられた時／一時停止メニューの「終了」）：結果を確定して、倒された瞬間の画面をしばらく見せてから結果画面を出す
       if(this.hole)this.holeClear();this.over=true;const gain=Math.round(coinsFor(this.stage)*(1+0.1*puLv('coin'))),isNew=this.stage>save.best;if(isNew)save.best=this.stage;const rm=this.runMax||0,isNewD=rm>save.maxDmg;if(isNewD)save.maxDmg=rm;save.coins+=gain;if(!this.tutOn&&!this.free){save.chp.runs=(save.chp.runs||0)+1;if(gain>(save.chp.rc||0))save.chp.rc=gain;}persist();chkCh(this);document.getElementById('ovNew').style.display=isNew?'block':'none';updCoin();lastGain=gain;document.getElementById('ovCoinN').textContent=save.coins-gain;ovGainEl.classList.remove('show');
-      {const sg=this.stage,kl=this.kills,rmx=this.runMax||0,lg=this.log.slice();mkShare('ovShr',()=>'Rail Reel: reached STAGE '+sg+' ('+kl+' kills)',()=>({label:'GAME OVER',big:'STAGE '+sg,sub:'Kills '+kl+'  /  Max damage '+rmx,marble:false,log:lg}));}document.getElementById('ovb').textContent='STAGE '+this.stage;this.fillPicks();ovs.innerHTML='Kills '+this.kills+' / Coins +'+gain+'<br>Max damage '+rm+(isNewD?' <em>NEW!</em>':' (Best: '+save.maxDmg+')');
+      {const sg=this.stage,kl=this.kills,rmx=this.runMax||0,lg=this.log.slice();mkShare('ovShr',()=>'Rail Reel: reached STAGE '+sg+' ('+kl+' kills)',()=>({label:'GAME OVER',big:'STAGE '+sg,sub:'Kills '+kl+'  /  Max damage '+rmx,marble:false,log:lg}));}document.getElementById('ovb').textContent='STAGE '+this.stage;this.fillPicks();ovs.innerHTML='Kills <span class="ovK">'+this.kills+'</span> / Coins <span class="ovC">+'+gain+'</span><br>Max damage '+rm+(isNewD?' <em>NEW!</em>':' (Best: '+save.maxDmg+')');
       ovAt=performance.now()+DEATH_WAIT*1000;setTimeout(()=>{document.getElementById('ovc').classList.remove('fo');overEl.style.display='flex';ovAt=performance.now();startPile(this.log);},DEATH_WAIT*1000); // 倒された瞬間の画面をしばらく見せてから、結果画面を出す
   }
   endRun(){ // 一時停止メニューの「終了」：その場で自機が爆発（音は爆弾の砲台と同じ boom）して、結果画面へ
