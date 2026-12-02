@@ -11,6 +11,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Rail Reel</title>
+<meta name="description" content="Rail Reel is a quick arcade game. Chain big combos, defeat enemies, and see how far you can get. Play right in your browser.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rail Reel"><meta property="og:title" content="Rail Reel"><meta property="og:description" content="Rail Reel is a quick arcade game. Chain big combos, defeat enemies, and see how far you can get. Play right in your browser.">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Rail Reel"><meta name="twitter:description" content="Rail Reel is a quick arcade game. Chain big combos, defeat enemies, and see how far you can get. Play right in your browser.">
 <style>
 *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#101728;overflow:hidden;touch-action:none;overscroll-behavior:none}
@@ -215,7 +218,7 @@ body.play.rally #ralExit{display:block}
 #rrS{font:700 18px/1.3 Rajdhani,system-ui,sans-serif;letter-spacing:2px;color:rgba(255,255,255,.75)}
 #rrN{display:none;font:400 30px/1 Bungee,Rajdhani,system-ui,sans-serif;font-style:italic;color:#ffd24a;animation:ralp .5s ease-in-out infinite}
 #rrRow{display:flex;gap:16px;margin-top:10px}
-.shr{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px;max-width:300px}.shr button{padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:700 12px/1 Rajdhani,system-ui,sans-serif;letter-spacing:.5px;cursor:pointer;text-shadow:none}.shr button:active{background:rgba(255,255,255,.28)}
+.shr{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px;max-width:300px}.shr button{padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:700 12px/1 Rajdhani,system-ui,sans-serif;letter-spacing:.5px;cursor:pointer;text-shadow:none}.shr button:active{background:rgba(255,255,255,.28)}.shr button svg{width:14px;height:14px;display:block;fill:currentColor}.shr .thm{flex-basis:100%;display:flex;justify-content:center;min-height:min(112px,15vh)}.shr .thm img{width:min(112px,15vh);height:min(112px,15vh);border-radius:8px;border:1px solid rgba(255,255,255,.3);box-shadow:0 2px 10px rgba(0,0,0,.5)}
 #fsHintX{flex:0 0 auto;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:rgba(255,255,255,.7);font:400 22px/1 system-ui,sans-serif;cursor:pointer}
 #fsBtn .x{display:none}
 body.isfs #fsBtn .e{display:none}
@@ -291,6 +294,8 @@ body.test.play:not(.tut):not(.free) #skip{display:block} /* テストモード�
 .uc.sp{--c:#5df2d6;--b1:#123a3a;--b2:#0a1a24;--g:0px;border-color:transparent;background:linear-gradient(160deg,var(--b1),var(--b2)) padding-box,conic-gradient(from var(--a,0deg),#5df2d6,#7a8cff,#ff7ad9,#ffd24a,#5df2d6) border-box;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);animation:uin .35s cubic-bezier(.2,1.4,.4,1) backwards,tcs 3s linear infinite;animation-delay:calc(var(--i)*.09s),0s} /* 特殊カード：切り欠きのある形＋流れる虹色の枠 */
 .uc.sp i{font-size:11px;letter-spacing:1.5px;font-style:normal}.uc.sp em{margin-top:12px}.uc.sp canvas{width:56px;height:56px;display:block}.uc.sp span{font:600 11px/1.2 Rajdhani,system-ui;opacity:.8;padding:0 4px}
 .hpn{font:900 1em Rajdhani,system-ui;letter-spacing:1px;margin-right:.4em}
+.hbar{display:inline-block;box-sizing:border-box;height:.5em;margin-right:.5em;border:2px solid #ff6e8c;border-radius:6px;background:rgba(255,110,140,.15);overflow:hidden}
+.hbar i{display:block;height:100%;background:#ff6e8c}
 #tcHud{position:absolute;left:16px;top:calc(84px + env(safe-area-inset-top,0px));display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100vw - 32px);pointer-events:none}.tch{position:relative;width:30px;height:30px;border:1px solid #5df2d6;border-radius:8px;background:rgba(10,26,36,.7)}.tch canvas{width:100%;height:100%;display:block}.tch b{position:absolute;right:-3px;bottom:-5px;font:900 11px/1 Rajdhani,system-ui;color:#5df2d6}.tch.empty{border:1px dashed rgba(93,242,214,.4);background:rgba(10,26,36,.3)}.tch.multi{border:2px solid #ffb347;box-shadow:0 0 8px rgba(255,179,71,.55);background:rgba(48,28,8,.75)}.tch.multi b{right:-4px;bottom:-6px;padding:1px 3px;border-radius:5px;background:#ffb347;color:#2a1600;font-size:12px}
 #ovPk{display:none;flex-direction:column;gap:3px;width:min(92vw,330px);max-height:26vh;overflow-y:auto;padding:4px 6px;border-radius:10px;background:rgba(6,8,18,.55);-webkit-overflow-scrolling:touch;pointer-events:auto}
 .pkr{display:flex;align-items:center;gap:8px;padding:2px 6px;border-left:3px solid var(--c);border-radius:4px;background:rgba(255,255,255,.05);text-shadow:none;text-align:left}.pkr s{text-decoration:none;font:700 11px/1 Rajdhani,system-ui;opacity:.55;width:18px;text-align:right}.pkr em{font-style:normal;color:var(--c);font-size:15px;width:44px;display:flex;justify-content:center;align-items:center;white-space:nowrap}.pkr canvas{width:26px;height:26px;display:block}.pkr p{margin:0;flex:1;font:700 14px/1.2 Rajdhani,system-ui;color:#fff}.pkr i{font:700 11px/1 Rajdhani,system-ui;opacity:.6;font-style:normal}.pkr.sp{--c:#5df2d6}
@@ -1300,7 +1305,7 @@ function setPaused(v){
   const sc=game.scene.scenes[0];
   if(v&&(screen!=='play'||!sc||sc.over||sc.pickOn||sc.tutOn||sc.free))return; // 止められるのは、通常のプレイ中だけ
   paused=v;
-  if(v)beamHumStopAll(); // ビームの持続音は止める
+  if(v){beamHumStopAll();holeHumStopAll();} // ビームの持続音は止める
   if(v){ // 押しっぱなしの操作は離したことにする（再開した瞬間に撃ったり動いたりしない）
     fireId=null;stickId=null;sx=sy=0;knX=knY=0;fireQ=false;kfire=false;stk.style.left=stk.style.top=stk.style.bottom='';
   }
@@ -1423,14 +1428,35 @@ const TC=[ // 特殊カード（旧・砲台の効果）。三択に混ざり、
   {id:'firework',nm:'Fireworks',ds:'Fuse sets off a firework',up:'+15 firework damage',max:99},
   {id:'magnet',nm:'Magnet',ds:'Enemies cling to it',up:'+25% slam damage shared',max:3},
   {id:'frost',nm:'Frost',ds:'Freeze, then shatter',up:'Shatter damage +1×',max:99},
-  {id:'elec',nm:'Electric',ds:'Zaps the stuck enemy every 1s; lightning jumps to nearby enemies',up:'',max:1}
+  {id:'elec',nm:'Electric',ds:'Zaps the stuck enemy every 1s; lightning jumps to nearby enemies',up:'',max:1},
+  {id:'bhole',nm:'Black Hole',ds:'10% on slam: a black hole swallows everything, then spits enemies out',up:'',max:1}
 ];
 const TC_W=12,TC_DECAY=0.7;
+/* --- Black Hole（新しい特殊カード）：叩きつけた時に一定の確率でブラックホールが出て、敵と光線を全部吸い込み、1体ずつ反対側へ吐き出して消える --- */
+const HOLE_P=0.10,HOLE_R=64,HOLE_RI=96,HOLE_RO=198,HOLE_GROW=2.8,HOLE_SHRINK=2.2,HOLE_GAP=0.32,HOLE_SPIT=3200; // 出る確率／穴の半径・円盤の内側と外側の半径／ゆっくり出てくる秒数／小さくなって消える秒数／吐き出す間隔(秒)／吐き出す速さ
+const HOLE_PAL=[[200,250,255],[90,200,255],[150,100,255],[220,60,200]]; // 青紫のネオン円盤（内側→外側）
+const holeCol=u=>{const k=Math.min(1,Math.max(0,u))*(HOLE_PAL.length-1),i=Math.min(HOLE_PAL.length-2,k|0),f=k-i,a=HOLE_PAL[i],b=HOLE_PAL[i+1];return(Math.round(a[0]+(b[0]-a[0])*f)<<16)|(Math.round(a[1]+(b[1]-a[1])*f)<<8)|Math.round(a[2]+(b[2]-a[2])*f);};
+const HOLE_STOPS=new Set();
+function holeHum(){ // 出ている間の宇宙の音（低いうなり）
+  if(!AC||!save.sfx)return null;
+  const c=AC,g=c.createGain(),lp=c.createBiquadFilter();g.gain.value=0;lp.type='lowpass';lp.frequency.value=220;lp.connect(g);g.connect(c.destination);
+  const os=[[44,'sawtooth'],[44.9,'sawtooth'],[66.3,'sine']].map(a=>{const o=c.createOscillator();o.type=a[1];o.frequency.value=a[0];o.connect(lp);o.start();return o;});
+  const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.18;lg.gain.value=.08;l.connect(lg).connect(g.gain);l.start();g.gain.linearRampToValueAtTime(.2,c.currentTime+2);
+  const h={live:true,stop(){if(!h.live)return;h.live=false;HOLE_STOPS.delete(h);g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.3);setTimeout(()=>{try{os.forEach(o=>o.stop());l.stop();}catch(_){}},1500);}};
+  HOLE_STOPS.add(h);return h;
+}
+function holeHumStopAll(){for(const h of [...HOLE_STOPS])h.stop();}
+function bhIcon(x,P){ // カード・HUD用のアイコン：黒い穴と青紫の円盤
+  const c=P/2,R=P*0.2;x.save();x.translate(c,c);x.rotate(-0.4);
+  for(const[k,col,w]of[[1.9,'rgba(220,60,200,.6)',.11],[1.6,'rgba(150,100,255,.85)',.1],[1.35,'rgba(90,200,255,.95)',.08]]){x.strokeStyle=col;x.lineWidth=P*w;x.beginPath();x.ellipse(0,0,R*k*1.35,R*k*0.42,0,0,6.283);x.stroke();}
+  x.fillStyle='#000';x.beginPath();x.arc(0,0,R,0,6.283);x.fill();x.strokeStyle='rgba(255,243,222,.95)';x.lineWidth=P*0.03;x.stroke();
+  x.strokeStyle='rgba(90,200,255,.95)';x.lineWidth=P*0.08;x.beginPath();x.ellipse(0,0,R*1.35*1.35,R*1.35*0.42,0,0,Math.PI);x.stroke();x.restore();
+}
 /* 特殊カード・HUD用：その銛の絵（ゲーム中と同じ harpoonRaw を Canvas2D に流し込む）。n＝重ねた枚数 */
 function cvG(x){const col=(c,a)=>'rgba('+(c>>16&255)+','+(c>>8&255)+','+(c&255)+','+a+')',tri=(a,b,c,d,e,f)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.lineTo(e,f);x.closePath();};
   return{fillStyle:(c,a=1)=>{x.fillStyle=col(c,a);},lineStyle:(w,c,a=1)=>{x.lineWidth=w;x.strokeStyle=col(c,a);},fillRect:(a,b,c,d)=>x.fillRect(a,b,c,d),fillCircle:(a,b,r)=>{x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.fill();},strokeCircle:(a,b,r)=>{x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.stroke();},fillTriangle:(...v)=>{tri(...v);x.fill();},lineBetween:(a,b,c,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();},beginPath:()=>x.beginPath(),moveTo:(a,b)=>x.moveTo(a,b),lineTo:(a,b)=>x.lineTo(a,b),strokePath:()=>x.stroke()};}
 function tcCanvas(id,n=1,W=64){
-  const S=Math.min(3,Math.max(2,window.devicePixelRatio||2)),cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=cv.height=W*S;const g=cvG(x);
+  const S=Math.min(3,Math.max(2,window.devicePixelRatio||2)),cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=cv.height=W*S;const g=cvG(x);if(id==='bhole'){bhIcon(x,W*S);return cv;}
   x.translate(W/2*S,W/2*S);x.rotate(-Math.PI/4);x.scale(S*W/76,S*W/76);x.translate(-30,0);
   const a=[0,0,0,0,0,0],ix={bomb:0,firework:1,magnet:2,frost:3,spike:4,elec:5}[id];if(ix!==undefined)a[ix]=n;
   const hp=()=>Main.prototype.harpoonRaw(g,60,...a);
@@ -1452,6 +1478,7 @@ const TURRETS=[
   {id:'turbo',name:'Turbo',desc:'Swept wings and speed stripes. The ship starts 50% faster.',fx:'Move speed +50%',price:4000},
   {id:'guard',name:'Guard',desc:'Hexagon armor and bumpers. You start with three shield layers.',fx:'Start with 3 shields',price:5000},
   {id:'elec',name:'Electric',desc:'A lightning bolt crosses the harpoon at the base of the arrowhead. Every second, electricity runs through the stuck enemy and lightning jumps to nearby enemies, shocking each for 20 damage.',price:5000,icon:IC.elec},
+  {id:'bhole',name:'Black Hole',desc:'A neon accretion disk circles the arrowhead. You start with the Black Hole card.',fx:'Start with Black Hole',price:6000},
   {soon:true}
 ];
 /* 砲台ごとの自機の見た目（定義の無い砲台は std と同じ）。一つずつ作っていく。
@@ -1573,6 +1600,21 @@ const SHIP_SKIN={
     },
     barDeco(g,ma){ // 銃身の根元に装甲のスリーブ。銃身と同じ座標
       g.fillStyle(0x8fcfa0,ma);g.fillRect(-6,-6,6,12);
+    }},
+  bhole:{wh:0x1a2145,ax:0x7aa0ff,bd:0x0d1230,ol:0x5a7bff,ba:0x1a2145, // ブラックホール：紺の本体。中心へ引き込まれて歪む格子線と星（重力レンズ）
+    bodyDeco(g,rc,ma){ // 本体に、真ん中ほど中心へ寄る青い横線を4本と、白い星を6つ（本体と一緒に反動で動く）
+      g.lineStyle(1,0x5a7bff,ma*0.9);
+      for(const y0 of[-11,-7,7,11]){
+        g.beginPath();
+        for(let j=0;j<=16;j++){const x=5+20*j/16,y=y0*(1-0.4*Math.exp(-Math.pow((x-15)/4.5,2)));if(j)g.lineTo(x-rc,y);else g.moveTo(x-rc,y);}
+        g.strokePath();
+      }
+      g.fillStyle(0xc8faff,ma);
+      for(const[x,y]of[[6,-12],[24,-9],[7,10],[23,12],[12,-12],[19,11]])g.fillRect(x-rc,y,1.2,1.2);
+    },
+    barDeco(g,ma){ // 銃身の先寄りに、黒い帯とその両縁の白い線（穴のように見える）。銃身と同じ座標
+      g.fillStyle(0x000000,ma);g.fillRect(13,-6,5,12);
+      g.lineStyle(1,0xc8faff,ma);g.lineBetween(13,-6,13,6);g.lineBetween(18,-6,18,6);
     }}
 };
 /* ショップのカード用：アイコンではなく、砲台そのもの（自機）を絵にする。
@@ -1610,7 +1652,9 @@ function shipCanvas(id,hiS){ // hiS＝解像度の倍率を指定（ガチャの
   { // 装填済みの銛（ゲーム中のセット状態と同じ形・位置。ゲーム側の座標は自機の2倍なので 0.5 倍で描く）
     const hp=(bm,fw,mg,fr)=>Main.prototype.harpoonRaw(g,LEN0,bm,fw,mg,fr);
     x.save();x.translate(14-rc,0);
-    x.translate(-6,0);hp(false,false,false,false); // スキンは機体の見た目だけ。銛は標準
+    x.translate(-6,0);
+    // スキンは機体の見た目が中心で、銛は標準。ブラックホールだけは円盤つき
+    if(id==='bhole')Main.prototype.harpoonRaw(g,LEN0,false,false,false,false,0,0,1);else hp(false,false,false,false);
     x.restore();
   }
   x.save();x.translate(14-rc,0);g.fillStyle(sk.ba,ma);if(sk.barBody)sk.barBody(g,ma);else g.fillRoundedRect(-10,-6,28,12,4);if(sk.barDeco)sk.barDeco(g,ma);x.restore();
@@ -2215,7 +2259,7 @@ function ralMarbleShow(dmg){ // 結果パネル：ビー玉を大きく出す（
   requestAnimationFrame(f);
 }
 /* ===== SNSシェア：ラリー終了・ゲーム終了の画面に、小さなボタンを並べる ===== */
-const SHARE_SITES=[['X',(u,t)=>'https://twitter.com/intent/tweet?text='+t+'&url='+u],['LINE',(u,t)=>'https://social-plugins.line.me/lineit/share?url='+u+'&text='+t],['Facebook',(u,t)=>'https://www.facebook.com/sharer/sharer.php?u='+u],['Bluesky',(u,t)=>'https://bsky.app/intent/compose?text='+t+'%20'+u],['Threads',(u,t)=>'https://www.threads.net/intent/post?text='+t+'%20'+u]];
+const SHARE_SITES=/* [名前, 投稿URL生成, アイコンSVG（省略すると文字表示）] */[['X',(u,t)=>'https://x.com/intent/post?text='+t+'&url='+u,'<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>'],['Bluesky',(u,t)=>'https://bsky.app/intent/compose?text='+t+'%20'+u,'<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg>'],['Threads',(u,t)=>'https://www.threads.net/intent/post?text='+t+'%20'+u,'<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>']];
 function shareUrl(){return location.protocol==='file:'?'':location.origin+location.pathname;}
 function shareCard(d){ // シェア用の結果カード画像（正方形1080px）：ラリーはガラス玉つき
   const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d'),F='Bungee,Rajdhani,system-ui,sans-serif';
@@ -2230,18 +2274,28 @@ function shareCard(d){ // シェア用の結果カード画像（正方形1080px
   x.fillStyle='rgba(255,255,255,.85)';x.font='700 46px Rajdhani,system-ui,sans-serif';x.fillText(d.sub,540,y+80);
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
-function mkShare(id,getText,getCard){ // 共有ボタン1つ（端末の共有メニュー経由。どのSNSでも画像つきで出せる）。共有メニューが使えない端末だけ、画像の保存と、文章だけのSNSリンクを出す
-  const el=document.getElementById(id);if(!el)return;el.innerHTML='';
-  const canFiles=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}));}catch(_){return false;}})();
-  const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('pointerup',e=>{e.stopPropagation();try{fn();}catch(_){}});el.appendChild(b);};
-  const card=cb=>shareCard(getCard()).then(bl=>{if(bl)cb(bl,new File([bl],'rail-reel.png',{type:'image/png'}));}).catch(()=>{});
-  if(canFiles){
-    btn('Share',()=>card((bl,f)=>{const tx=getText(),u=shareUrl();navigator.share(u?{files:[f],text:tx,url:u}:{files:[f],text:tx}).catch(()=>{});}));
-    return;
+function mkShare(id,getText,getCard){ // 上から：結果カードのサムネイル／コピー（クリップボード非対応なら保存）ボタン／SNSごとのボタン（文章＋URLだけを投稿画面に渡す）
+  const el=document.getElementById(id);if(!el)return;
+  if(el._u)URL.revokeObjectURL(el._u);el._u=null;const tk=el._t=(el._t||0)+1;el.innerHTML='';
+  const d=getCard();
+  const cardP=new Promise(r=>setTimeout(r,d.marble?1600:0)).then(()=>shareCard(d)); // ガラス玉は光が溜まるアニメ(約1.4秒)が終わってから撮る。サムネイルとコピーする画像は同じもの
+  const th=document.createElement('div');th.className='thm';const img=document.createElement('img');img.alt='';img.draggable=false;img.style.display='none';
+  img.addEventListener('load',()=>{img.style.display='block';});th.appendChild(img);el.appendChild(th);
+  cardP.then(bl=>{if(!bl||el._t!==tk)return;el._u=URL.createObjectURL(bl);img.src=el._u;}).catch(()=>{});
+  const canCopy=!!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem&&(!ClipboardItem.supports||ClipboardItem.supports('image/png')));
+  const btn=(label,fn,icon)=>{const b=document.createElement('button');b.type='button';if(icon){b.innerHTML=icon;b.setAttribute('aria-label',label);b.title=label;}else b.textContent=label;b.addEventListener('pointerup',e=>{e.stopPropagation();try{fn(b);}catch(_){}});el.appendChild(b);return b;};
+  const flash=(b,msg,lb)=>{b.textContent=msg;setTimeout(()=>{b.textContent=lb;},1500);};
+  const save=bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='rail-reel.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
+  if(canCopy){
+    btn('Copy result card',b=>{
+      navigator.clipboard.write([new ClipboardItem({'image/png':cardP})]).then(()=>flash(b,'Copied!','Copy result card')) // Safariはクリック中にPromiseごと渡す必要がある
+        .catch(()=>cardP.then(bl=>{if(bl){save(bl);flash(b,'Saved','Copy result card');}}).catch(()=>{})); // コピーに失敗したら保存に切り替える
+    });
+  }else{
+    btn('Save image',()=>cardP.then(bl=>{if(bl)save(bl);}).catch(()=>{}));
   }
-  btn('Save image',()=>card(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='rail-reel.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}));
-  for(const [nm,mk] of SHARE_SITES)btn(nm,()=>{const tx=getText(),u=shareUrl();window.open(mk(encodeURIComponent(u),encodeURIComponent(tx)),'_blank','noopener');});
-  if(navigator.share)btn('More',()=>{const tx=getText(),u=shareUrl();navigator.share(u?{text:tx,url:u}:{text:tx}).catch(()=>{});});
+  const br=document.createElement('div');br.style.cssText='flex-basis:100%;height:0';el.appendChild(br); // ここで改行（画像ボタンを上段に）
+  for(const [nm,mk,ic] of SHARE_SITES)btn(nm,()=>{const tx=getText(),u=shareUrl();window.open(mk(encodeURIComponent(u),encodeURIComponent(tx)),'_blank','noopener');},ic);
 }
 const ralD=document.getElementById('ralD'),ralN=document.getElementById('ralN'),ralB=document.getElementById('ralB'),ralRes=document.getElementById('ralRes');
 function ralStart(){freeNext=true;rallyNext=true;testPick='default';ralRes.classList.remove('on');runGame();} // 壊れない玉で始める（free practiceと同じ仕組み＋ラリー）
@@ -2262,7 +2316,7 @@ class Main extends Phaser.Scene{
     this.s=RAIL.s0;this.vel=0;this.acc=0;this.freeze=0;this.punch=0;this.ts=1;this.slowT=0;this.slowLen=0;this.slowCD=0;this.recoil=0;this.cool=0;this.hcool=0;
     this.h=null;this.ex=[];this.ld=new Array(LDN).fill(0);this.rope=null;this.ropeLen=0;this.holdT=0;this.reeling=false;this.taut=false;this.lbl='';
     this.maxhp=MAXHP+(this.tutOn?0:puLv('hp'));this.php=this.maxhp;this.rev=this.tutOn?0:puLv('rev');this.pickOn=false;this.upgT=0;this.inv=0;this.shn=this.eq()==='guard'?3:0;this.shInv=0;this.shA=0;this.over=false;this.gone=false;this.stage=this.tutOn?0:this.prac?1:startStage();this.kills=0;this.runMax=0;this.spkN=0;this.log=[];this.tc={};this.tcOrder=[];if(!this.tutOn&&TC.some(z=>z.id===this.eq())){this.tc[this.eq()]=1;this.tcOrder.push(this.eq());}this.dmgTaken=false;this.bossHit=false;this.runJp=0;this.shN=0;this.runSec=0;this.f10done=false;this.picks=[];this.slmOn=false;this.slmN=0;this.slmRed=0;this.dmgAdd=0;this.drones=[];this.dbul=[];this.tcHud();this.pieces=[];this.bul=[];this.hintArm=false;this.hintDef=false;
-    this.es=[];(this.dmgT||[]).forEach(t=>t.destroy());this.dmgT=[];this.combo=0;this.comboT=0;this.wallF=0;this.imps=[];this.bolts=[];this.shards=[];this.fwk=[];this.fwf=[];this.chunks=[];this.resT=0;this.msgT=0;this.yankC=0;
+    holeHumStopAll();this.hole=null;this.es=[];(this.dmgT||[]).forEach(t=>t.destroy());this.dmgT=[];this.combo=0;this.comboT=0;this.wallF=0;this.imps=[];this.bolts=[];this.shards=[];this.fwk=[];this.fwf=[];this.chunks=[];this.resT=0;this.msgT=0;this.yankC=0;
     this.reelGrace=0;this.wasHeld=false;this.pressFired=false;this.jerkT=0;this.pullCD=0;this.snapT=0;this.tautT=0;this.jerkFx=false;
     this.rerolls=1;this.mv=1+(this.eq()==='turbo'?0.5:0);this.rest=TUNE.rest;this.spd=SPD_BASE;this.stuckT=STUCK_BASE;this.pullM=1;this.dg=this.eq()==='teleport'?3:0;this.dgT=[];this.dgPop=[];this.dgR=0;this.dgD=1;this.dgAc=0;this.afi=[];this.cells=null;this.spkCD=0;this.wp=wallPath(); // 強化で変わる値（銛の速さ・刺さっていられる時間・引く力の倍率）とトゲ地帯
     this.cameras.main.setBackgroundColor(this.rally?RAL_OUT:0x101728); // Combo Rally：ステージの外側を明るく、内側（床）を暗くして、玉を見やすくする
@@ -2314,7 +2368,7 @@ class Main extends Phaser.Scene{
   slotN(){return 1+puLv('slot');} // 砲台スロットの数（最初は1。ショップで10段階まで増やせる＝最大11）。1スロット＝砲台カード1枚（同じ種類でも、取るたびに別のスロットを使う）
   heldN(){let c=0;for(const t of TC)c+=this.n(t.id);return c;} // いま使っているスロット数＝取った砲台カードの合計枚数
   n(id){return this.tutOn?0:((this.tc&&this.tc[id])||0);} // 今回のゲームで取った特殊カード（銛の効果）の枚数
-  hv(bd){return[bd?0:this.n('bomb'),this.n('firework'),this.n('magnet'),this.n('frost'),this.n('spike'),this.n('elec')];} // 銛を描く時の枚数（爆弾・花火・磁石・氷・トゲ・電気）
+  hv(bd){return[bd?0:this.n('bomb'),this.n('firework'),this.n('magnet'),this.n('frost'),this.n('spike'),this.n('elec'),this.n('bhole')];} // 銛を描く時の枚数（爆弾・花火・磁石・氷・トゲ・電気）
   tcPool(){ // 特殊カードの候補：取るほど出にくくなる（×TC_DECAYずつ）。上限のあるものは取りきったら出ない
     return TC.filter(t=>this.n(t.id)<t.max&&this.heldN()<this.slotN()).map(t=>({id:'tc_'+t.id,tc:1,tid:t.id,rk:-1,w:TC_W*Math.pow(TC_DECAY,this.n(t.id)),nm:t.nm,ds:this.n(t.id)?t.up:t.ds}));
   }
@@ -2332,11 +2386,30 @@ class Main extends Phaser.Scene{
   hpHtml(hf,he,cr){ // ハートの並べ方：1段に収まらなくなったら、左のハートから「4つ組」（上下2個ずつの小さなハート＝ハート1個ぶんの大きさ）にまとめていく。全部を4つ組にしてもはみ出す時だけ、「♥ 現在 / 最大」の数字にする（強化画面のハートにも同じ並びが使われる）
     const n=Math.max(0,this.php),m=Math.max(n,this.maxhp),r=Math.max(0,this.rev),cap=Math.floor(Math.min(innerWidth-32,440)/(1.45*22)); // cap＝1段に入るハート1個ぶんの数
     const used=c=>c+(m-Math.min(m,4*c))+r; // 4つ組をc個作った時の、並ぶ数（組は1個ぶん・残りのハートと復活は1個ずつ）
-    let c=0;const full=Math.ceil(m/4);while(c<full&&used(c)>cap)c++;
-    if(used(c)>cap)return hf+'<span class="hpn">'+n+' / '+m+'</span>'+cr.repeat(r);
     const cl=(a,z)=>{let p='';for(let k=0;k<4&&a+k<z;k++){const x=(k%2)*17-4,y=Math.floor(k/2)*17-4.8,f=a+k<n;
       p+='<path transform="translate('+x+' '+y+')" d="'+(f?'M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"':'M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"')+'/>';}
       return '<svg class="hh" viewBox="0 0 33 33.2">'+p+'</svg>';};
+    // まず、1段に収まる範囲で、できる限り1個ずつ並べる。収まらない分だけ、左のハートから4つ組にまとめる（c＝満タンの時の4つ組の数。0なら全部1個ずつ）
+    let c=0;const full=Math.ceil(m/4);while(c<full&&used(c)>cap)c++;
+    if(used(c)>cap){
+      // 数字表示：その左に、残りの幅いっぱい（最大200px）の体力バーを付ける。幅は、ハート・数字・復活のぶんを引いた残りで決める（収まらないほど狭い時はバーなし）
+      const W=Math.min(innerWidth-32,440),tw=(String(n).length+String(m).length+3)*13+9,av=W-32-tw-r*32-17,bw=Math.min(200,Math.floor(av));
+      const bar=bw>=24?'<span class="hbar" style="width:'+bw+'px"><i style="width:'+Math.round(100*n/Math.max(1,m))+'%"></i></span>':'';
+      return bar+hf+'<span class="hpn">'+n+' / '+m+'</span>'+cr.repeat(r);
+    }
+    // 4つ組の中のハートが減り始めたら：その4つ組が一気に消えて、同じ4つのハートが単体で4つ並ぶ（残りは塗り・減った分は空）。同じタイミングで、そこより右の空のハートを、一番右から4つずつ「空の4つ組」にまとめる（余りは空の単体のまま）
+    if(n<4*c){
+      const j=Math.floor(n/4),dm=n%4!==0,base=4*j,es=Math.min(m,dm?base+4:n),eN=m-es,ec=Math.floor(eN/4),lo=eN%4;
+      if(j+(dm?Math.min(4,m-base):0)+lo+ec+r<=cap){
+        let h='';
+        for(let i=0;i<j;i++)h+=cl(4*i,m);
+        if(dm)for(let i=base;i<Math.min(m,base+4);i++)h+=i<n?hf:he;
+        h+=he.repeat(lo);
+        for(let i=0;i<ec;i++)h+=cl(n,n+4);
+        return h+cr.repeat(r);
+      }
+    }
+    // 4つ組にまだ手が付いていない間（または展開しても収まらない時）：左から4つ組、残りは1個ずつ（減り具合はそのまま見せる）
     let h='';for(let j=0;j<c;j++)h+=cl(4*j,m);
     for(let i=Math.min(m,4*c);i<m;i++)h+=i<n?hf:he;
     return h+cr.repeat(r);
@@ -2652,6 +2725,7 @@ class Main extends Phaser.Scene{
   }
 
   spawn(){
+    if(this.hole)this.holeClear();
     const sn=this.stage<1?'line':shapeFor(this.stage);if(sn!==RAIL.name)this.changeShape(sn);
     this.pieces=[];this.bul=[];this.es=[];this.fz=null;this.spawnA0=rnd(0,6.283);this.dbul=[];this.droneExpire();
     const pk=this.stage===1?testPick:null; // STAGE1だけ選択画面の指定に従う
@@ -2942,7 +3016,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   }
   droneFire(d){ // 凍っていない・銛が刺さっていない敵を1体選んで撃つ（ほかの弾がもう狙っている敵は、なるべく避ける）。撃てたらtrue
     const stuck=new Set();if(this.h&&this.h.st==='stuck')stuck.add(this.h.tg);for(const x of this.ex||[])if(x.h&&x.h.st==='stuck')stuck.add(x.h.tg);
-    const ok=this.es.filter(e=>!e.dead&&!e.fr&&!e.isPiece&&!e.mn&&!e.tut&&e.type!=='clam'&&!stuck.has(e)); // 貝は狙わない
+    const ok=this.es.filter(e=>!e.dead&&!e.fr&&!e.isPiece&&!e.mn&&!e.tut&&e.type!=='clam'&&!e.hS&&!stuck.has(e)); // 貝は狙わない
     if(!ok.length)return false; // 狙える敵がいなければ撃たない
     const fresh=ok.filter(e=>!this.dbul.some(b=>b.tg===e)),A=fresh.length?fresh:ok,e=A[Math.floor(Math.random()*A.length)];
     const t0=Math.hypot(e.x-d.x,e.y-d.y)/DR_BSP,tx=e.x+(e.vx||0)*t0,ty=e.y+(e.vy||0)*t0,a=Math.atan2(ty-d.y,tx-d.x),ca=Math.cos(a),sa=Math.sin(a);
@@ -3076,6 +3150,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     this.showCombo();
     if(this.free&&!e.isPiece&&!e.mn){if(e.hp<=0)e.hp=Math.max(1,e.max*0.3);} // 実践パート：叩きつけた回数を数える。5回目で倒して終わり／それまでは倒れない
     if(e.hp<=0){if(e.isPiece)this.breakPiece(e);else this.kill(e);}
+    this.holeTry(x,y,e,w); // Black Hole：一定の確率で、叩きつけた場所に出る
   }
 
   /* --- トゲ地帯（壁の一部）：強化で増える。重なった所は強くなるされて強くなる。自機にはダメージなし --- */
@@ -3290,7 +3365,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(this.php<=0)this.finish();
   }
   finish(){ // ゲームオーバー（やられた時／一時停止メニューの「終了」）：結果を確定して、倒された瞬間の画面をしばらく見せてから結果画面を出す
-      this.over=true;const gain=Math.round(coinsFor(this.stage)*(1+0.1*puLv('coin'))),isNew=this.stage>save.best;if(isNew)save.best=this.stage;const rm=this.runMax||0,isNewD=rm>save.maxDmg;if(isNewD)save.maxDmg=rm;save.coins+=gain;if(!this.tutOn&&!this.free){save.chp.runs=(save.chp.runs||0)+1;if(gain>(save.chp.rc||0))save.chp.rc=gain;}persist();chkCh(this);document.getElementById('ovNew').style.display=isNew?'block':'none';updCoin();lastGain=gain;document.getElementById('ovCoinN').textContent=save.coins-gain;ovGainEl.classList.remove('show');
+      if(this.hole)this.holeClear();this.over=true;const gain=Math.round(coinsFor(this.stage)*(1+0.1*puLv('coin'))),isNew=this.stage>save.best;if(isNew)save.best=this.stage;const rm=this.runMax||0,isNewD=rm>save.maxDmg;if(isNewD)save.maxDmg=rm;save.coins+=gain;if(!this.tutOn&&!this.free){save.chp.runs=(save.chp.runs||0)+1;if(gain>(save.chp.rc||0))save.chp.rc=gain;}persist();chkCh(this);document.getElementById('ovNew').style.display=isNew?'block':'none';updCoin();lastGain=gain;document.getElementById('ovCoinN').textContent=save.coins-gain;ovGainEl.classList.remove('show');
       {const sg=this.stage,kl=this.kills,rmx=this.runMax||0;mkShare('ovShr',()=>'Rail Reel: reached STAGE '+sg+' ('+kl+' kills)',()=>({label:'GAME OVER',big:'STAGE '+sg,sub:'Kills '+kl+'  /  Max damage '+rmx,marble:false}));}document.getElementById('ovb').textContent='STAGE '+this.stage;this.fillPicks();ovs.innerHTML='Kills '+this.kills+' / Coins +'+gain+'<br>Max damage '+rm+(isNewD?' <em>NEW!</em>':' (Best: '+save.maxDmg+')');
       ovAt=performance.now()+DEATH_WAIT*1000;setTimeout(()=>{overEl.style.display='flex';ovAt=performance.now();startPile(this.log);},DEATH_WAIT*1000); // 倒された瞬間の画面をしばらく見せてから、結果画面を出す
   }
@@ -3456,7 +3531,8 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     const p=q.p;this.pp=null; // 自機の予測位置は、このステップで必要になった時に1回だけ作る
     for(let i=this.bul.length-1;i>=0;i--){
       const b=this.bul[i];b.t+=STEP;
-      if(b.dy!==undefined){b.dy-=STEP;if(b.dy<=0)this.bul.splice(i,1);continue;} // 銛で消される光線：その場で光って、当たり判定もなく消える
+      if(b.dy!==undefined){b.dy-=STEP;if(b.dy<=0)this.bul.splice(i,1);continue;}
+      if(b.hl){this.holeRay(b,i);continue;} // ブラックホールに吸われている光線 // 銛で消される光線：その場で光って、当たり判定もなく消える
       if(b.hit)b.hit.t+=STEP;
       if(b.emit>0){ // 黒目から出ている間：尾は黒目に固定、火花が散る
         b.emit-=STEP;
@@ -3542,6 +3618,95 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     for(const e of pool){const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<bd){bd=d;t=e;}}
     this.e=t;
   }
+  /* --- Black Hole --- */
+  holeTry(x,y,e,w){ // 叩きつけた時：一定の確率で、その場所にブラックホールが出る（敵は吸い込み対象。ボスは対象外）
+    if(this.hole||this.n('bhole')<1||this.free||this.rally||this.tutOn||Math.random()>=HOLE_P)return;
+    if(!this.es.some(z=>!z.dead&&z.type!=='boss'&&!z.isPiece&&!z.tut))return;
+    const nx=w?w.nx:0,ny=w?w.ny:0,P=[];
+    for(let i=0;i<240;i++){const u=Math.random();P.push({u,r:HOLE_RI+(HOLE_RO-HOLE_RI)*Math.pow(u,1.3),th:Math.random()*6.283,z:Math.random(),c:holeCol(u)});}
+    this.hole={x:x-nx*HOLE_R*0.6,y:y-ny*HOLE_R*0.6,ang:rnd(0,6.283),tilt:rnd(0.16,0.4),t:0,ph:'grow',sc:0,al:0,P,hum:null}; // 向きはランダム
+    sfx(90,38,0.9,0.4,'sine');this.cameras.main.shake(500,0.006);
+  }
+  holeMark(e,h){ // 吸い込み対象にする（ビームの敵は撃つのをやめる）
+    e.hS=true;e.hIn=false;e.hV=0;e.hD0=Math.hypot(h.x-e.x,h.y-e.y);e.hK=1;e.vx=e.vy=0;e.w=0;e.tele=0;
+    if(e.emit>0||e.chg>0||e.fixed){this.beamStop(e,true);e.fixed=false;}
+  }
+  holeStep(q){
+    for(const e of this.es)if(!e.hS&&e.hK!==undefined){e.hK=Math.min(1,e.hK+4*STEP);if(e.hK>=1)e.hK=undefined;} // 吐き出された敵は、元の大きさに戻っていく
+    const h=this.hole;if(!h)return;
+    h.t+=STEP;
+    if(h.ph!=='shrink'&&(!h.hum||!h.hum.live))h.hum=holeHum();
+    for(const p of h.P)p.th+=STEP*1.1*Math.pow(HOLE_RI/p.r,1.5); // 円盤は内側ほど速く回る
+    if(h.ph==='grow'){
+      const x=Math.min(1,h.t/HOLE_GROW),k=x-1;h.sc=1+2.70158*k*k*k+1.70158*k*k;h.al=Math.min(1,x*2.5);
+      if(h.t>=HOLE_GROW){h.ph='suck';h.t=0;for(const e of this.es)if(!e.dead&&e.type!=='boss'&&!e.isPiece&&!e.tut)this.holeMark(e,h);if(this.h&&this.h.st==='stuck'&&this.h.tg&&this.h.tg.hS)this.shatter();sfx(300,60,0.8,0.3,'sawtooth');}
+    }else if(h.ph==='suck'){
+      for(const r of this.bul)if(r.dy===undefined&&!r.hl){r.hl={t:0,hd:false,t2:0};r.emit=0;r.vx=r.vy=0;if(r.owner)r.owner.emit=0;} // 光線：まず片方の端（頭）が吸われ、そのあと尾が動き出す
+      let left=0;
+      for(const e of this.es){
+        if(e.dead||e.type==='boss'||e.isPiece||e.tut)continue;
+        if(!e.hS&&!e.hIn){this.holeMark(e,h);}
+        if(!e.hS||e.hIn)continue;
+        left++;
+        const dx=h.x-e.x,dy=h.y-e.y,d=Math.hypot(dx,dy)||1,nx=dx/d,ny=dy/d;
+        e.hV=Math.min(1600,(e.hV||0)+1100*STEP);const sp=Math.max(e.hV,150+500*(1-Math.min(1,d/600))),mv=Math.min(d,sp*STEP);
+        e.x+=(nx*mv-ny*mv*0.35);e.y+=(ny*mv+nx*mv*0.35);e.a+=10*STEP;e.hK=Math.max(0.12,Math.min(1,d/Math.max(e.hD0,200)*1.2)); // 渦を巻きながら、小さくなって吸い込まれる
+        if(d<HOLE_R*0.7){e.hIn=true;e.x=h.x;e.y=h.y;e.hK=0;}
+      }
+      if((!left&&!this.bul.some(r=>r.dy===undefined))||h.t>10){
+        h.ph='spit';h.t=0;h.cd=0.6;h.q=this.es.filter(e=>e.hS&&!e.dead);
+        for(let i=h.q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[h.q[i],h.q[j]]=[h.q[j],h.q[i]];}
+      }
+    }else if(h.ph==='spit'){
+      h.cd-=STEP;
+      if(h.cd<=0){
+        let e=h.q.shift();while(e&&(e.dead||!this.es.includes(e)))e=h.q.shift();
+        if(e){
+          const C={x:AR.sx,y:AR.sy},dx=C.x-h.x,dy=C.y-h.y,a=(Math.hypot(dx,dy)>60?Math.atan2(dy,dx):rnd(0,6.283))+rnd(-0.18,0.18); // 反対側の辺へ向けて
+          e.hS=false;e.hIn=false;e.x=h.x;e.y=h.y;e.vx=Math.cos(a)*HOLE_SPIT;e.vy=Math.sin(a)*HOLE_SPIT;e.w=rnd(-6,6);e.hK=0.25;e.hF=true;e.hFt=0;
+          sfx(180,1500,0.12,0.3,'triangle');sfx(1500,300,0.18,0.15,'sine');this.sparkE.explode(32,h.x,h.y);this.cameras.main.shake(160,0.008);h.cd=HOLE_GAP;
+        }else{h.ph='shrink';h.t=0;if(h.hum)h.hum.stop();}
+      }
+    }else{
+      const u=Math.min(1,h.t/HOLE_SHRINK),k=u*u*(3-2*u);h.sc=1-k;h.al=1-k*0.6;
+      if(u>=1)this.holeClear();
+    }
+  }
+  holeRay(b,i){ // 吸い込まれる光線：頭が先に穴へ吸われ、少し遅れて、尾の側の点が順に吸われていく
+    const h=this.hole;if(!h){delete b.hl;return;}
+    const r=b.hl;r.t+=STEP;
+    if(!r.hd){
+      const dx=h.x-b.x,dy=h.y-b.y,d=Math.hypot(dx,dy)||1,mv=Math.min(d,(700+1400*r.t)*STEP);b.x+=dx/d*mv;b.y+=dy/d*mv;
+      if(d-mv<4){r.hd=true;r.t2=0;}
+    }else{
+      r.t2+=STEP;
+      if(r.t2>0.25){
+        if(!b.h.length){this.bul.splice(i,1);return;}
+        const o=b.h[0],dx=h.x-o.x,dy=h.y-o.y,d=Math.hypot(dx,dy)||1,mv=Math.min(d,(900+1800*(r.t2-0.25))*STEP);o.x+=dx/d*mv;o.y+=dy/d*mv;
+        if(d-mv<6)b.h.shift();
+      }
+    }
+  }
+  holeClear(){
+    const h=this.hole;if(h&&h.hum)h.hum.stop();
+    for(const e of this.es){e.hS=false;e.hIn=false;e.hK=undefined;}
+    for(const r of this.bul)delete r.hl;
+    this.hole=null;
+  }
+  holeDraw(g){ // ブラックホール：円盤の裏側→穴→円盤の手前側。裏側の光は穴の上下に曲がって見える
+    const h=this.hole;if(!h||h.sc<=0.01)return;
+    const sc=h.sc,ca=Math.cos(h.ang),sa=Math.sin(h.ang),tl=h.tilt,al=h.al,R=HOLE_R,RI=HOLE_RI,RO=HOLE_RO;
+    const W=(x,y)=>({x:h.x+(x*ca-y*sa)*sc,y:h.y+(x*sa+y*ca)*sc});
+    const ring=front=>{for(let k=0;k<9;k++){const u=k/8,r=RI*0.8+(RO-RI*0.8)*u;g.lineStyle(Math.max(1,6*sc),holeCol(u),(0.17+0.11*(1-u))*al);g.beginPath();for(let j=0;j<=16;j++){const th=(front?0:Math.PI)+Math.PI*j/16,p=W(r*Math.cos(th),r*Math.sin(th)*tl);if(j)g.lineTo(p.x,p.y);else g.moveTo(p.x,p.y);}g.strokePath();}};
+    const part=front=>{for(const p of h.P){const sn=Math.sin(p.th);if((sn>0)!==front)continue;const cs=Math.cos(p.th),a=Math.min(1,(0.35+0.65*(0.55-0.45*cs))*(1-0.45*p.u)*1.6)*al,z=(0.9+p.z*1.4)*sc*1.6,q=W(p.r*cs,p.r*sn*tl);g.fillStyle(p.c,a);g.fillRect(q.x-z/2,q.y-z/2,z,z);}};
+    ring(false);part(false);
+    for(const p of h.P){const sn=Math.sin(p.th);if(sn>=0)continue;const cs=Math.cos(p.th),rr=R*1.12+(p.r-RI)*0.2,a=Math.min(1,(0.3+0.6*(0.55-0.45*cs))*(1-0.4*p.u)*1.5)*al,z=(0.9+p.z*1.2)*sc*1.6;let q=W(rr*cs,rr*sn);g.fillStyle(p.c,a);g.fillRect(q.x-z/2,q.y-z/2,z,z);q=W(rr*cs,-rr*sn*0.75);g.fillStyle(p.c,a*0.4);g.fillRect(q.x-z/2,q.y-z/2,z,z);}
+    g.fillStyle(0x000000,al);g.fillCircle(h.x,h.y,R*sc);
+    g.lineStyle(Math.max(1,3*sc),0x7aa0ff,0.3*al);g.strokeCircle(h.x,h.y,R*sc+3*sc);
+    g.lineStyle(Math.max(1,2*sc),0xfff3de,0.95*al);g.strokeCircle(h.x,h.y,R*sc);
+    ring(true);part(true);
+    if(h.ph==='grow'){const k=h.t/HOLE_GROW;if(k<0.7){g.lineStyle(3,0x78aaff,0.5*(1-k/0.7));g.strokeCircle(h.x,h.y,38+h.t*115);}} // 出てくる時の波紋
+  }
   stepEnemy(q){ // 敵を全員1ステップ進める（1体ずつ this.e に入れ替えて処理）
     const N=this.es.length;this.atkC=N/(1+ENEMY_ATK_K*(N-1)); // 攻撃の間隔を伸ばす倍率（1体なら1）。全体の攻撃頻度を、体数ほどは増やさないため
     const sg=Math.min(Math.max(0,this.stage-1),ATK_CAP_ST-1),spd0=1/this.atkC+ATK_ACC*sg*sg; // 体数が多いほど遅く／後のステージほど速く（ATK_CAP_STで頭打ち）。spd0＝攻撃タイマーが減る速さの倍率
@@ -3561,7 +3726,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     }
     const A=this.es,hs=this.h&&this.h.st==='stuck'?this.h.tg:null; // hs＝銛が刺さって引かれている（振り回している）敵
     for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){ // 敵どうしが重なったら、少し押し離す
-      const a=A[i],b=A[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=(a.r||ER)+(b.r||ER)-6;
+      const a=A[i],b=A[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=(a.r||ER)+(b.r||ER)-6;if(a.hS||b.hS)continue;
       if(d<m){
         const k=(m-d)/d;
         if(a.fixed&&b.fixed){/* どちらも固定：動かない */}
@@ -3574,7 +3739,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     }
     this.magnetStep(q);this.elecStep(q);
     this.pickFocus();
-    this.stepBlocks(q);this.stepBeams(q); // 光線は敵の数に関係なくフレームに1回だけ進める（敵が倒れても光線は進み続ける）
+    this.holeStep(q);this.stepBlocks(q);this.stepBeams(q); // 光線は敵の数に関係なくフレームに1回だけ進める（敵が倒れても光線は進み続ける）
   }
   magnetStep(q){ // マグネット砲台：銛が刺さって振り回している敵に、他の敵が触れるとくっつく（くっついた敵にも連鎖）。くっつき方＝円の外周どうしが接し、接点は自由に回れる（歯車のように）
     const A=this.es,hs=this.n('magnet')>0&&this.fxH()?this.fxH().tg:null;
@@ -3616,9 +3781,12 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     }
   }
   stepOne(q){
+    if(this.e.hS)return; // ブラックホールに吸い込まれている間は、動かない・攻撃しない
     const e=this.e,h=this.h,st=!!h&&h.st==='stuck'&&h.tg===e;
     if(e.type==='boss'){if(e.limp>0)e.limp=Math.max(0,e.limp-STEP);else e.grip=Math.max(0,(e.grip||0)-GRIP_DECAY*STEP);} // 本体の連打ゲージは時間で戻る
     if(e.cool>0){e.cool-=STEP;const k=Math.exp(-3*STEP);e.vx*=k;e.vy*=k;} // 分離したばかりの小さい敵：高熱で光っている間は、動きが止まっていき、攻撃もしない
+    // 吐き出された敵：最初に壁にぶつかるまでは慣性だけで飛び、自分からは動かず攻撃もしない
+    else if(e.hF){e.tele=0;e.hFt=(e.hFt||0)+STEP;if(e.hFt>5)e.hF=false;}
     else if(e.fr){if(e.emit>0||e.chg>0)this.beamStop(e,false);e.tele=0;e.fr.age=(e.fr.age||0)+STEP;if(e.fr.age>=FROST_LIFE)this.frostShatter(e);} // 凍っている敵：自分からは動かず、攻撃もしない（突進・追尾・弾・ビームなし。銛で引く／叩かれた勢いだけで動く）
     else if(e.type==='boss'){if(e.kind==='eyes')this.eyeBossAI(q,e,st);else if(e.kind==='prism')this.prismBossAI(q,e,st);else if(e.kind==='glass')this.glassBossAI(q,e,st);else if(e.kind==='iron')this.ironBossAI(q,e,st);else if(e.kind==='ice')this.iceBossAI(q,e,st);else this.bossAI(q,e,st);}
     else if(this.free||this.rally){} // Free practice・Combo Rally：敵は自分からは一切動かない（うろうろ・突進・追尾・攻撃なし。叩かれた勢いだけで動く）
@@ -3717,9 +3885,11 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     // 移動
     const spin=o.type==='boss'&&o.sp===2; // 盾の回転攻撃中：減衰なし・一定の速さ・きれいな反射
     if(o.type==='boss'&&(o.sp===1||o.sp===3)){e.vx=e.vy=0;} // 盾を開く・閉じる間は、ボスは止まる
-    const dm=spin?1:Math.exp(-(e.tut&&this.tp!=='pull'?1.6:0.5*(e.tut?1:TUNE.air))*STEP);
+    // 吐き出された敵は、壁にぶつかるまで空気抵抗なし
+    const dm=(spin||e.hF)?1:Math.exp(-(e.tut&&this.tp!=='pull'?1.6:0.5*(e.tut?1:TUNE.air))*STEP);
     e.vx*=dm;e.vy*=dm; // チュートリアルの敵は、引く間だけ実際のプレイと同じ減衰（それ以外は勢いがすぐ収まる）。見本は引いた後も実際のプレイと同じ減衰で、勢いを保ったまま壁へ飛ぶ
-    const sp=Math.hypot(e.vx,e.vy);if(sp>1400){e.vx*=1400/sp;e.vy*=1400/sp;}
+    // 吐き出された敵は、速さの上限を吐き出す速さまで広げる
+    const sp=Math.hypot(e.vx,e.vy),spMax=e.hF?HOLE_SPIT:1400;if(sp>spMax){e.vx*=spMax/sp;e.vy*=spMax/sp;}
     e.x+=e.vx*STEP;e.y+=e.vy*STEP;
     e.a+=e.w*STEP;e.w*=Math.exp(-0.6*STEP);
     // ロープの拘束（出し切りでガクンと止まる／巻き取り中は縮む／たるみは自動で巻き取る）
@@ -3750,6 +3920,8 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     // 壁（レール内側の線）でバウンド：ピンボールのように角度がブレて回転も付く
     for(let it=0;it<3;it++){
       const w=arPush(e.x,e.y,e.r);if(!w)break;
+      // 最初に壁にぶつかった時点で、慣性だけの状態は終わり
+      e.hF=false;
       e.x-=w.nx*w.pen;e.y-=w.ny*w.pen;
       const vn=e.vx*w.nx+e.vy*w.ny;
       if(vn>0&&spin){ // 完全な鏡面反射（ブレ・減衰・回転なし）。ダメージ・コンボにはならず、画面だけ揺れる。当たるのは本体だけ（盾は壁をすり抜ける）
@@ -4046,7 +4218,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       if(pc.crystal&&this.es.length)continue; // 結晶は、敵が全員いなくなるまで銛が当たらない
       if(Math.hypot(tx-pc.x,ty-pc.y)<pc.r+(pc.crystal?8:2)){this.embed(tx,ty,pc);return true;}
     }
-    for(const e of this.es)if(this.probeE(tx,ty,e))return true;
+    for(const e of this.es)if(!e.hS&&this.probeE(tx,ty,e))return true;
     return false;
   }
   probeSame(tx,ty,e){ // 散弾：本体と同じ敵にだけ、見た目だけ刺さる。弾く・砕く・回転を止めるなどの副作用はなし（当たらなければそのまま素通り）
@@ -4565,10 +4737,27 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       if(e.hp<=0){if(e.isPiece)this.breakPiece(e);else this.kill(e);}
     }
   }
-  harpoon(g,len,bomb,fw,mg,fr,sk,el){ // 銛を自機のサイズ(BS)に合わせて描く（len＝当たり判定の長さ。自機のサイズでは変わらない。見た目だけ、元の形をBS倍にして描く＝長さ・太さ・爆弾が比例する）
-g.save();g.scaleCanvas(BS,BS);this.harpoonRaw(g,len,bomb,fw,mg,fr,sk,el);g.restore();
+  bhDisk(g,len,hl,k,front){
+    // 矢じりを囲む降着円盤（青紫のネオン）。front＝trueなら手前の半分、falseなら奥の半分。変換は使わず、座標を直接回して描く（カード用の簡易Canvasでも動くように）
+    const t=Date.now()/1000,cx=len-hl*0.45,RI=9*k,RO=20*k,T=0.38,A=-Math.PI/2+0.35,ca=Math.cos(A),sa=Math.sin(A),C=[0xc8faff,0x5ac8ff,0x9664ff,0xdc3cc8];
+    const W=(r,th)=>{const lx=r*Math.cos(th),ly=r*Math.sin(th)*T;return[cx+lx*ca-ly*sa,lx*sa+ly*ca];};
+    for(let i=0;i<5;i++){
+      const u=i/4,r=RI+(RO-RI)*u;
+      g.lineStyle(Math.max(1,1.5*k),C[Math.min(3,Math.floor(u*3.99))],0.6*(1-0.4*u));g.beginPath();
+      for(let j=0;j<=14;j++){const p=W(r,(front?0:Math.PI)+Math.PI*j/14);if(j)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1]);}
+      g.strokePath();
+    }
+    for(let i=0;i<70;i++){
+      const u=(i*0.618034)%1,r=RI+(RO-RI)*Math.pow(u,1.3),th=i*2.39996+t*1.1*Math.pow(RI/r,1.5);
+      if((Math.sin(th)>0)!==front)continue;
+      const p=W(r,th),z=(0.8+((i*7)%5)*0.25)*k;
+      g.fillStyle(C[Math.min(3,Math.floor(u*3.99))],0.4+0.6*(0.55-0.45*Math.cos(th)));g.fillRect(p[0]-z/2,p[1]-z/2,z,z);
+    }
+  }
+  harpoon(g,len,bomb,fw,mg,fr,sk,el,bh){ // 銛を自機のサイズ(BS)に合わせて描く（len＝当たり判定の長さ。自機のサイズでは変わらない。見た目だけ、元の形をBS倍にして描く＝長さ・太さ・爆弾が比例する）
+g.save();g.scaleCanvas(BS,BS);this.harpoonRaw(g,len,bomb,fw,mg,fr,sk,el,bh);g.restore();
 }
-harpoonRaw(g,len,bomb,fw,mg,fr,sk,el){ // 元の大きさ(BS=1)の銛の形。bomb・fw・mg・fr・sk＝爆弾／花火／磁石／氷／トゲの特殊カードを取った枚数（0＝なし）。全部が同じ銛に重ねて描かれる（爆弾＝軸に刺さる数／花火＝金の帯の数／磁石＝U字の数／氷＝縁のトゲの組数／トゲ＝柄のトゲの色。トゲは3組で固定、枚数ぶん色が上がる）
+harpoonRaw(g,len,bomb,fw,mg,fr,sk,el,bh){ // 元の大きさ(BS=1)の銛の形。bomb・fw・mg・fr・sk＝爆弾／花火／磁石／氷／トゲの特殊カードを取った枚数（0＝なし）。全部が同じ銛に重ねて描かれる（爆弾＝軸に刺さる数／花火＝金の帯の数／磁石＝U字の数／氷＝縁のトゲの組数／トゲ＝柄のトゲの色。トゲは3組で固定、枚数ぶん色が上がる）
     const hl=Math.min(26,len),k=hl/26,kk=Math.min(1,len/30),nm=Math.min(3,mg|0),H=hl*0.8;
     const hd=nm?(24+12*(nm-1))*kk:hl,sEnd=nm?Math.max(0,len-hd):fr?Math.max(0,len-H+4*k):Math.max(0,len-18); // hd＝先端から数えた頭の長さ／sEnd＝軸の終わり
     g.fillStyle(fw?0xf1e3c0:(fr&&!nm)?0xd8f0ff:0xcfd8ee,1);g.fillRect(0,-2.2,sEnd,4.4);
@@ -4602,6 +4791,8 @@ harpoonRaw(g,len,bomb,fw,mg,fr,sk,el){ // 元の大きさ(BS=1)の銛の形。bo
     }
     if(fw){g.lineStyle(2,0xc8412f,1);for(let x=12;x+6<=sEnd;x+=16)g.lineBetween(x,-2.2,x+6,2.2);
       g.fillStyle(0xffd27a,1);for(let i=0;i<Math.min(3,fw-1);i++){const x=sEnd-6-8*i;if(x>0)g.fillRect(x,-3.2,3,6.4);}} // 花火：2枚目からは、金の帯が頭の手前に増える
+    // ブラックホール：矢じりを囲む円盤の奥の半分（矢じりより下）
+    if(bh)this.bhDisk(g,len,hl,k,false);
     if(nm){ // 磁石：先端が前向きのU字磁石（枚数ぶん、後ろへ重ねる）
       for(let i=nm-1;i>=0;i--){const X=t=>len-(t+12*i)*kk;
         g.lineStyle(5*kk,0x9aa3b5,1);g.beginPath();g.moveTo(X(0),-7*kk);g.lineTo(X(18),-7*kk);
@@ -4627,6 +4818,8 @@ harpoonRaw(g,len,bomb,fw,mg,fr,sk,el){ // 元の大きさ(BS=1)の銛の形。bo
       g.lineStyle(3,0xcfa15a,1);g.lineBetween(x+1,-12,x+5,-19); // 導火線
       g.fillStyle(0xffb347,1);g.fillCircle(x+5,-19.5,3.2);g.fillStyle(0xffffff,0.9);g.fillCircle(x+5,-19.5,1.4);
     }
+    // ブラックホール：円盤の手前の半分（銛の飾りの中で一番上）
+    if(bh)this.bhDisk(g,len,hl,k,true);
   }
 
   drawTurret(g,x,y,k,ang,gl,rot=0,al=1,kind='eyes'){ // 目玉の敵の姿（目玉の敵・ボスの砲台・ちぎれた砲台で共通）。ang＝黒目の向き／gl＝光の膨らみ（負なら停止＝光なし）／rot＝回転
@@ -4922,8 +5115,10 @@ const w=Math.max(2,w0*LASER_THICK*gr*kb),a=Math.min(1,al*(1+4*fl))*fa;gl.lineSty
     const k=CL_B/ER;
     g.fillStyle(pal.c1,1);
     for(let i=0;i<pal.n;i++){const a=i*Math.PI*2/pal.n,c=Math.cos(a),s=Math.sin(a),r0=(ER-4)*k;crystalSpike(g,pal,c*r0-s*9*k,s*r0+c*9*k,c*r0+s*9*k,s*r0-c*9*k,c*(ER+11)*k,s*(ER+11)*k,a,GLASS_ROT,1);}
-    g.fillStyle(pal.c0,1);g.fillCircle(0,0,CL_B);g.lineStyle(2,pal.c2,1);g.strokeCircle(0,0,CL_B);
-    glassOv(g,CL_B,pal,e.a);g.fillStyle(pal.c2,1);g.fillCircle(CL_B*0.4,-4,3);g.fillCircle(CL_B*0.4,4,3);
+    g.fillStyle(pal.c0,1);g.fillCircle(0,0,CL_B);
+    glassOv(g,CL_B,pal,e.a);
+    g.lineStyle(2,pal.c2,1);g.strokeCircle(0,0,CL_B); // 輪郭は面より上に描く
+    g.fillStyle(pal.c2,1);g.fillCircle(CL_B*0.4,-4,3);g.fillCircle(CL_B*0.4,4,3);
     if(!e.shell)return;
     const S=CL_S,op=e.open||0,m=6;
     for(const sg of[-1,1]){
@@ -4976,8 +5171,10 @@ g.fillStyle(sh.c,0.32*al);g.fillTriangle(ax,ay,bx,by,cx,cy);
 g.lineStyle(1.5,0xffffff,0.85*al);g.strokeTriangle(ax,ay,bx,by,cx,cy);
 g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
     for(const e of this.es)if(e.kind==='prism'&&!e.dead)this.drawPrism(g,e.pr); // プリズム（敵より下に描く）
+    this.holeDraw(g); // ブラックホール（敵より下に描く）
     // 敵
     for(const e of this.es){
+      if(e.hIn)continue; // 穴の中に入った敵は見えない
       if(e.tele>0){ // 突進の予告
         const k=e.tele/(e.teleMax||0.6);
         g.lineStyle(3,0xff3355,0.5+0.5*(Math.floor(e.tele*20)%2));g.strokeCircle(e.x,e.y,(e.r||ER)+8+20*k);
@@ -4985,7 +5182,7 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
       }
       g.save();g.translateCanvas(e.x+(e.jx||0),e.y+(e.jy||0));g.rotateCanvas(e.a);GLASS_ROT=e.a;GLASS_CAM=this.cameras.main.rotation||0;
       const pal=(e.kind==='glass'||e.mn)?EPAL.gboss:e.kind==='iron'?EPAL.iboss:e.kind==='ice'?EPAL.iceboss:e.kind==='eyes'?EPAL.eyes:e.kind==='prism'?EPAL.prism:(EPAL[e.type]||EPAL.norm);
-      if(e.mn){const k=e.r/ER;g.scaleCanvas(k,k);} // 小さい敵は、普通の敵を縮めた姿
+      if(e.mn){const k=e.r/ER;g.scaleCanvas(k,k);}if(e.hK!==undefined)g.scaleCanvas(e.hK,e.hK); // ブラックホールに吸われる時・吐き出された後の大きさ // 小さい敵は、普通の敵を縮めた姿
       if(e.kind==='prism')this.drawTurret(g,0,0,e.r/ER,Math.atan2(e.pr.cy-e.y,e.pr.cx-e.x)-e.a,e.chg>0?1-e.chg/PB_CHG:(e.emit>0?1:0),0,1,'prism'); // 水色の大きな目玉。黒目は常にプリズムを向く
       else if(e.type==='boss')this.drawBoss(g,e,pal,q);
       else if(this.rally&&e.type==='norm')this.drawMarble(g);
@@ -4999,8 +5196,9 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
         crystalSpike(g,pal,c*r0-s*9,s*r0+c*9,c*r0+s*9,s*r0-c*9,c*(ER+11),s*(ER+11),a,GLASS_ROT,1);
       }
       g.fillStyle(pal.c0,1);g.fillCircle(0,0,ER);
-      g.lineStyle(3,pal.c2,1);g.strokeCircle(0,0,ER);
-      glassOv(g,ER,pal,e.a);g.fillStyle(pal.c2,1);g.fillCircle(ER*0.4,-7,5);g.fillCircle(ER*0.4,7,5);
+      glassOv(g,ER,pal,e.a);
+      g.lineStyle(3,pal.c2,1);g.strokeCircle(0,0,ER); // 輪郭は面（ガラスの三角形）より上に描く
+      g.fillStyle(pal.c2,1);g.fillCircle(ER*0.4,-7,5);g.fillCircle(ER*0.4,7,5);
       if(e.cool>0){ // 分離したばかり：高熱のオレンジ色に光っていて、冷めるにつれて消え、灰色のガラスに固まる
         const c=e.cool/e.coolMax,tt=e.cool*9,pts=[];
         for(let i=0;i<16;i++){const a=i*Math.PI*2/16,rr=(ER+9)*(1+0.1*Math.sin(tt+i*2.1)+0.06*Math.sin(tt*1.9-i*3));pts.push({x:Math.cos(a)*rr,y:Math.sin(a)*rr});}
