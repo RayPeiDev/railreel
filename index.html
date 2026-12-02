@@ -315,7 +315,7 @@ body.test.play:not(.tut):not(.free) #skip{display:block} /* テストモード�
 #zkList{flex:1;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 16px calc(28px + env(safe-area-inset-bottom,0px))}
 .zkh{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;color:var(--c);font:900 20px/1 Rajdhani,system-ui,sans-serif;letter-spacing:1px}
 .zkh b{font-size:30px;font-style:italic;text-shadow:0 0 12px var(--c)}
-.zkh em{margin-left:auto;font-style:normal;font-size:16px;color:#fff;opacity:.85}
+.zkh i.zkp{font:700 15px/1 Rajdhani,system-ui,sans-serif;font-style:normal;color:#fff;opacity:.75;letter-spacing:.5px}.zkh em{margin-left:auto;font-style:normal;font-size:16px;color:#fff;opacity:.85}
 .zkg{display:flex;flex-wrap:wrap;gap:10px}
 .zkt{--c:#5df2d6}
 .zkg .uc{animation:none!important;flex:none}
@@ -328,10 +328,10 @@ body.test.play:not(.tut):not(.free) #skip{display:block} /* テストモード�
 .hbar i{display:block;height:100%;background:#ff6e8c}
 #tcHud{position:absolute;left:16px;top:calc(84px + env(safe-area-inset-top,0px));display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100vw - 32px);pointer-events:none}.tch{position:relative;width:30px;height:30px;border:1px solid #5df2d6;border-radius:8px;background:rgba(10,26,36,.7)}.tch canvas{width:100%;height:100%;display:block}.tch b{position:absolute;right:-3px;bottom:-5px;font:900 11px/1 Rajdhani,system-ui;color:#5df2d6}.tch.empty{border:1px dashed rgba(93,242,214,.4);background:rgba(10,26,36,.3)}.tch.multi{border:2px solid #ffb347;box-shadow:0 0 8px rgba(255,179,71,.55);background:rgba(48,28,8,.75)}.tch.multi b{right:-4px;bottom:-6px;padding:1px 3px;border-radius:5px;background:#ffb347;color:#2a1600;font-size:12px}
 #ovPk{display:none;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:5px;width:min(92vw,330px);max-height:26vh;overflow-y:auto;padding:4px 6px;border-radius:10px;background:rgba(6,8,18,.55);-webkit-overflow-scrolling:touch;pointer-events:auto}
-.pkr{flex:none;width:48px;height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid var(--c);border-radius:9px;background:linear-gradient(160deg,var(--b1),var(--b2));box-shadow:0 0 calc(var(--g)*.4) var(--c);text-shadow:none}.pkr em{font-style:normal;color:var(--c);font-size:15px;width:100%;height:100%;display:flex;justify-content:center;align-items:center;white-space:nowrap}.pkr em .ui{filter:drop-shadow(0 0 3px var(--c))}.pkr canvas{width:34px;height:34px;display:block}.pkr.sp{--c:#5df2d6;--b1:#123a3a;--b2:#0a1a24;--g:0px;border-color:transparent;box-shadow:none;background:linear-gradient(160deg,var(--b1),var(--b2)) padding-box,conic-gradient(from var(--a,0deg),#5df2d6,#7a8cff,#ff7ad9,#ffd24a,#5df2d6) border-box;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);animation:tcs 3s linear infinite} /* 特殊カードと同じ：切り欠きのある形＋流れる虹色の枠＋同じ背景 */
+.pkr{flex:none;width:48px;height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid var(--c);border-radius:9px;background:linear-gradient(160deg,var(--b1),var(--b2));box-shadow:0 0 calc(var(--g)*.4) var(--c);text-shadow:none}.pkr em{font-style:normal;color:var(--c);font-size:15px;width:100%;height:100%;display:flex;justify-content:center;align-items:center;white-space:nowrap}.pkr em .ui{filter:drop-shadow(0 0 3px var(--c))}.pkr em{font-size:13px;line-height:1}.pkr em .uk,.pkr em .ur{font-size:inherit;line-height:1;opacity:1;margin:0}.pkr em .uk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em}.pkr em .ur{display:flex;align-items:center;justify-content:center;gap:.04em}.pkr em .ui{flex:none;display:block}.pkr em .ui+.ui{margin-left:0}.pkr canvas{width:34px;height:34px;display:block;flex:none}.pkr.sp{--c:#5df2d6;--b1:#123a3a;--b2:#0a1a24;--g:0px;border-color:transparent;box-shadow:none;background:linear-gradient(160deg,var(--b1),var(--b2)) padding-box,conic-gradient(from var(--a,0deg),#5df2d6,#7a8cff,#ff7ad9,#ffd24a,#5df2d6) border-box;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);animation:tcs 3s linear infinite} /* 特殊カードと同じ：切り欠きのある形＋流れる虹色の枠＋同じ背景 */
 body:not(.play) #tcHud,body.free #tcHud{display:none}
 .uc.lk{--c:#59627a;--b1:#1a1f2e;--b2:#0e1119;--g:0px;color:#59627a}.uc.lk em{text-shadow:none}
-#credits{font:500 11px/1.6 Rajdhani,system-ui,sans-serif;color:rgba(255,255,255,.45);text-align:center;padding:6px 8px 0;letter-spacing:.3px}#credits:first-line{font-weight:700;opacity:.8}
+#mvw .stp{display:inline-block;margin:0 .4em;opacity:.38}#mvw .stp.on{opacity:1}#rstCf{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.7);font-family:Rajdhani,system-ui,sans-serif;color:#fff}#rstCf.on{display:flex}#rstBox{width:min(86%,360px);padding:22px 20px;border-radius:18px;background:#12192e;border:1px solid rgba(255,255,255,.25);text-align:center}#rstBox b{display:block;font:800 22px/1.2 Rajdhani,system-ui,sans-serif;margin-bottom:10px}#rstBox p{font:600 16px/1.45 Rajdhani,system-ui,sans-serif;color:rgba(255,255,255,.8);margin:0 0 18px}#rstBox .bt{display:flex;gap:12px;justify-content:center}#rstBox .pill{margin:0;padding:11px 22px;font-size:16px}#rstYes{border-color:#ff5a5a;background:rgba(255,70,70,.28)}.rstRow .pill{margin:0;padding:10px 22px;font-size:15px;border-color:#ff7b7b;color:#ffd0d0}#credits{font:500 11px/1.6 Rajdhani,system-ui,sans-serif;color:rgba(255,255,255,.45);text-align:center;padding:6px 8px 0;letter-spacing:.3px}#credits:first-line{font-weight:700;opacity:.8}
 #setList{width:min(92%,460px);margin:28px auto 0;display:flex;flex-direction:column;gap:12px;overflow-y:auto;touch-action:pan-y;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .tnR{gap:12px}.tnR span{flex:none;min-width:112px}.tnR input[type=range]{flex:1;min-width:0;accent-color:#3cc8ff}.tnR b{flex:none;min-width:54px;text-align:right;font-size:15px}
 .srow{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font:700 18px/1 Rajdhani,system-ui,sans-serif}
@@ -415,6 +415,20 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 .tc button.buy{border:none;background:linear-gradient(145deg,#ffb347,#ff5e7a)}
 .tc button.off{opacity:.45}
 .tc button .cn{width:16px;height:16px;}
+@media (orientation:landscape) and (min-width:600px){
+#ovc{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(6,auto);column-gap:min(7vw,72px);row-gap:0;align-content:center;justify-items:center;align-items:center;padding-bottom:0}
+#ovc::before{inset:-24px -40px -24px -40px}
+#ovc>#ovNew,#ovc>#ovb,#ovc>#ovs,#ovc>#ovPk,#ovc>#tap,#ovc>#homeBtn{grid-column:1}
+#ovc>#ovNew{margin:0 0 6px;font-size:34px}
+#ovc>#ovb{font-size:min(56px,13vh);margin:4px 0}
+#ovc>#ovs{font-size:min(20px,4.6vh);margin:4px 0 8px}
+#ovc>#ovPk{width:min(46vw,440px);max-height:min(34vh,220px);gap:6px;margin:6px 0}
+#ovc>#tap{margin:min(18px,2.5vh) 0 0;font-size:min(34px,7vh)}
+#ovc>#homeBtn{margin:min(14px,2vh) 0 0}
+#ovc>#ovShr{grid-column:2;grid-row:1/-1;align-self:center;margin:0;max-width:min(34vw,320px)}
+#ovc .shr .thm{min-height:min(200px,40vh)}
+#ovc .shr .thm img{width:min(200px,40vh);height:min(200px,40vh)}
+}
 </style></head><body>
 <div id="game"></div>
 <div id="hud"><div id="fxLb"></div><div id="fxOd"></div><div id="hp"></div><div id="tcHud"></div><div id="eb"><div id="stg"></div><div id="ebb"><div id="ebf"></div></div></div><div id="combo"></div><div id="msg"></div><div id="ral"><div id="ralD"></div><div id="ralN">NEW BEST!</div><div id="ralB"></div></div></div>
@@ -425,7 +439,7 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 <div id="ralRes"><div id="rrT">RALLY OVER</div><canvas id="rrM" width="320" height="320"></canvas><div id="rrE"></div><div id="rrD"></div><div id="rrS"></div><div id="rrN">NEW BEST!</div><div id="rrRow"><button id="rrRetry" class="pill" type="button">Retry</button><button id="rrHome" class="pill" type="button">Home</button></div><div class="shr" id="rrShr"></div></div><button id="ralExit" type="button">Exit</button>
 <div id="over"><canvas id="pile"></canvas>
   <div id="ovc"><div id="ovNew">NEW RECORD!</div><b id="ovb"></b><span id="ovs"></span><div id="ovPk"></div><div id="tap">Tap to retry</div><button id="homeBtn" class="pill" type="button">Home</button><div class="shr" id="ovShr"></div></div><div id="ovCoin" class="coinBox"><i class="cn"></i><span id="ovCoinN">0</span></div><div id="ovGain"></div></div>
-<div id="set"><div id="setTop"><button id="setBack" class="pill" type="button">Back</button><div id="setT">Settings</div></div><div id="setList"><div class="srow"><span>Sound FX</span><button id="sfxSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Sound FX"><i></i></button></div><div class="srow" id="fsRow"><span>Auto fullscreen</span><button id="fsSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto fullscreen"><i></i></button></div><div id="fsNote"></div><div class="srow"><span>Stick type</span><button id="ctlBtn" class="pill" type="button" style="margin:0;padding:10px 22px">Circle (Follow)</button></div><div class="srow"><span>Total play time</span><span id="ptVal">0m 0s</span></div><div class="srow stR"><span>Plays (all)</span><span id="stPl">-</span></div><div class="srow stR"><span>Time (all)</span><span id="stTm">-</span></div><div class="srow"><span>How to play</span><button id="tutRe" class="pill" type="button">Watch again</button></div><div id="credits">Credits<br>Phaser &copy; 2024 Phaser Studio Inc. (MIT)<br>Matter.js &copy; 2014 Liam Brummitt (MIT)<br>Rajdhani &copy; 2014 Indian Type Foundry (OFL 1.1)<br>Bungee &copy; 2008 The Bungee Project Authors (OFL 1.1)</div></div></div>
+<div id="rstCf"><div id="rstBox"><b>Reset all data?</b><p>Coins, upgrades, skins, records and codex will be erased. This cannot be undone.</p><div class="bt"><button id="rstNo" class="pill" type="button">Cancel</button><button id="rstYes" class="pill" type="button">Reset</button></div></div></div><div id="set"><div id="setTop"><button id="setBack" class="pill" type="button">Back</button><div id="setT">Settings</div></div><div id="setList"><div class="srow"><span>Sound FX</span><button id="sfxSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Sound FX"><i></i></button></div><div class="srow" id="fsRow"><span>Auto fullscreen</span><button id="fsSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto fullscreen"><i></i></button></div><div id="fsNote"></div><div class="srow"><span>Stick type</span><button id="ctlBtn" class="pill" type="button" style="margin:0;padding:10px 22px">Circle (Follow)</button></div><div class="srow"><span>Total play time</span><span id="ptVal">0m 0s</span></div><div class="srow stR"><span>Plays (all)</span><span id="stPl">-</span></div><div class="srow stR"><span>Time (all)</span><span id="stTm">-</span></div><div class="srow"><span>How to play</span><button id="tutRe" class="pill" type="button">Watch again</button></div><div class="srow rstRow"><span>Reset all data</span><button id="rstBtn" class="pill" type="button">Reset</button></div><div id="credits">Credits<br>Phaser &copy; 2024 Phaser Studio Inc. (MIT)<br>Matter.js &copy; 2014 Liam Brummitt (MIT)<br>Rajdhani &copy; 2014 Indian Type Foundry (OFL 1.1)<br>Bungee &copy; 2008 The Bungee Project Authors (OFL 1.1)</div></div></div>
 <div id="shop"><div id="shopTop"><button id="shopBack" class="pill" type="button">Back</button><div class="coinBox"><i class="cn"></i><span id="shopCoin">0</span></div></div><div id="shopTabs"><button type="button" data-t="up">Upgrades</button><button type="button" data-t="sk">Skins</button></div><div id="shopRow"></div></div>
 <div id="ch"><div id="chTop"><button id="chBack" class="pill" type="button">Back</button><div id="chT">Challenges</div><div id="chTix" class="coinBox"><i class="cn"></i><span id="chCoin">0</span></div></div><div id="chList"></div></div>
 <div id="zk"><div id="zkTop"><button id="zkBack" class="pill" type="button">Back</button><div id="zkT">Upgrade Codex</div><div id="zkCnt"></div></div><div id="zkList"></div></div>
@@ -1272,7 +1286,7 @@ const SAVE_KEY='railreel.save.v1',save={coins:0,owned:{std:1},equip:'std',best:0
 try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(typeof d.coins==='number')save.coins=d.coins;if(typeof d.best==='number')save.best=d.best;if(typeof d.maxDmg==='number')save.maxDmg=d.maxDmg;if(typeof d.sfx==='boolean')save.sfx=d.sfx;if(typeof d.fsAuto==='boolean')save.fsAuto=d.fsAuto;if(d.stkMode==='follow'||d.stkMode==='fixed'||d.stkMode==='slider'||d.stkMode==='sfixed')save.stkMode=d.stkMode;if(typeof d.rallyBest==='number')save.rallyBest=d.rallyBest;if(typeof d.rallyBestC==='number')save.rallyBestC=d.rallyBestC;if(typeof d.tut==='number')save.tut=d.tut;if(typeof d.playSec==='number'&&d.playSec>=0)save.playSec=d.playSec;if(typeof d.tix==='number'&&d.tix>=0)save.tix=Math.floor(d.tix);if(d.ch&&typeof d.ch==='object')Object.assign(save.ch,d.ch);if(d.chp&&typeof d.chp==='object')Object.assign(save.chp,d.chp);if(d.owned)Object.assign(save.owned,d.owned);if(d.upg&&typeof d.upg==='object')Object.assign(save.upg,d.upg);if(d.equip&&save.owned[d.equip])save.equip=d.equip;}catch(e){}
 applyCtl();
 try{save.pu={};const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(d.pu&&typeof d.pu==='object')for(const k in d.pu){const n=Math.floor(+d.pu[k]);if(n>0)save.pu[k]=n;}}catch(e){save.pu={};} // pu＝ショップで買う恒久強化（id→レベル）
-const persist=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}};
+const persist=()=>{if(window.__rst)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}};
 /* ===== テストモード用の調整値（設定画面のスライダー）：壁の反発(0.3〜1)／空気抵抗の倍率／自機のサイズの倍率／引く力の倍率。通常モードでは常に初期値 ===== */
 const TUNE_DEF={rest:REST,air:1,size:1,pull:1,rb:1,rbk:1,rbs:1,lk:1,lkT:0.35,rp:0,rpT:0.4,rp0:0.15},TUNE=Object.assign({},TUNE_DEF);
 if(TEST_MODE){try{const v=JSON.parse(localStorage.getItem('railreel.tune')||'{}');for(const k in TUNE_DEF)if(typeof v[k]==='number'&&isFinite(v[k]))TUNE[k]=v[k];}catch(e){}}
@@ -1890,6 +1904,10 @@ ctlBtn.addEventListener('pointerup',e=>{e.stopPropagation();save.stkMode=({follo
 document.getElementById('tutRe').addEventListener('pointerup',e=>{save.tut=0;tutReset();persist();e.target.textContent='Starts next play';});
 document.getElementById('setBtn').addEventListener('pointerup',()=>{updSet();setEl.style.display='flex';stShow();});
 document.getElementById('setBack').addEventListener('pointerup',()=>{setEl.style.display='none';});
+const rstCf=document.getElementById('rstCf');
+document.getElementById('rstBtn').addEventListener('pointerup',e=>{e.stopPropagation();rstCf.classList.add('on');});
+document.getElementById('rstNo').addEventListener('pointerup',e=>{e.stopPropagation();rstCf.classList.remove('on');});
+document.getElementById('rstYes').addEventListener('pointerup',e=>{e.stopPropagation();window.__rst=1;try{localStorage.removeItem(SAVE_KEY);}catch(_){}location.reload();}); // 全データ削除→再読み込み（離れる時の自動保存は止めてある）
 // オフにした時は、iPhoneの音声モードを 'ambient' に戻して、他アプリの音楽を邪魔しないようにする
 sfxSw.addEventListener('pointerup',()=>{save.sfx=!save.sfx;persist();updSet();if(save.sfx){unlock();sfx(900,1500,0.1,0.3,'triangle');}else{try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(_){}if(AC&&AC.state!=='suspended')AC.suspend();}}); // オフにしたら音声機能も止めて、他の再生を邪魔しない // 効果音のオン／オフ（オンにした時だけ確認音）
 /* ===== テストモード用の調整：設定画面のスライダー（壁の反発・空気抵抗・自機のサイズ・引く力）。値は端末に保存。通常モードでは作らない ===== */
@@ -1933,19 +1951,21 @@ const ZK_RK=['C','B','A','S','SS'];
 const zkEl=document.getElementById('zk'),zkList=document.getElementById('zkList'),zkCnt=document.getElementById('zkCnt');
 function renderCodex(){
   let got=0,html='';
+  const zh=id=>TEST_MODE||!!save.upg[id]; // テストモード：図鑑は全部解放済みの状態で見せる（セーブデータは変えない）
+  const zW=UPG.reduce((a,u)=>a+u.w,0),zT=zW+TC_W*TC.length,zP=w=>(w/zT*100).toFixed(1)+'%'; // 出現率＝カード1枚が、そのランク（武器）になる確率。武器スロットが空いていて、まだ1枚も取っていない時の値（武器を取るほど少し下がり、スロットが埋まると武器は出ない）
   for(let r=0;r<ZK_RK.length;r++){
     const us=UPG.filter(u=>u.rk===r);if(!us.length)continue;
-    const n=us.filter(u=>save.upg[u.id]).length;got+=n;
-    html+='<div class="zkh r'+r+'"><b>'+ZK_RK[r]+'</b><span>Rank '+ZK_RK[r]+'</span><em>'+n+' / '+us.length+'</em></div><div class="zkg">';
+    const n=us.filter(u=>zh(u.id)).length;got+=n;
+    html+='<div class="zkh r'+r+'"><b>'+ZK_RK[r]+'</b><span>Rank '+ZK_RK[r]+'</span><i class="zkp">'+zP(us.reduce((a,u)=>a+u.w,0))+'</i><em>'+n+' / '+us.length+'</em></div><div class="zkg">';
     for(const u of us){
-      if(save.upg[u.id])html+='<div class="uc r'+r+'"><i>'+ZK_RK[r]+'</i><em>'+ucIc(u.ic)+'</em><b>'+u.nm+'</b><span>'+u.ds+'</span><u>×'+(+save.upg[u.id]||1)+'</u></div>';
+      if(zh(u.id))html+='<div class="uc r'+r+'"><i>'+ZK_RK[r]+'</i><em>'+ucIc(u.ic)+'</em><b>'+u.nm+'</b><span>'+u.ds+'</span><u>×'+(+save.upg[u.id]||1)+'</u></div>';
       else html+='<div class="uc r'+r+' lk"><i>'+ZK_RK[r]+'</i><em>???</em></div>';
     }
     html+='</div>';
   }
   // 砲台：SSの下。持っている砲台は自機の絵、まだのものは「???」
-  const ts=TURRETS.filter(t=>t.id&&t.id!=='std'&&!t.fx),tg=t=>!!save.upg['tc_'+t.id],tn=ts.filter(tg).length; // 砲台の登録＝ガチャで手に入れただけではなく、三択強化で取った時だけ（save.upg['tc_'+id]）
-  html+='<div class="zkh zkt"><b>W</b><span>eapon</span><em>'+tn+' / '+ts.length+'</em></div><div class="zkg">';
+  const ts=TURRETS.filter(t=>t.id&&t.id!=='std'&&!t.fx),tg=t=>zh('tc_'+t.id),tn=ts.filter(tg).length; // 砲台の登録＝ガチャで手に入れただけではなく、三択強化で取った時だけ（save.upg['tc_'+id]）
+  html+='<div class="zkh zkt"><b>W</b><span>eapon</span><i class="zkp">'+zP(TC_W*TC.length)+'</i><em>'+tn+' / '+ts.length+'</em></div><div class="zkg">';
   for(const t of ts){
     if(tg(t)){const c=TC.find(x=>x.id===t.id)||{nm:t.name,ds:t.desc.split('. ')[0].replace(/\.$/,'')};html+='<div class="uc sp" data-tur="'+t.id+'"><i>WEAPON</i><em></em><b>'+c.nm+'</b><span>'+c.ds+'</span></div>';} // 名前・説明・絵は、強化画面（三択）の武器カードと同じ
     else html+='<div class="uc lk"><i>W</i><em>???</em></div>';
@@ -2484,16 +2504,33 @@ class Main extends Phaser.Scene{
   hpHtml(hf,he,cr){ // ハートの並べ方：1段に収まらなくなったら、左のハートから「4つ組」（上下2個ずつの小さなハート＝ハート1個ぶんの大きさ）にまとめていく。全部を4つ組にしてもはみ出す時だけ、「♥ 現在 / 最大」の数字にする（強化画面のハートにも同じ並びが使われる）
     const n=Math.max(0,this.php),m=Math.max(n,this.maxhp),r=Math.max(0,this.rev),cap=Math.floor(Math.min(innerWidth-32,440)/(1.45*22)); // cap＝1段に入るハート1個ぶんの数
     const used=c=>c+(m-Math.min(m,4*c))+r; // 4つ組をc個作った時の、並ぶ数（組は1個ぶん・残りのハートと復活は1個ずつ）
-    const cl=(a,z)=>{let p='';for(let k=0;k<4&&a+k<z;k++){const x=(k%2)*17-4,y=Math.floor(k/2)*17-4.8,f=a+k<n;
+    const cl=(a,z,F)=>{let p='';for(let k=0;k<4&&a+k<z;k++){const x=(k%2)*17-4,y=Math.floor(k/2)*17-4.8,f=F===undefined?a+k<n:F;
       p+='<path transform="translate('+x+' '+y+')" d="'+(f?'M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"':'M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"')+'/>';}
       return '<svg class="hh" viewBox="0 0 33 33.2">'+p+'</svg>';};
     // まず、1段に収まる範囲で、できる限り1個ずつ並べる。収まらない分だけ、左のハートから4つ組にまとめる（c＝満タンの時の4つ組の数。0なら全部1個ずつ）
-    let c=0;const full=Math.ceil(m/4);while(c<full&&used(c)>cap)c++;
+    const c=0; // 4つ組は作らない：1段に収まらなくなったら、すぐ体力バー＋数字表示にする（下の4つ組の処理は c=0 なので動かない）
     if(used(c)>cap){
       // 数字表示：その左に、残りの幅いっぱい（最大200px）の体力バーを付ける。幅は、ハート・数字・復活のぶんを引いた残りで決める（収まらないほど狭い時はバーなし）
       const W=Math.min(innerWidth-32,440),tw=(String(n).length+String(m).length+3)*13+9,av=W-32-tw-r*32-17,bw=Math.min(200,Math.floor(av));
       const bar=bw>=24?'<span class="hbar" style="width:'+bw+'px"><i style="width:'+Math.round(100*n/Math.max(1,m))+'%"></i></span>':'';
       return bar+hf+'<span class="hpn">'+n+' / '+m+'</span>'+cr.repeat(r);
+    }
+    // 4つ組があるとき：空のハートが4つたまったら、その4つを「空の4つ組」にまとめ、代わりに満タンの4つ組（右端のもの）を1個ずつのハートに展開する（並ぶ数は変わらない）。減るのは右の1個ずつのハートから。1個ずつが無くなったら、右端の満タンの4つ組を展開してそこから減らす
+    if(c>0&&n<m){
+      const gs=[];for(let j=0;j<c;j++)gs.push(Math.min(4,m-4*j));
+      let S=new Array(m-Math.min(m,4*c)).fill(true),E=0,ok=true;
+      for(let d=m-n;d>0;d--){
+        let ix=S.lastIndexOf(true);
+        if(ix<0){if(!gs.length){ok=false;break;}S=new Array(gs.pop()).fill(true).concat(S);ix=S.lastIndexOf(true);}
+        S[ix]=false;
+        if(S.filter(v=>!v).length>=4){let del=0;S=S.filter(v=>v||++del>4);E++;if(gs.length)S=new Array(gs.pop()).fill(true).concat(S);} // 空が4つ→空の4つ組に。満タンの4つ組を展開
+      }
+      if(ok&&gs.length+S.length+E+r<=cap){
+        let h='';for(const z of gs)h+=cl(0,z,true);
+        for(const v of S)h+=v?hf:he;
+        for(let i=0;i<E;i++)h+=cl(0,4,false);
+        return h+cr.repeat(r);
+      }
     }
     // 4つ組の中のハートが減り始めたら：その4つ組が一気に消えて、同じ4つのハートが単体で4つ並ぶ（残りは塗り・減った分は空）。そのままでは1段に収まらない時だけ、そこより右の空のハートを、一番右から必要な数だけ4つずつ「空の4つ組」にまとめる（収まるなら空のハートは単体のまま）
     if(n<4*c){
@@ -2741,6 +2778,7 @@ class Main extends Phaser.Scene{
     if(this.tp==='fly'&&!this.h)this.tp='fire'; // 外れた：撃ち直し
     const stuck=!!(this.h&&this.h.st==='stuck'&&e&&!e.dead);
     let t='',sub='',ok=false,fg=false,ts=1;
+    const stp=c=>'<span class="stp'+(c===1?' on':'')+'">1. Shoot</span><span class="stp'+(c===2?' on':'')+'">2. Pull</span>'; // 2工程（撃つ→引く）を並べて見せる。いまの工程だけ明るい
     if(this.puS==='ok'){
       this.puFin-=dr;ts=PU_SLOW; // 時間はほぼ止まっている
       if(this.puFin<=0&&!this.trFin){this.trFin=true;puCnt++;fireQ=false;kfire=false;knX=knY=0;if(puCnt>=PU_N){puDone=true;this.pu0=false;w.className='';}this.scene.restart();return 1;}
@@ -2749,8 +2787,8 @@ class Main extends Phaser.Scene{
       if(!stuck)this.puS='fire';else if(this.puS==='fire')this.puS='pull';
       if(this.puS==='pull'&&e&&(Math.hypot(e.x-q.pvx,e.y-q.pvy)<=e.r+PU_NEAR||(AR.rect&&e.y+e.r>=AR.rect.y1-PU_NEAR))){ // 自機に近づいた時も、床（下の壁）に近づいた時も、同じように止める
         this.puS='ok';this.puFin=MV_END;sfx(880,1320,0.1,0.2,'sine');t='Good!';ok=true;ts=PU_SLOW;}
-      else if(this.puS==='fire'){t='Shoot';sub=(TUT_TOUCH?'Tap FIRE':'Space key')+' ('+(puCnt+1)+' / '+PU_N+')';fg=!this.h;}
-      else{t='Pull!';sub=(TUT_TOUCH?'Tap FIRE repeatedly':'Mash Space')+' ('+(puCnt+1)+' / '+PU_N+')';fg=true;}
+      else if(this.puS==='fire'){t=stp(1);sub=(TUT_TOUCH?'Tap FIRE':'Space key')+' ('+(puCnt+1)+' / '+PU_N+')';fg=!this.h;}
+      else{t=stp(2);sub=(TUT_TOUCH?'Tap FIRE repeatedly':'Mash Space')+' ('+(puCnt+1)+' / '+PU_N+')';fg=true;}
     }
     const key=t+'|'+sub+'|'+ok;if(key!==this.puKey){this.puKey=key;w.innerHTML=t+'<small>'+sub+'</small><i><b></b></i>';w.className=ok?'on ok':'on';this.mvBar=w.querySelector('b');}
     if(this.mvBar)this.mvBar.style.width=((puCnt+(this.puS==='ok'?1:0))/PU_N*100)+'%'; // 進行バー：成功するたびに1/3ずつ進む
@@ -3014,8 +3052,8 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       this.imps.push({x:lx,y:ly,t:0,s:1.6,c:LC[1]});cam.shake(180,0.012);
     }
   }
-  tail(){
-    const h=this.h,e=h.tg,c=Math.cos(e.a),s=Math.sin(e.a),k=LEN-h.sl,ang=h.rel+e.a; // 縮んだ分、後端が先端に寄る
+  tail(hh){ // hh＝銛を指定（省略なら本体）
+    const h=hh||this.h,e=h.tg,c=Math.cos(e.a),s=Math.sin(e.a),k=LEN-h.sl,ang=h.rel+e.a; // 縮んだ分、後端が先端に寄る
     return{x:e.x+h.offT.x*c-h.offT.y*s+Math.cos(ang)*k,y:e.y+h.offT.x*s+h.offT.y*c+Math.sin(ang)*k};
   }
   embed(tx,ty,tg,arm){ // 銛が敵（ボスの盾・ちぎれた盾を含む）に突き刺さった
@@ -3726,7 +3764,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   /* --- Black Hole --- */
   holeTry(x,y,e,w){ // 叩きつけた時：一定の確率で、その場所にブラックホールが出る（敵は吸い込み対象。ボスは対象外）
     if(this.hole||this.n('bhole')<1||this.free||this.rally||this.tutOn||Math.random()>=HOLE_P)return;
-    if(!this.es.some(z=>!z.dead&&z.type!=='boss'&&!z.isPiece&&!z.tut))return;
+    if(!this.es.some(z=>!z.dead&&!z.isPiece&&!z.tut))return; // ボス（本体）も吸い込み対象
     const nx=w?w.nx:0,ny=w?w.ny:0,P=[];
     for(let i=0;i<240;i++){const u=Math.random();P.push({u,r:HOLE_RI+(HOLE_RO-HOLE_RI)*Math.pow(u,1.3),th:Math.random()*6.283,z:Math.random(),c:holeCol(u)});}
     const hx=x-nx*HOLE_R*0.6,hy=y-ny*HOLE_R*0.6,cx=AR.sx-hx,cy=AR.sy-hy,sa=Math.hypot(cx,cy)>60?Math.atan2(cy,cx):rnd(0,6.283); // sa＝吐き出す向き（反対側の辺へ向けて。光の線もこの向きに出る）
@@ -3751,7 +3789,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       for(const r of this.bul)if(r.dy===undefined&&!r.hl){r.hl={t:0,hd:false,t2:0};r.emit=0;r.vx=r.vy=0;if(r.owner)r.owner.emit=0;} // 光線：まず片方の端（頭）が吸われ、そのあと尾が動き出す
       let left=0;
       for(const e of this.es){
-        if(e.dead||e.type==='boss'||e.isPiece||e.tut)continue;
+        if(e.dead||e.isPiece||e.tut)continue;
         if(!e.hS&&!e.hIn){this.holeMark(e,h);}
         if(!e.hS||e.hIn)continue;
         left++;
@@ -3769,8 +3807,8 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       if(h.cd<=0){
         let e=h.q.shift();while(e&&(e.dead||!this.es.includes(e)))e=h.q.shift();
         if(e){
-          const a=h.sa+rnd(-0.08,0.08); // 光の線が示す向きへ（反対側の辺へ向けて）
-          e.hS=false;e.hIn=false;e.x=h.x;e.y=h.y;e.vx=Math.cos(a)*HOLE_SPIT;e.vy=Math.sin(a)*HOLE_SPIT;e.w=rnd(-6,6);e.hK=0.25;e.hF=true;e.hFt=0;
+          const a=h.sa+rnd(-0.08,0.08),sv=e.type==='boss'?0.6:1; // 光の線が示す向きへ（反対側の辺へ向けて。ボスは重いので少し遅め）
+          e.hS=false;e.hIn=false;e.x=h.x;e.y=h.y;e.vx=Math.cos(a)*HOLE_SPIT*sv;e.vy=Math.sin(a)*HOLE_SPIT*sv;e.w=rnd(-6,6);e.hK=0.25;e.hF=true;e.hFt=0;
           sfx(180,1500,0.12,0.3,'triangle');sfx(1500,300,0.18,0.15,'sine');this.sparkE.explode(32,h.x,h.y);this.cameras.main.shake(160,0.008);h.cd=HOLE_GAP;
         }else if(h.g>=HOLE_GROW){h.ph='shrink';h.t=0;if(h.hum)h.hum.stop();}
       }
@@ -4451,10 +4489,12 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     const pc={isPiece:true,type:eyes?'turret':'arm',r:rr,m:1,I:rr*rr*2,L:eyes?PC_L:Math.hypot(g.hx-g.sx,g.hy-g.sy)/2,x:g.mx,y:g.my,a:g.ang,vx:0,vy:0,w:rnd(-6,6),hp,max:hp,flash:1,t:0,dead:false};
     const p=q.p,dx=p.x-pc.x,dy=p.y-pc.y,d=Math.hypot(dx,dy)||1;
     pc.vx=dx/d*820+e.vx*0.3;pc.vy=dy/d*820+e.vy*0.3; // 紐に引かれて自機の方へ飛ぶ
-    if(h&&h.st==='stuck'&&h.tg===e&&h.arm===i){ // 銛を盾の破片につなぎ替える（もぎ取っても銛は外れない）
-      h.sl=LEN;const T=this.tail(),ang=h.rel+e.a,lx=T.x-pc.x,ly=T.y-pc.y,c=Math.cos(pc.a),s=Math.sin(pc.a);
-      h.offT={x:lx*c+ly*s,y:-lx*s+ly*c};h.rel=ang-pc.a;h.tg=pc;h.arm=-1;h.stT=0;
-    }
+    const rt=hh=>{ // 銛を盾の破片につなぎ替える（もぎ取っても銛は外れない）。散弾の左右の銛も同じ盾に刺さっていたら、全部いっしょにつなぎ替える
+      if(!(hh&&hh.st==='stuck'&&hh.tg===e&&hh.arm===i))return;
+      hh.sl=LEN;const T=this.tail(hh),ang=hh.rel+e.a,lx=T.x-pc.x,ly=T.y-pc.y,c=Math.cos(pc.a),s=Math.sin(pc.a);
+      hh.offT={x:lx*c+ly*s,y:-lx*s+ly*c};hh.rel=ang-pc.a;hh.tg=pc;hh.arm=-1;hh.stT=0;
+    };
+    rt(h);for(const x of this.ex||[])rt(x.h);
     this.pieces.push(pc);
     { // 本体は自機と反対の方向へ、反対側の壁のあたりまでふわーっと漂う
       let ux=e.x-p.x,uy=e.y-p.y;const ud=Math.hypot(ux,uy);
@@ -5421,7 +5461,7 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
         const lv=Math.min(this.lb,6),bt=Math.pow(Math.max(0,Math.sin(tn*7.5)),8),R=(30+bt*7)*S;
         g.fillStyle(0xff1030,0.10+0.08*bt);g.fillCircle(cx,cy,R*1.9);g.fillStyle(0xff3a3a,0.16+0.10*bt);g.fillCircle(cx,cy,R*1.25);
         for(let i=0;i<2;i++){const k=(tn*1.3+i*0.5)%1;g.lineStyle(3,0xff2a3a,(1-k)*0.7);g.strokeCircle(cx,cy,R*(0.9+1.6*k));}
-        const nf=6+lv*2;for(let i=0;i<nf;i++){const ph=(tn*1.7+i/nf)%1,a=i*2.4+tn*0.8,fx=cx+Math.cos(a)*R*0.9*(1-ph*0.5),fy=cy+Math.sin(a)*R*0.9*(1-ph*0.5)-ph*46*S,w=(1-ph)*7*S;g.fillStyle(i%2?0xffd24a:0xff4a1a,(1-ph)*0.85);g.fillTriangle(fx-w,fy+w*1.2,fx+w,fy+w*1.2,fx,fy-w*2.2);}
+        const nf=6+lv*2,ux=Math.cos(q.phi),uy=Math.sin(q.phi),vx=-uy,vy=ux;for(let i=0;i<nf;i++){const ph=(tn*1.7+i/nf)%1,a=i*2.4+tn*0.8,rr=R*0.9*(1-ph*0.5),w=(1-ph)*7*S,fx=cx+Math.cos(a)*rr+ux*ph*46*S,fy=cy+Math.sin(a)*rr+uy*ph*46*S;g.fillStyle(i%2?0xffd24a:0xff4a1a,(1-ph)*0.85);g.fillTriangle(fx-vx*w-ux*w*1.2,fy-vy*w-uy*w*1.2,fx+vx*w-ux*w*1.2,fy+vy*w-uy*w*1.2,fx+ux*w*2.2,fy+uy*w*2.2);}
       }
       if(this.odT>0){ // Overdrive：橙の光・回る稲妻・残り時間のリング（重なるほど稲妻が増える）
         const R=46*S,kk=this.odT/6,nb=5+Math.min(this.od,5);
