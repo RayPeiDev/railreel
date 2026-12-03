@@ -59,7 +59,13 @@ body.circ #kn{left:33px;top:33px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #fb{position:fixed;right:24px;bottom:calc(44px + env(safe-area-inset-bottom,0px));width:92px;height:92px;border-radius:50%;box-sizing:border-box;
   background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);pointer-events:none;
   display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font:600 20px/1 Rajdhani,system-ui,sans-serif}
-#fb.on{background:rgba(255,255,255,.28);color:#fff}
+#fb{transition:transform .05s ease-out,background .05s}
+/* 押している間：ボタンがへこんで白く光る（連打すると、ぱちぱち点滅して見える） */
+#fb.on{background:rgba(255,255,255,.6);border-color:#fff;color:#fff;transform:scale(.8);box-shadow:0 0 26px rgba(255,255,255,.75)}
+/* 押した瞬間：オレンジの輪が外へ広がる */
+#fb::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:4px solid #ffb347;box-shadow:0 0 10px rgba(255,179,71,.9);opacity:0;pointer-events:none}
+#fb.go::after{animation:fbRp .35s ease-out}
+@keyframes fbRp{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
 #fb.reel{border-color:#ffb347;box-shadow:0 0 18px rgba(255,179,71,.6)}
 /* チュートリアル：今押せるボタンだけ明るく脈打たせ、それ以外は暗くする */
 body.tut #hud{visibility:hidden}
@@ -202,7 +208,13 @@ body.circ #vdw .vdF,body.circ #vdw .vdC0,body.circ #vdw .vdAr{display:none}
 body.sfix #vdw .vdStk{left:calc(40px*var(--s))}
 body.circ #vdw .vdK{top:calc(33px*var(--s));box-shadow:0 calc(2px*var(--s)) calc(8px*var(--s)) rgba(0,0,0,.4)}
 #vdw .vdFb{position:absolute;right:calc(24px*var(--s));bottom:calc(44px*var(--s));width:calc(92px*var(--s));height:calc(92px*var(--s));border-radius:50%;box-sizing:border-box;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font:600 calc(20px*var(--s))/1 Rajdhani,system-ui,sans-serif}
-#vdw .vdFb.on{background:rgba(255,255,255,.28);color:#fff}
+#vdw .vdFb{transition:transform .05s ease-out,background .05s}
+/* 押している間：ボタンがへこんで白く光る（連打すると、ぱちぱち点滅して見える） */
+#vdw .vdFb.on{background:rgba(255,255,255,.55);border-color:#fff;color:#fff;transform:scale(.84)}
+/* 押した瞬間：オレンジの輪が外へ広がる */
+#vdw .vdRp{position:absolute;inset:-2px;border-radius:50%;border:3px solid #ffb347;opacity:0;pointer-events:none}
+#vdw .vdRp.go{animation:vdRp .38s ease-out}
+@keyframes vdRp{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
 #vdw .vdFb.reel{border-color:#ffb347;box-shadow:0 0 18px rgba(255,179,71,.6)}
 #vdw .vdC b{display:inline-block;min-width:26px;height:26px;margin-right:10px;border-radius:13px;background:#ffb347;color:#2a1800;font-size:16px;line-height:26px}
 body.vd #hud,body.vd #stk,body.vd #fb{visibility:hidden}
@@ -601,16 +613,21 @@ const laserCol=n=>LASER_COLS[Math.min(LASER_COLS.length,Math.max(1,n))-1];
 const LASER_KB=1500; // レーザーで刺された敵が吹き飛ぶ速さの基準（爆弾のBOMB_KBより少し強め。重い敵ほど控えめ）
 const BOSS_REST_ADD=0.06;  // ボスの壁との反発：通常の反発に足す量（上限なし。空気抵抗で勢いは減る）
 const KB_V=320;         // 銛が刺さった時に敵が押される速さ（px/秒）
-const EPAL={prism:{n:6,c1:0x57c8ff,c0:0x0b2a40,c2:0x9fe4ff},norm:{n:8,c1:0xff5e7a,c0:0x3a1624,c2:0xff6e8c},chaser:{n:6,c1:0x4fd8ff,c0:0x0e2a3a,c2:0x7fe3ff},eyes:{n:6,c1:0xc77dff,c0:0x1a0f2a,c2:0xd9a6ff},boss:{n:10,c1:0xffb347,c0:0x2a1a0a,c2:0xffd27a},clam:{n:6,c1:0x5be3b0,c0:0x0c2a24,c2:0x9ff5d3},beamer:{n:6,c1:0xff9a3c,c0:0x2a1608,c2:0xffc27a},gboss:{n:10,c1:0x9aa3b2,c0:0x1d2028,c2:0xc9d0dc},iboss:{n:10,c1:0x8a94a0,c0:0x3a4048,c2:0xd5dce4},iceboss:{n:10,c1:0xf2f8ff,c0:0xc3cfdc,c2:0xffffff}}; // 敵の種類ごとの見た目（トゲの数・色）
+const EPAL={prism:{n:6,c1:0x57c8ff,c0:0x0b2a40,c2:0x9fe4ff},norm:{n:8,c1:0xff5e7a,c0:0x3a1624,c2:0xff6e8c},chaser:{n:6,c1:0x4fd8ff,c0:0x0e2a3a,c2:0x7fe3ff},eyes:{n:6,c1:0xc77dff,c0:0x1a0f2a,c2:0xd9a6ff},boss:{n:10,c1:0xffb347,c0:0x2a1a0a,c2:0xffd27a},clam:{n:6,c1:0x5be3b0,c0:0x0c2a24,c2:0x9ff5d3},beamer:{n:6,c1:0xff9a3c,c0:0x2a1608,c2:0xffc27a},gboss:{n:10,c1:0x9aa3b2,c0:0x1d2028,c2:0xc9d0dc},iboss:{n:10,c1:0x8a94a0,c0:0x3a4048,c2:0xd5dce4},iceboss:{n:10,c1:0xf2f8ff,c0:0xc3cfdc,c2:0xffffff},fireboss:{n:10,c1:0xff7a1a,c0:0x7a1604,c2:0xffd24a},spaceboss:{n:10,c1:0x3a3f8a,c0:0x05060f,c2:0xb9b4ff}}; // 敵の種類ごとの見た目（トゲの数・色）
 const SHAPES=['line','square','circle','tri']; // ステージ5つごとに、この順で変わる（直線→四角形→円→三角形→直線…）
-const BOSS_AT={5:'boss',10:'eboss',15:'gboss',20:'pboss',25:'iboss',30:'iceboss'};
+const BOSS_AT={5:'boss',10:'eboss',15:'gboss',20:'pboss',25:'iboss',30:'iceboss',35:'fireboss',40:'spaceboss'};
 const ICE_ORB=95,ICE_TIP=26,ICE_CHG=1.1,ICE_FIRE=3.2,ICE_ROT=0.25,ICE_W=36,ICE_WAIT=[1.8,2.8],ICE_FAR=2600,ICE_BRK=110,ICE_MINLEN=100,ICE_LIFE=10,ICE_REV=15,ICE_FADE=0.7,ICE_BF=0.5; // 氷のボス：ICE_ORB＝結晶が浮かぶ距離の目安／ICE_TIP＝雪の結晶の腕の長さ／ICE_CHG＝ビームの溜め（予告線）の秒数／ICE_FIRE＝ビームが出ている秒数／ICE_ROT＝ビームの回る速さ(rad/秒)／ICE_W＝ビームの太さ／ICE_WAIT＝次の攻撃までの間隔の範囲／ICE_FAR＝ビームの長さ（壁を突き抜けて画面の外まで）
+// 炎のボス：FIRE_SPD＝大きい炎の玉の速さ／FIRE_R＝大きい炎の玉の半径／FIRE_CHG＝撃つ前の溜め（予告）の秒数
+// FIRE_WAIT＝次の攻撃までの間隔の範囲(秒)／FIRE_SR＝分裂した小さい弾の半径／FIRE_V＝小さい弾が壁沿いに進む速さ(px/秒)
+// FIRE_T＝小さい弾が壁に当たってから次に当たるまでの時間(秒)。FIRE_V×FIRE_T＝バウンドの間隔(px)
+// FIRE_A＝アーチの高さ(px)。大きいほど弾が高く上がり、当たる範囲（壁に着く付近）は狭くなる
+const FIRE_SPD=520,FIRE_R=20,FIRE_CHG=0.8,FIRE_WAIT=[2.4,3.4],FIRE_SR=13,FIRE_V=180,FIRE_T=0.9,FIRE_A=56;
 const IB_N=4,IB_GAP=0.55,IB_FORM=0.35,IB_SHAKE=0.9,IB_WAIT=[2.8,3.8],IB_ACC=3200,IB_VMAX=1700,IB_HB=[60,76]; // 鉄のボス：IB_N＝1回に作る塊の数／IB_GAP＝塊を作る間隔(秒)／IB_FORM＝作られる時間／IB_SHAKE＝振動して予告する時間／IB_WAIT＝次の攻撃までの間隔の範囲／IB_ACC・IB_VMAX＝落ちる加速と最高速／IB_HB＝塊の一辺の半分の大きさの範囲
 const PB_N=6,PB_GAP=0.32,PB_WAIT=2.6,PB_CHG=0.14,PB_SPD=500,PB_EMIT=0.1,PB_IN=PB_SPD,PB_REF=10,PB_R=78,PB_ROT=0.35,PB_ORB=175,PB_COL=0x7fe3ff,PB_HIT=0xdaf6ff; // プリズムのボス：1回に撃つ光線の数／光線どうしの間隔(秒)／撃ち終わってから次までの待ち(秒)／溜め(秒)／光線の速さ／出続ける時間(秒)／プリズムの中を進む速さ／プリズム内の反射回数／プリズムの大きさ(外接円の半径)／プリズムの回る速さ(rad/秒)／本体がプリズムのまわりを回る半径／光線の色・当たった点の色
 const BOSS_HP_SLOPE=45.6,BOSS_HP_K=2; // ボスのHPのステージごとの伸び（雑魚はENEMY_HP_SLOPE）／ボスのHPの倍率。HP＝(100＋伸び×(ステージ−1))×倍率
 const GL_MAX=6,GL_SW=0.8,GL_KR=20,GL_KHP=10,GL_KNX=[3.5,6]; // GL_KNX＝小さい敵が次に動く（突進する）までの間隔(秒)の範囲。大きくするほど突進が減る
 // // ガラスのボス：小さい敵が同時にいられる数／玉が膨らんで分離するまでの時間(秒)／小さい敵の半径／小さい敵のHP
-const startStage=()=>({boss:5,eboss:10,gboss:15,pboss:20,iboss:25,iceboss:30}[testPick])||(/[?&]eboss/.test(TEST_URL)?10:/[?&]boss/.test(TEST_URL)?5:(skLvSel()?SK_STEP:1)); // 開始ステージ：テストの選択画面でボスを選んだ時は、そのボスが出るステージから始まる（盾5・ビーム10・ガラス15）。URLの?boss ?ebossも同じ
+const startStage=()=>({boss:5,eboss:10,gboss:15,pboss:20,iboss:25,iceboss:30,fireboss:35,spaceboss:40}[testPick])||(/[?&]eboss/.test(TEST_URL)?10:/[?&]boss/.test(TEST_URL)?5:(skLvSel()?SK_STEP:1)); // 開始ステージ：テストの選択画面でボスを選んだ時は、そのボスが出るステージから始まる（盾5・ビーム10・ガラス15）。URLの?boss ?ebossも同じ
 const bossFor=st=>BOSS_AT[st]||(st%10===0?'eboss':st%5===0?'boss':null);
 const TEST_MODE=(()=>{try{const v=localStorage.getItem('railreel.test');return v==='1';}catch(e){return false;}})(); // ★テストモード：true＝テスト用の機能を有効（敵・形状の選択画面／URLの?boss ?eboss ?shape=／右上のステージスキップボタン）。false＝通常プレイ（すべて無効）。何も保存されていない時はfalse＝通常モード
 if(TEST_MODE)document.body.classList.add('test');
@@ -638,6 +655,8 @@ const EYE_BV=520,EYE_BN=4,EYE_LEN=160; // 光線の速さ(px/秒)・壁で跳ね
 const TURR=21,TUR_X=54,TUR_Y=23,EB_FIRE=6-EYE_CHG; // 新ボス：砲台の半径・本体からの位置（左右×上下）・砲台1基が撃つ周期＝6秒（左右2基で全体3秒ごと。待ち時間は溜め0.55秒を引いた分）
 const turretPos=i=>({x:(i?1:-1)*TUR_X,y:0}); // 砲台i（0,1＝左の上下 2,3＝右の上下）の位置（本体の座標系）
 const armR=e=>e.kind==='eyes'?TURR:SH_R; // 盾・砲台の当たりの半径
+const SP_SZ=1.3; // 宇宙のボスの大きさ（ほかのボス＝1に対する倍率）
+const SP_ACC=60,SP_MAXV=55; // 宇宙のボス：自分で進む加速と最高速（ゆっくり）
 const BR=40,SH_R=18,BK=BR/46;         // ボス（本体の半径40。以前はBR=46・SH_R=21・TURR=24・TUR_X=62・TUR_Y=27で、全体を約0.87倍に縮めた。BK＝縮めた比率で、トゲや目の大きさに掛ける）：本体の半径・盾の板の半分の太さ（盾＝本体の円を内接円とする正三角形の前側の二辺）
 const SQ3=Math.sqrt(3);
 // 盾の一枚（side=±1）の中心線：正三角形の辺を、外側へ板の半分の太さだけずらした位置（板の内側の面が辺に乗る）
@@ -1453,7 +1472,7 @@ const pickEl=document.getElementById('pick');
   refresh();
   lab('Enemy (tap to start)');
 }
-[['default','Default'],['norm','Normal'],['chaser','Chaser'],['eyes','Laser Grunt'],['beamer','Long Beam'],['clam','Shell'],['boss','Shield Boss'],['eboss','Laser Boss'],['gboss','Glass Boss'],['pboss','Prism Boss'],['iboss','Iron Boss'],['iceboss','Ice Boss'],['home','Home']].forEach(([k,t])=>{
+[['default','Default'],['norm','Normal'],['chaser','Chaser'],['eyes','Laser Grunt'],['beamer','Long Beam'],['clam','Shell'],['boss','Shield Boss'],['eboss','Laser Boss'],['gboss','Glass Boss'],['pboss','Prism Boss'],['iboss','Iron Boss'],['iceboss','Ice Boss'],['fireboss','Fire Boss'],['spaceboss','Space Boss'],['home','Home']].forEach(([k,t])=>{
   const b=document.createElement('button');b.textContent=t;b.style.cssText='width:200px;padding:9px;flex:none;font:inherit;border-radius:8px;border:1px solid #888;background:#223;color:#fff';
   b.addEventListener('pointerup',()=>{pickEl.style.display='none';if(k==='home'){goHome();return;}testPick=k;runGame();});
   pickEl.appendChild(b);
@@ -2147,7 +2166,7 @@ const pile=document.getElementById('pile'),pctx=pile.getContext('2d');
 const hex=c=>'#'+c.toString(16).padStart(6,'0');
 function tri2(c,ax,ay,bx,by,cx,cy){c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.lineTo(cx,cy);c.closePath();c.fill();}
 function line2(c,w,col,al,x0,y0,x1,y1){c.globalAlpha=al;c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.globalAlpha=1;}
-function pileBig(ty){return ty==='pboss'||ty==='gboss'||ty==='iboss'||ty==='iceboss';} // 積もる時に「通常の敵を大きくした姿」で出すボス（色はそれぞれのボスのパレット。材質や細かい形は再現しない）
+function pileBig(ty){return ty==='pboss'||ty==='gboss'||ty==='iboss'||ty==='iceboss'||ty==='fireboss'||ty==='spaceboss';} // 積もる時に「通常の敵を大きくした姿」で出すボス（色はそれぞれのボスのパレット。材質や細かい形は再現しない）
 function drawFoe2D(c,type){ // 実ゲームの見た目（盾つきボス含む）をCanvas2Dで再現
   const pal=type==='eboss'?EPAL.eyes:type==='pboss'?EPAL.prism:(EPAL[type]||EPAL.norm),c0=hex(pal.c0),c1=hex(pal.c1),c2=hex(pal.c2);
   if(type==='eboss'){ // 砲台のボス：紫の本体に、正面向きの二つの目と左右一つずつの砲台
@@ -2500,6 +2519,8 @@ class Main extends Phaser.Scene{
     this.stg=null;this.drawStatic();
 
     this.dyn=this.add.graphics().setDepth(2);
+    this.spc=this.add.graphics().setDepth(1.9);this.spcM=this.make.graphics({x:0,y:0,add:false});this.spc.setMask(this.spcM.createGeometryMask());
+    // 宇宙のボスの窓：宇宙は世界に固定で描き、ボスの形の穴からだけ見せる（マスク）
     this.glow=this.add.graphics().setDepth(2.2).setBlendMode(Phaser.BlendModes.ADD); // 光線のぼんやりした光（加算合成）
     this.hitE=this.add.particles(0,0,'spark',{
       speed:{min:120,max:560},angle:{min:0,max:360},lifespan:{min:300,max:750},
@@ -2665,7 +2686,7 @@ class Main extends Phaser.Scene{
     if(window.REP_DATA)this.repInit();
     else if(window.REP_P){const me=this;window.REP_P.then(()=>{if(window.REP_DATA&&me.vd&&!me.rep&&me.sys&&me.sys.isActive())me.scene.restart();});} // データの展開がまだなら、終わった時点でシーンを始め直して再生する
     this.vdLooped=false;this.vdPh.style.display=this.rep?'none':'flex';
-    {let u=w.querySelector('.vdUi');if(!u){u=document.createElement('div');u.className='vdUi';u.innerHTML='<div class="vdStk"><div class="vdF"></div><i class="vdC0"></i><i class="vdAr vdAl"></i><i class="vdAr vdAr2"></i><div class="vdK"></div></div><div class="vdFb">FIRE</div>';w.appendChild(u);}this.vdStk=u.querySelector('.vdStk');this.vdF=u.querySelector('.vdF');this.vdKn=u.querySelector('.vdK');this.vdFbm=u.querySelector('.vdFb');u.style.display=this.rep?'block':'none';}
+    {let u=w.querySelector('.vdUi');if(!u){u=document.createElement('div');u.className='vdUi';u.innerHTML='<div class="vdStk"><div class="vdF"></div><i class="vdC0"></i><i class="vdAr vdAl"></i><i class="vdAr vdAr2"></i><div class="vdK"></div></div><div class="vdFb"><span class="vdTx">FIRE</span><i class="vdRp"></i></div>';w.appendChild(u);}this.vdStk=u.querySelector('.vdStk');this.vdF=u.querySelector('.vdF');this.vdKn=u.querySelector('.vdK');this.vdFbm=u.querySelector('.vdFb');this.vdRp=u.querySelector('.vdRp');this.vdPrev=false;u.style.display=this.rep?'block':'none';}
     {const bg=this.vdBg=this.cameras.add(0,0,this.scale.width,this.scale.height);bg.setAlpha(0.75);const cs=this.cameras.cameras;cs.splice(cs.indexOf(bg),1);cs.unshift(bg); // 窓（メインカメラ）の下に敷く全画面カメラ
       const ig=go=>{if(go.cameraFilter!==undefined)bg.ignore(go);};this.children.list.slice().forEach(ig);this.events.on('addedtoscene',ig); // ステージの床・レール以外（敵・自機・銛など）は背景に映さない
       if(this.stg)this.stg.cameraFilter&=~bg.id;this.events.once('shutdown',()=>this.events.off('addedtoscene',ig));}
@@ -2682,6 +2703,14 @@ class Main extends Phaser.Scene{
     const r=this.vdRect;this.cameras.main.setViewport(r.x,r.y,r.w,r.h);this.cameras.main.setBackgroundColor('#0b1020'); // 窓の中は不透明（後ろのステージが透けない）
     if(this.vdBg)this.vdBg.setViewport(0,0,W,H);
     this.vdKey=gw+'x'+gh+'/'+W+'x'+H;
+  }
+  vdTap(on){
+    // 見本の中で引くボタンを押した瞬間（押していない→押した）に、輪を出す
+    if(on&&!this.vdPrev){
+      const rp=this.vdRp;
+      rp.classList.remove('go');void rp.offsetWidth;rp.classList.add('go');
+    }
+    this.vdPrev=on;
   }
   vdTick(dr){ // 毎フレーム：進み具合のバー・説明の文言・Nextボタン
     if(!this.rep){this.vdTime+=dr;if(this.vdTime>=VD_LOOP){this.vdTime=0;this.vdLooped=true;}this.vdDur=VD_LOOP;}
@@ -2729,7 +2758,7 @@ class Main extends Phaser.Scene{
     if(ch)this.repSet();
     for(const e of evs)this.repEv(e[0],e[1]);
     R.held=!!(R.st.inp||[0,0])[0];
-    if(this.vdKn){const ip=R.st.inp||[0,0];const kx=ip[1]*33;this.vdKn.style.transform='translate(calc('+kx+'px*var(--s)),0)';this.vdF.style.width='calc('+Math.abs(kx)+'px*var(--s))';this.vdF.style.left='calc('+(kx<0?58+kx:58)+'px*var(--s))';this.vdStk.classList.toggle('sl',ip[1]<-0.15);this.vdStk.classList.toggle('sr',ip[1]>0.15);this.vdFbm.classList.toggle('on',!!ip[0]);this.vdFbm.classList.toggle('reel',!!R.st.reeling);} // 録画した入力（ボタン・スティック）を、窓の中の見本に出す
+    if(this.vdKn){const ip=R.st.inp||[0,0];const kx=ip[1]*33;this.vdKn.style.transform='translate(calc('+kx+'px*var(--s)),0)';this.vdF.style.width='calc('+Math.abs(kx)+'px*var(--s))';this.vdF.style.left='calc('+(kx<0?58+kx:58)+'px*var(--s))';this.vdStk.classList.toggle('sl',ip[1]<-0.15);this.vdStk.classList.toggle('sr',ip[1]>0.15);this.vdFbm.classList.toggle('on',!!ip[0]);this.vdTap(!!ip[0]);this.vdFbm.classList.toggle('reel',!!R.st.reeling);} // 録画した入力（ボタン・スティック）を、窓の中の見本に出す
     if(!(this.combo>0&&this.comboT>0))comboEl.style.opacity=0;else if(this.cbi)this.cbi.style.transform='scaleX('+Math.max(0,this.comboT/this.cbMax())+')'; // コンボ表示：数値から作り直す
     this.vdTime=Math.max(0,R.ms)/1000;this.vdDur=R.end/1000;this.vdTick(dt/1000);
     if(R.ms>=R.end)this.repLoop();
@@ -2911,9 +2940,9 @@ class Main extends Phaser.Scene{
   spawn(){
     if(this.hole)this.holeClear();
     const sn=this.stage<1?'line':shapeFor(this.stage);if(sn!==RAIL.name)this.changeShape(sn);
-    this.pieces=[];this.bul=[];this.es=[];this.fz=null;this.spawnA0=rnd(0,6.283);this.dbul=[];this.droneExpire();
+    this.pieces=[];this.bul=[];this.fbs=[];this.es=[];this.fz=null;this.spawnA0=rnd(0,6.283);this.dbul=[];this.droneExpire();
     const pk=this.stage===1?testPick:null; // STAGE1だけ選択画面の指定に従う
-    const bk=(pk==='boss'||pk==='eboss'||pk==='gboss'||pk==='pboss'||pk==='iboss'||pk==='iceboss')?pk:bossFor(this.stage); // 今回出すボス（テストの指定があればそれ、なければステージごとの固定）
+    const bk=(pk==='boss'||pk==='eboss'||pk==='gboss'||pk==='pboss'||pk==='iboss'||pk==='iceboss'||pk==='fireboss'||pk==='spaceboss')?pk:bossFor(this.stage); // 今回出すボス（テストの指定があればそれ、なければステージごとの固定）
     if(this.tutOn&&this.stage===0){ // チュートリアルの的：直線レールの真上で止まっていて、攻撃もしない。壁に1回ぶつかれば壊れる
       const e={type:'norm',tut:true,r:ER,x:AR.sx,y:AR.sy,vx:0,vy:0,a:0,w:0,hp:1,max:1,flash:0,next:1e9,tele:0,dead:false}; // 見るパートも実践パートも同じ初期位置（ステージの真ん中。文言のウィンドウは画面の上のほうに出して、重ならないようにしている）
       this.es=[e];this.e=e;if(this.mv0||this.vd){this.es=[];this.e=null;}else this.hitE.explode(20,AR.sx,AR.sy); // 移動フェーズ・お手本の動画は敵なし（動画は録画の敵が動く）
@@ -2932,6 +2961,17 @@ class Main extends Phaser.Scene{
       this.e={type:'boss',kind:'ice',r:BR,m:2.4,I:BR*BR*5,x:AR.sx,y:AR.sy,vx:0,vy:0,a:0,w:0,hp:mx,max:mx,flash:0,next:1,tele:0,teleMax:0.8,dead:false,grip:0,limp:0,sp:0,spK:0,spA:0,gt:0,ob:rnd(0,6.283),os:0.7,iw:1.6,ib:null,cr:{x:AR.sx+ICE_ORB,y:AR.sy,vx:0,vy:0,a:0},
         arms:[{alive:false,tear:0,flash:0},{alive:false,tear:0,flash:0}]};
       this.fz=this.mkIce();this.hitE.explode(40,AR.sx,AR.sy);this.msg('BOSS');
+    }else if(bk==='fireboss'){
+      // 炎のボス：燃える身体。溜めてから、ランダムな向きへ大きな炎の玉を放つ。玉は壁に当たると左右に分かれ、壁沿いに小さくバウンドしながら進む
+      const mx=Math.round(hpAt(this.stage,BOSS_HP_SLOPE)*BOSS_HP_K);this.fbs=[];
+      this.e={type:'boss',kind:'fire',r:BR,m:2.4,I:BR*BR*5,x:AR.sx,y:AR.sy,vx:0,vy:0,a:0,w:0,hp:mx,max:mx,flash:0,next:1,tele:0,teleMax:0.8,dead:false,grip:0,limp:0,sp:0,spK:0,spA:0,gt:0,fw:1.6,fc:0,fa:0,
+        arms:[{alive:false,tear:0,flash:0},{alive:false,tear:0,flash:0}]};
+      this.hitE.explode(40,AR.sx,AR.sy);this.msg('BOSS');
+    }else if(bk==='spaceboss'){ // 宇宙のボス：身体全体が、宇宙をのぞく窓になっている（体の形に空いた穴。裏の宇宙は世界に固定されていて、動くと見える場所が変わる）。ゆっくり漂うだけ（攻撃はまだない）
+      const mx=Math.round(hpAt(this.stage,BOSS_HP_SLOPE)*BOSS_HP_K);
+      this.e={type:'boss',kind:'space',r:BR*SP_SZ,m:2.4*SP_SZ*SP_SZ,I:BR*BR*5*SP_SZ**4,x:AR.sx,y:AR.sy,vx:0,vy:0,a:0,w:0,hp:mx,max:mx,flash:0,next:1,tele:0,teleMax:0.8,dead:false,grip:0,limp:0,sp:0,spK:0,spA:0,gt:0,wa:rnd(0,6.283),wt:0,
+        arms:[{alive:false,tear:0,flash:0},{alive:false,tear:0,flash:0}]};
+      this.hitE.explode(40,AR.sx,AR.sy);this.msg('BOSS');
     }else if(bk==='iboss'){ // 鉄のボス：金属の身体。ガキンガキンと音を立ててステージの上に鉄の四角い塊を作り、塊が振動してから、ドスンドスンと落ちて壊れる
       const mx=Math.round(hpAt(this.stage,BOSS_HP_SLOPE)*BOSS_HP_K);this.blk=[];
       this.e={type:'boss',kind:'iron',r:BR,m:2.4,I:BR*BR*5,x:AR.sx,y:AR.sy,vx:0,vy:0,a:0,w:0,hp:mx,max:mx,flash:0,next:1,tele:0,teleMax:0.8,dead:false,grip:0,limp:0,sp:0,spK:0,spA:0,gt:0,ck:0,iw:1.5,ibN:0,ibCd:0,
@@ -2970,7 +3010,7 @@ class Main extends Phaser.Scene{
   }
   breakEnemy(e){ // 敵が破片になって砕け散る：貝の盾・ボスのパーツと同じ、細かいガラスの欠片（shards）。数は体の大きさに比例
 if(e.pr)e.pr.gone=true;
-    const pal=(e.kind==='glass'||e.mn)?EPAL.gboss:e.kind==='iron'?EPAL.iboss:e.kind==='ice'?EPAL.iceboss:e.kind==='eyes'?EPAL.eyes:e.kind==='prism'?EPAL.prism:(EPAL[e.type]||EPAL.norm),r=e.r||ER,cs=[pal.c2,0xffffff,pal.c1,0x9fb0d6]; // 砲台のボスは紫の破片
+    const pal=(e.kind==='glass'||e.mn)?EPAL.gboss:e.kind==='iron'?EPAL.iboss:e.kind==='ice'?EPAL.iceboss:e.kind==='fire'?EPAL.fireboss:e.kind==='space'?EPAL.spaceboss:e.kind==='eyes'?EPAL.eyes:e.kind==='prism'?EPAL.prism:(EPAL[e.type]||EPAL.norm),r=e.r||ER,cs=[pal.c2,0xffffff,pal.c1,0x9fb0d6]; // 砲台のボスは紫の破片
 const n=clamp(Math.round(64*Math.PI*r*r/(4*CL_S*CL_S)),36,110);
 for(let i=0;i<n;i++){
 const th=rnd(0,6.283),rr=r*Math.sqrt(Math.random()),x=e.x+Math.cos(th)*rr,y=e.y+Math.sin(th)*rr,a=Math.atan2(y-e.y,x-e.x)+rnd(-0.4,0.4),sp=rnd(250,760);
@@ -3012,14 +3052,14 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       const xh=x.h;
       if(xh&&xh.st==='stuck'&&xh.tg===e){xh.ang=xh.rel+e.a;xh.dvx=e.vx*0.35+rnd(-40,40);xh.dvy=e.vy*0.35+rnd(-40,40);xh.dw=rnd(-3,3);xh.trail.length=0;xh.st='drift';xh.tg=null;}
     }
-    if(!e.mn)this.log.push(e.kind==='eyes'?'eboss':e.kind==='glass'?'gboss':e.kind==='prism'?'pboss':e.kind==='iron'?'iboss':e.kind==='ice'?'iceboss':e.type);
+    if(!e.mn)this.log.push(e.kind==='eyes'?'eboss':e.kind==='glass'?'gboss':e.kind==='prism'?'pboss':e.kind==='iron'?'iboss':e.kind==='ice'?'iceboss':e.kind==='fire'?'fireboss':e.kind==='space'?'spaceboss':e.type);
     if(this.es.length){ // まだ敵が残っている：ステージは進まない
       for(const b of this.bul)if(b.owner===e&&b.dy===undefined){b.dy=BM_DIE;b.vx=b.vy=0;b.emit=0;}
       this.e=this.es[0];if(!e.mn)this.kills++;this.pickFocus();
       this.killSnd(e);if(!e.mn)this.note('DEFEATED!!');
       return;
     }
-    if(this.free)this.freeEnd();this.e=null;this.bul=[];this.resT=boss?2.6:1.8;this.kills++;this.fs=(this.fs||0)+1;{const s0=this.stage;this.stage++;if(this.skTo&&s0<this.skTo&&bossFor(s0)){this.stage=s0+SK_STEP;this.skC=(this.skC||0)+(SK_STEP-1)*COIN_WAVE;}}this.autoRegen();chkCh(this);this.bossHit=false; // 強化の三択は、ドロップした結晶を自機に当てた時に出る
+    if(this.free)this.freeEnd();this.e=null;this.bul=[];this.fbs=[];this.resT=boss?2.6:1.8;this.kills++;this.fs=(this.fs||0)+1;{const s0=this.stage;this.stage++;if(this.skTo&&s0<this.skTo&&bossFor(s0)){this.stage=s0+SK_STEP;this.skC=(this.skC||0)+(SK_STEP-1)*COIN_WAVE;}}this.autoRegen();chkCh(this);this.bossHit=false; // 強化の三択は、ドロップした結晶を自機に当てた時に出る
     this.killSnd(e);
     this.note(boss?'BOSS DOWN!!':'DEFEATED!!');
   }
@@ -3951,7 +3991,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     }
     this.magnetStep(q);this.elecStep(q);
     this.pickFocus();
-    this.holeStep(q);this.stepBlocks(q);this.stepBeams(q); // 光線は敵の数に関係なくフレームに1回だけ進める（敵が倒れても光線は進み続ける）
+    this.holeStep(q);this.stepBlocks(q);this.stepFire(q);this.stepBeams(q); // 光線は敵の数に関係なくフレームに1回だけ進める（敵が倒れても光線は進み続ける）
   }
   magnetStep(q){ // マグネット砲台：銛が刺さって振り回している敵に、他の敵が触れるとくっつく（くっついた敵にも連鎖）。くっつき方＝円の外周どうしが接し、接点は自由に回れる（歯車のように）
     const A=this.es,hs=this.n('magnet')>0&&this.fxH()?this.fxH().tg:null;
@@ -4000,7 +4040,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     // 吐き出された敵：最初に壁にぶつかるまでは慣性だけで飛び、自分からは動かず攻撃もしない
     else if(e.hF){e.tele=0;e.hFt=(e.hFt||0)+STEP;if(e.hFt>5)e.hF=false;}
     else if(e.fr){if(e.emit>0||e.chg>0)this.beamStop(e,false);e.tele=0;e.fr.age=(e.fr.age||0)+STEP;if(e.fr.age>=FROST_LIFE)this.frostShatter(e);} // 凍っている敵：自分からは動かず、攻撃もしない（突進・追尾・弾・ビームなし。銛で引く／叩かれた勢いだけで動く）
-    else if(e.type==='boss'){if(e.kind==='eyes')this.eyeBossAI(q,e,st);else if(e.kind==='prism')this.prismBossAI(q,e,st);else if(e.kind==='glass')this.glassBossAI(q,e,st);else if(e.kind==='iron')this.ironBossAI(q,e,st);else if(e.kind==='ice')this.iceBossAI(q,e,st);else this.bossAI(q,e,st);}
+    else if(e.type==='boss'){if(e.kind==='eyes')this.eyeBossAI(q,e,st);else if(e.kind==='prism')this.prismBossAI(q,e,st);else if(e.kind==='glass')this.glassBossAI(q,e,st);else if(e.kind==='iron')this.ironBossAI(q,e,st);else if(e.kind==='ice')this.iceBossAI(q,e,st);else if(e.kind==='fire')this.fireBossAI(q,e,st);else if(e.kind==='space')this.spaceBossAI(q,e,st);else this.bossAI(q,e,st);}
     else if(this.free||this.rally){} // Free practice・Combo Rally：敵は自分からは一切動かない（うろうろ・突進・追尾・攻撃なし。叩かれた勢いだけで動く）
     else if(e.type==='eyes')this.eyesAI(q,e,st);
     else if(e.type==='beamer')this.beamerAI(q,e,st);
@@ -4266,6 +4306,178 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     sfx(300,1100,ICE_CHG,0.1,'sine');
   }
   /* --- 鉄のボス：じわじわ迫りながら、ガキンガキンと鉄の塊を上に作り、塊は振動してからドスンと落ちて壊れる --- */
+  spaceBossAI(q,e,st){
+    // 宇宙のボス：ゆっくり漂う。進む向きがふわふわ変わり、少しずつ加速するが、速さには上限がある（攻撃はまだなし）
+    e.gt=(e.gt||0)+STEP;
+    e.wa+=Math.sin(e.gt*0.35)*0.5*STEP+0.12*STEP;
+    const ac=(st?0:SP_ACC)*STEP;e.vx+=Math.cos(e.wa)*ac;e.vy+=Math.sin(e.wa)*ac;
+    const sp=Math.hypot(e.vx,e.vy);if(!st&&sp>SP_MAXV){const k=Math.max(SP_MAXV/sp,1-3*STEP);e.vx*=k;e.vy*=k;} // 自分の力ではゆっくりしか進まない（叩かれた勢いは、少しずつ減る）
+    e.w+=((st?0:0.25)-e.w)*Math.min(1,2*STEP); // 体（トゲ）もゆっくり回る
+  }
+  fireBossAI(q,e,st){
+    // 炎のボス：溜めてから、ランダムな向きへ大きな炎の玉を放つ。溜めている間は、飛ぶ向きと壁に当たる場所が予告される
+    const dx=q.p.x-e.x,dy=q.p.y-e.y;
+    e.gt=(e.gt||0)+STEP;
+    const ta=e.fc>0?e.fa:Math.atan2(dy,dx);
+    let diff=ta-e.a;diff=Math.atan2(Math.sin(diff),Math.cos(diff));
+    const want=clamp(diff*2.2,-1.1,1.1)*1.2*(st?0:1);
+    e.w+=(want-e.w)*Math.min(1,4*STEP);
+    if(e.fc>0){
+      e.fc-=STEP;
+      if(e.fc<=0){this.fireShoot(e);e.fw=rnd(FIRE_WAIT[0],FIRE_WAIT[1]);}
+    }else{
+      e.fw-=STEP;
+      if(e.fw<=0){e.fa=rnd(0,6.283);e.fc=FIRE_CHG;sfx(200,720,FIRE_CHG,0.1,'sine');}
+    }
+  }
+  fireWall(){
+    // 壁を一周する折れ線。壁の形が変わった時（ARが作り直された時）だけ作り直す
+    if(!this.fwp||this.fwpA!==AR){this.fwp=wallPath();this.fwpA=AR;}
+    return this.fwp;
+  }
+  fireShoot(e){
+    // 大きな炎の玉を、e.fa の向きへ放つ
+    const a=e.fa,c=Math.cos(a),s=Math.sin(a),r=FIRE_R,pt=arIn(e.x+c*(e.r+r*0.5),e.y+s*(e.r+r*0.5),r);
+    this.fbs=this.fbs||[];
+    this.fbs.push({k:0,x:pt.x,y:pt.y,vx:c*FIRE_SPD,vy:s*FIRE_SPD,r,t:0,tl:[]});
+    this.hitE.explode(14,pt.x,pt.y);this.cameras.main.shake(100,0.006);
+    sfx(420,140,0.3,0.16,'triangle');
+  }
+  fireSplit(b,w,W){
+    // 大きい玉が壁に当たった：当たった場所から、左右へ壁沿いに進む小さい弾を2つ出す
+    const wx=b.x+w.nx*b.r,wy=b.y+w.ny*b.r,pts=W.pts;
+    let bi=0,bd=1e18;
+    for(let k=0;k<pts.length;k++){const dx=pts[k].x-wx,dy=pts[k].y-wy,d=dx*dx+dy*dy;if(d<bd){bd=d;bi=k;}}
+    const s0=W.cum[bi];
+    for(const d of[1,-1])this.fbs.push({k:1,s:s0,d,tv:0,t:0,r:FIRE_SR,x:wx,y:wy,tl:[]});
+    // 最初の衝突：大きな爆発（輪を2重に広げ、火の粉を散らす）と、強い画面振動
+    this.imps.push({x:wx,y:wy,t:0,s:1.5,c:0xff7a1a,fill:true});
+    this.imps.push({x:wx,y:wy,t:0,s:0.8,c:0xffe27a});
+    this.hitE.explode(44,wx,wy);
+    this.cameras.main.shake(300,0.022);
+    const cs=[0xff7a1a,0xffb02e,0xffe27a,0xff4a0a];
+    for(let i=0;i<18;i++){
+      const a=Math.atan2(w.ny,w.nx)+Math.PI+rnd(-1.4,1.4),sp=rnd(200,620);
+      this.shards.push({x:wx,y:wy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:rnd(0,6.283),w:rnd(-20,20),t:0,c:cs[Math.floor(Math.random()*cs.length)]});
+    }
+    sfx(120,50,0.4,0.28,'sine');sfx(300,90,0.25,0.14,'triangle');
+  }
+  fireBurst(x,y,k){
+    // 炎の弾が消える時の小さな爆ぜ
+    this.imps.push({x,y,t:0,s:0.5*k,c:0xff9a3a,fill:true});
+    this.hitE.explode(Math.round(8*k),x,y);
+    sfx(320,120,0.14,0.07,'triangle');
+  }
+  stepFire(q){
+    // 炎の弾：大きい玉は壁まで真っすぐ飛び、壁に当たると左右へ分かれる。小さい弾は一定の間隔で壁に当たって跳ね（小さいアーチ状）、反対側で出会うと消える
+    const fb=this.fbs;if(!fb||!fb.length)return;
+    if(!this.es.some(x=>x.kind==='fire'&&!x.dead)){fb.length=0;return;}
+    const p=q.p,W=this.fireWall();
+    for(let i=fb.length-1;i>=0;i--){
+      const b=fb[i];
+      b.t+=STEP;
+      if(b.k===0){
+        const w=arRay(b.x,b.y,b.vx,b.vy,b.r);
+        if(w.t<=STEP){b.x+=b.vx*w.t;b.y+=b.vy*w.t;this.fireSplit(b,w,W);fb.splice(i,1);continue;}
+        b.x+=b.vx*STEP;b.y+=b.vy*STEP;
+      }else{
+        b.s+=b.d*FIRE_V*STEP;b.tv+=FIRE_V*STEP;
+        // 2つの弾は反対向きに半周ずつ進んで、反対側で出会う
+        if(b.tv>=W.P/2){this.fireBurst(b.x,b.y,0.9);fb.splice(i,1);continue;}
+        const ph=(b.t%FIRE_T)/FIRE_T,h=b.r+FIRE_A*4*ph*(1-ph);
+        const a0=pathAt(W,b.s),a1=pathAt(W,b.s-14),a2=pathAt(W,b.s+14);
+        // 角では壁の向きが急に変わるので、前後の向きを平均してなめらかにつなぐ
+        let nx=a1.nx+a2.nx,ny=a1.ny+a2.ny;const nl=Math.hypot(nx,ny)||1;nx/=nl;ny/=nl;
+        b.x=a0.x+nx*h;b.y=a0.y+ny*h;
+        if(Math.floor(b.t/FIRE_T)>Math.floor((b.t-STEP)/FIRE_T)){
+          // 壁に当たるたびに、小さく弾ける（小さい輪と火の粉）
+          const bx=a0.x+nx*b.r,by=a0.y+ny*b.r;
+          this.imps.push({x:bx,y:by,t:0,s:0.35,c:0xffa040,fill:true});
+          this.hitE.explode(9,bx,by);
+          sfx(150,70,0.1,0.05,'sine');
+        }
+      }
+      b.tl.push({x:b.x,y:b.y});
+      if(b.tl.length>(b.k===0?26:32))b.tl.shift();
+      // 自機に当たったらダメージ（回避中・無敵中は素通り）
+      if(this.inv<=0&&!(this.dgR>0)){
+        const rx=b.x-p.x,ry=b.y-p.y,lx=rx*q.nx+ry*q.ny,ly=rx*p.tx+ry*p.ty;
+        if(Math.hypot(lx-clamp(lx,HB_X0*BS,HB_X1*BS),ly-clamp(ly,-HB_Y*BS,HB_Y*BS))<b.r*0.9){
+          this.fireBurst(b.x,b.y,b.k===0?1.2:0.7);fb.splice(i,1);
+          this.hurt(q);
+          if(this.over)return;
+        }
+      }
+    }
+  }
+  drawFire(g){
+    // 炎のボスの予告線と、炎の弾
+    if(!this.es.length)return;
+    const G=this.glow;
+    for(const e of this.es){
+      if(e.kind!=='fire'||e.dead||!(e.fc>0))continue;
+      // 溜めている間：飛ぶ向きの点線と、壁に当たる場所の輪
+      const k=1-e.fc/FIRE_CHG,c=Math.cos(e.fa),s=Math.sin(e.fa),w=arRay(e.x,e.y,c,s,FIRE_R),ex=e.x+c*w.t,ey=e.y+s*w.t,al=0.25+0.5*k;
+      const x0=e.x+c*(e.r+8),y0=e.y+s*(e.r+8),n=Math.floor(Math.max(0,w.t-(e.r+8))/24);
+      g.lineStyle(2,0xff8a2a,al*0.7);
+      for(let i=0;i<n;i++)g.lineBetween(x0+c*i*24,y0+s*i*24,x0+c*(i*24+12),y0+s*(i*24+12));
+      g.fillStyle(0xff8a2a,al*0.25);g.fillCircle(ex,ey,FIRE_R);
+      g.lineStyle(3,0xff8a2a,al);g.strokeCircle(ex,ey,FIRE_R*(1.7-0.7*k));
+    }
+    for(const b of this.fbs||[])this.drawFlame(g,G,b);
+  }
+  drawFlame(g,G,b){
+    // 炎の玉1つ：尾を引く、ゆらめく炎（加算合成の光つき）
+    const r=b.r,n=b.tl.length,fl=1+0.1*Math.sin(b.t*37)+0.06*Math.sin(b.t*91+1);
+    // 跡：長く伸び、先（古い側）ほど細く薄い。光（加算合成）も重ねる
+    for(let i=0;i<n;i++){
+      const u=(i+1)/(n+1),t=b.tl[i];
+      G.fillStyle(0xff4a0a,0.26*u);G.fillCircle(t.x,t.y,r*(0.7+1.0*u));
+      g.fillStyle(0xff6a1a,0.5*u);g.fillCircle(t.x,t.y,r*(0.2+0.7*u));
+    }
+    G.fillStyle(0xff3a0a,0.28);G.fillCircle(b.x,b.y,r*3.4);
+    G.fillStyle(0xff7a1a,0.45);G.fillCircle(b.x,b.y,r*2.1);
+    G.fillStyle(0xffc04a,0.5);G.fillCircle(b.x,b.y,r*1.3);
+    if(b.k===0){
+      // 大きい玉：進む向きの後ろへ、炎の舌を3本のばす
+      const sp=Math.hypot(b.vx,b.vy)||1,bx=-b.vx/sp,by=-b.vy/sp;
+      for(let j=-1;j<=1;j++){
+        const ln=r*(1.7+0.5*Math.sin(b.t*29+j*2.3)),px=-by*j*r*0.55,py=bx*j*r*0.55;
+        g.fillStyle(0xff7a1a,0.85);
+        g.fillTriangle(b.x+px*1.1-by*r*0.5,b.y+py*1.1+bx*r*0.5,b.x+px*1.1+by*r*0.5,b.y+py*1.1-bx*r*0.5,b.x+px+bx*ln,b.y+py+by*ln);
+      }
+    }
+    g.fillStyle(0xff4a0a,1);g.fillCircle(b.x,b.y,r*fl);
+    g.fillStyle(0xff9a1f,1);g.fillCircle(b.x+r*0.06*Math.sin(b.t*23),b.y+r*0.06*Math.cos(b.t*19),r*0.72*fl);
+    g.fillStyle(0xffd966,1);g.fillCircle(b.x,b.y,r*0.46*fl);
+    g.fillStyle(0xffffff,0.9);g.fillCircle(b.x,b.y,r*0.2);
+  }
+  drawFireBoss(g,e){
+    // 炎のボスの本体（本体の座標系：+xが正面）。炎の舌が生えた燃える身体。溜めている間は強く光り、撃つ向きに炎が膨らむ
+    const r=e.r,t=e.gt||0,ch=e.fc>0?1-e.fc/FIRE_CHG:0,n=10;
+    for(let i=0;i<n;i++){
+      const a=i*Math.PI*2/n+0.15+0.05*Math.sin(t*3+i),c=Math.cos(a),s=Math.sin(a),f=1+0.2*Math.sin(t*9+i*1.9)+0.25*ch;
+      const bx=r*0.85,hw=r*0.24;
+      g.fillStyle(0xe8400c,1);
+      g.fillTriangle(c*bx-s*hw,s*bx+c*hw,c*bx+s*hw,s*bx-c*hw,c*(r+14*BK*f),s*(r+14*BK*f));
+      g.fillStyle(0xffb02e,1);
+      g.fillTriangle(c*bx-s*hw*0.5,s*bx+c*hw*0.5,c*bx+s*hw*0.5,s*bx-c*hw*0.5,c*(r+6*BK*f),s*(r+6*BK*f));
+    }
+    // 本体はほかの敵と同じガラスの面だけで描く（炎の層はなし。トゲはそのまま）
+    g.fillStyle(EPAL.fireboss.c0,1);g.fillCircle(0,0,r);
+    glassOv(g,r,EPAL.fireboss,e.a);
+    if(ch>0){
+      // 撃つ直前：本体のまわりに輪が縮まり、撃つ向きに炎の塊がふくらむ
+      const fa=e.fa-e.a;
+      g.lineStyle(3,0xffe27a,0.5*ch);g.strokeCircle(0,0,r*(1.6-0.5*ch));
+      g.fillStyle(0xffb347,0.35+0.4*ch);g.fillCircle(Math.cos(fa)*r,Math.sin(fa)*r,FIRE_R*ch);
+      g.fillStyle(0xffe27a,0.5+0.4*ch);g.fillCircle(Math.cos(fa)*r,Math.sin(fa)*r,FIRE_R*ch*0.55);
+    }
+    g.lineStyle(4,0xffd24a,1);g.strokeCircle(0,0,r);
+    g.lineStyle(2,0xffd24a,0.5);g.strokeCircle(0,0,r*0.62);
+    // 目：ほかのボスと同じ（本体の色c2の丸が、進行方向に対して左右に並ぶ）
+    g.fillStyle(EPAL.fireboss.c2,1);g.fillCircle(0,-r*0.3,7*BK);g.fillCircle(0,r*0.3,7*BK);
+  }
   ironBossAI(q,e,st){
     const dx=q.p.x-e.x,dy=q.p.y-e.y;
     e.gt=(e.gt||0)+STEP;e.ck=Math.max(0,(e.ck||0)-4*STEP);
@@ -4437,6 +4649,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(!e||e.dead)return false;
     if(e.isPiece){if(Math.hypot(tx-e.x,ty-e.y)<e.r+(e.crystal?8:2)){this.embedVis(tx,ty,e,-1);return true;}return false;}
     if(!this.es.includes(e))return false;
+    if(e.kind==='space')return false;
     if(e.type==='clam'&&e.shell)return false;
     if(e.type==='boss'){
       for(let i=0;i<e.arms.length;i++){
@@ -4452,6 +4665,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   }
   probeE(tx,ty,e){
     if(e.dead)return false;
+    if(e.kind==='space')return this.spaceDive(tx,ty,e); // 宇宙のボス：銛は刺さらず、窓の中（宇宙）へ入っていく
     if(e.kind==='ice'&&e.cr&&!(e.cr.rv>0)&&Math.hypot(tx-e.cr.x,ty-e.cr.y)<ICE_TIP+6){this.iceCrystalBreak(e,tx,ty);return true;} // 氷のボスの結晶：銛が当たると砕ける（本体より先に判定）
     if(e.type==='clam'&&e.shell){ // 貝：シールドには弾かれる。割れて見えている本体にだけ刺さり、刺さるとシールドが砕け散る
       const c=Math.cos(e.a),sn=Math.sin(e.a),dx=tx-e.x,dy=ty-e.y,lx=dx*c+dy*sn,ly=-dx*sn+dy*c;
@@ -4661,7 +4875,16 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       }
     }
   }
-  drawHarp(g,q,h,rope,main,taut,part){ // 紐と銛を描く（本体も左右の銛も同じ）。紐の張り・巻き取りの表現は本体だけ。part＝'rope'なら紐だけ・'harp'なら銛だけ（省略なら両方）
+  drawHarp(g,q,h,rope,main,taut,part){
+    if(h&&h.under&&!this._ud){ // 穴の下の世界に行った銛：窓の層（窓でマスクされる）に、外と同じ描き方で描く。紐は縁の点で引っかかる
+      if(this.e&&this.e.kind==='space'&&!this.e.dead){
+        this._ud=true;
+        if(rope&&part!=='harp'){const u=this.underRope(rope,q,h);this.drawHarp(g,q,h,u.out,main,taut,'rope');this.drawHarp(this.spc,q,h,u.full,main,taut,'rope');}
+        if(part!=='rope')this.drawHarp(this.spc,q,h,null,main,taut,'harp');
+        this._ud=false;return;
+      }
+    }
+    // 紐と銛を描く（本体も左右の銛も同じ）。紐の張り・巻き取りの表現は本体だけ。part＝'rope'なら紐だけ・'harp'なら銛だけ（省略なら両方）
     const vis=!main&&!!h&&h.st==='stuck'&&!!this.h&&this.h.st==='stuck',mm=main||vis,rl=mm&&this.reeling,tz=mm?this.taut:taut; // vis＝散弾の見た目だけ刺さった銛（紐は本体と同じ表情）
     // ロープ（たるむと暗く細く、張ると明るく太く、巻き取り中はオレンジ）
     if(rope&&part!=='harp'){
@@ -4680,11 +4903,12 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
           draw(fresh,4*BS,0xffe6a8,1);      // まだ燃えていない＝黄色
         }
       }else{
-        g.beginPath();g.moveTo(r[0].x,r[0].y);
-        for(let i=1;i<r.length;i++)g.lineTo(r[i].x,r[i].y);
+        const rp=r;
+        g.beginPath();g.moveTo(rp[0].x,rp[0].y);
+        for(let i=1;i<rp.length;i++)g.lineTo(rp[i].x,rp[i].y);
         g.strokePath();
       }
-      if(sk>0){g.lineStyle(3,0xffffff,sk);g.strokeCircle(h.b.x,h.b.y,10+50*(1-sk));} // 先端の衝撃リング
+      if(sk>0&&!(h&&h.under)){g.lineStyle(3,0xffffff,sk);g.strokeCircle(h.b.x,h.b.y,10+50*(1-sk));} // 先端の衝撃リング
     }
     // 銛
     if(h&&part!=='rope'&&!(h.home&&h.st==='back')){
@@ -4694,7 +4918,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       if(h.st==='fly')ang=Math.atan2(h.uy,h.ux);
       else if(h.st==='drift')ang=h.ang;
       else if(h.st==='stuck'&&h.tg)ang=h.rel+h.tg.a;
-      else ang=Math.atan2(h.b.y-q.pvy,h.b.x-q.pvx);
+      else ang=h.bAng!==undefined?h.bAng:Math.atan2(h.b.y-q.pvy,h.b.x-q.pvx);
       g.save();g.translateCanvas(h.b.x,h.b.y);g.rotateCanvas(ang);
       const L=h.st==='stuck'?Math.max(1,h.sl):LEN; // 刺さっている間は、縮んだ判定の長さのまま描く
       this.harpoon(g,L,...(h.slot?[0,0,0,0,0,0]:this.hv(h.bd))); // 爆弾：爆発するまでは先端近くに刺さっている（h.bd＝爆発して取れた）
@@ -4770,8 +4994,9 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       if(si===ns-1||si%3===0){h.trail.push({x:tx,y:ty});if(h.trail.length>10)h.trail.shift();}
       const c0=Math.hypot(b.x-pvx,b.y-pvy);
       if(c0>this.ropeLen)this.ropeLen=Math.min(c0,RMAX); // 紐は最大の長さまで伸びる
-      if(this.probe(tx,ty)){/* 刺さった／弾かれた */}
-      else if(arPush(tx,ty,0)){ // 壁に刺さって止まる（押すまで戻らない）
+      if(!h.under&&this.probe(tx,ty)){/* 刺さった／弾かれた */}
+      else if(!h.under&&arPush(tx,ty,0)){ // 穴の下の世界に行った銛は、世界の壁にも敵にも当たらない
+        // 壁に刺さって止まる（押すまで戻らない）
         const w=arPush(tx,ty,0),un=h.ux*w.nx+h.uy*w.ny,m=un>0.05?w.pen/un:0;
         b.x-=h.ux*m;b.y-=h.uy*m;b.px=b.x;b.py=b.y;
         // 刺さらず、小さく跳ね返って漂い始める
@@ -4785,7 +5010,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       }
       else if(c0>=RMAX){ // 紐が最大の長さまで伸びきった：何にも当たらなかったので、その場でふわっと漂い始める（押すと引き戻す）
         h.dvx=h.dvy=0;h.ang=Math.atan2(h.uy,h.ux);h.dw=rnd(-2.2,2.2);h.st='drift';h.trail.length=0;
-        this.hitE.explode(6,tx,ty);sfx(700,300,0.08,0.18,'triangle');
+        if(!h.under){this.hitE.explode(6,tx,ty);sfx(700,300,0.08,0.18,'triangle');} // 下の世界では、紐が伸びきっても火花も音も出さない
       }
       }
     }
@@ -4796,7 +5021,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       b.x+=h.dvx*STEP;b.y+=h.dvy*STEP;h.ang+=h.dw*STEP;
       // 銛の両端が壁の内側に収まるように、軽く跳ね返す
       let bounced=false;
-      for(let it=0;it<3;it++){
+      for(let it=0;it<3&&!h.under;it++){ // 下の世界では壁に当たらない
         const ex=b.x+Math.cos(h.ang)*LEN,ey=b.y+Math.sin(h.ang)*LEN,w1=arPush(b.x,b.y,0),w2=arPush(ex,ey,0),w=(w1&&w2)?(w1.pen>=w2.pen?w1:w2):(w1||w2);
         if(!w)break;
         b.x-=w.nx*w.pen;b.y-=w.ny*w.pen;
@@ -4811,11 +5036,27 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(h.st==='back'){
       h.trail.length=0;
       let tx=pvx,ty=pvy;if(this.n('scatter')>0&&h.slot){tx-=Math.sin(q.psi)*h.slot*SC_OFF;ty+=Math.cos(q.psi)*h.slot*SC_OFF;} // 散弾：自分の砲身（左右は発射位置）へ戻る
+      const rimGo=!!h.under&&!!e&&e.kind==='space'&&!e.dead; // 下の世界の銛：紐に沿って、まず窓の縁の点まで戻り、そこから外に出てくる
+      if(rimGo){ // 下の世界の銛：窓の真ん中へ、一直線に浮かび上がる（胴体が窓の中にすっぽり収まった所で、上の世界に出る）
+        const cx=e.x+(e.jx||0),cy=e.y+(e.jy||0);
+        if(h.bA0===undefined)h.bA0=Math.atan2(b.y-cy,b.x-cx); // 浮かび上がる軸：窓の中心から銛へ向かう向き（この軸に沿って進む）
+        tx=cx-Math.cos(h.bA0)*LEN*0.5;ty=cy-Math.sin(h.bA0)*LEN*0.5; // 目標＝胴体の真ん中が窓の中心に来る位置（胴体の両端とも窓の中）
+        h.bAng=h.bA0;
+      }
       const dx=tx-b.x,dy=ty-b.y,d=Math.hypot(dx,dy)||1,sp=Math.min(d,1500*STEP);
       b.x+=dx/d*sp;b.y+=dy/d*sp;
       this.ropeLen=Math.hypot(pvx-b.x,pvy-b.y)*1.03;
-      if(d<26&&(this.inEx||!this.ex.length)){this.catchH(q);return;} // 本体は、左右の銛が全部戻りきるまで回収を待つ
-      if(d<26&&this.ld&&this.ld[(h.slot||0)+LDO]===null){this.ld[(h.slot||0)+LDO]=0.12;h.home=true;} // 本体は待っている間も、自分の砲身にはセットされる（待つ銛は描かない）
+      if(rimGo){
+        if(d<=sp+0.5)h.under=false; // 胴体が窓の中に収まった：ここから先は普通に見える（見た目は下の世界と同じ）
+      }else{
+        if(h.bAng!==undefined){ // 出てきた直後：胴体の向きを、自機から見た普通の向きへ、なめらかに回す（急に外へ飛び出さない）
+          const ta=Math.atan2(b.y-pvy,b.x-pvx);let df=Math.atan2(Math.sin(ta-h.bAng),Math.cos(ta-h.bAng));
+          if(Math.abs(df)<0.03)h.bAng=undefined;else h.bAng+=df*Math.min(1,14*STEP);
+        }
+      }
+      if(rimGo){}
+      else if(d<26&&(this.inEx||!this.ex.length)){this.catchH(q);return;} // 本体は、左右の銛が全部戻りきるまで回収を待つ
+      if(!rimGo&&d<26&&this.ld&&this.ld[(h.slot||0)+LDO]===null){this.ld[(h.slot||0)+LDO]=0.12;h.home=true;} // 本体は待っている間も、自分の砲身にはセットされる（待つ銛は描かない）
     }else if(h.st==='stuck'){
       const tg=h.tg;
       if(!tg||tg.dead){h.st='back';}
@@ -4898,7 +5139,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
         const b=this.h.b,r=this.rope,n=r.length-1;
         for(let i=0;i<=n;i++){const t=i/n;r[i].x=r[i].px=q.pvx+(b.x-q.pvx)*t;r[i].y=r[i].py=q.pvy+(b.y-q.pvy)*t;}
         this.ropeLen=Math.min(this.ropeLen,Math.hypot(b.x-q.pvx,b.y-q.pvy)); // 紐の長さを、今の距離に合わせる（たるみなし）
-        this.snapT=0.25;this.cameras.main.shake(80,0.005);this.muzzE.explode(8,b.x,b.y);
+        this.snapT=0.25;this.cameras.main.shake(80,0.005);if(!this.h.under)this.muzzE.explode(8,b.x,b.y);
         if(this.h.st==='stuck')for(const x of this.ex){ // 散弾：見た目だけ刺さった銛の紐も、同時にピンと張る
           if(!x.h||x.h.st!=='stuck')continue;
           const xb=x.h.b,xr=x.rope,xn=xr.length-1;
@@ -5307,13 +5548,65 @@ const w=Math.max(2,w0*LASER_THICK*gr*kb),a=Math.min(1,al*(1+4*fl))*fa;gl.lineSty
       g.restore();
     }
   }
+  spaceDive(tx,ty,e){
+    // 銛の先が窓に入った瞬間：波紋が広がり、小さな音が鳴る。刺さらずにそのまま通り抜ける（常にfalse）
+    const r=(e.r||BR)*(e.hK!==undefined?e.hK:1),hh=this.h;
+    if(hh&&!hh.under&&hh.st==='fly'&&Math.hypot(hh.b.x-e.x,hh.b.y-e.y)<r){hh.under=true;hh.uX=hh.b.x;hh.uY=hh.b.y;} // 銛の後端が窓に入った：以後は穴の下の世界を飛び続ける（反対側に出てこない）
+    if(Math.hypot(tx-e.x,ty-e.y)<r&&(e.gt-(e.spRip===undefined?-9:e.spRip))>0.3){
+      e.spRip=e.gt;this.imps.push({x:tx,y:ty,t:0,c:0xb9b4ff,s:0.7});this.hitE.explode(6,tx,ty);sfx(900,260,0.18,0.12,'sine');
+    }
+    return false;
+  }
+  rimPoint(h,q){
+    // 窓の縁の1点：「自機→縁→銛」の長さが一番短い点（紐が引っかかる点）。毎回、縁を一周して最短の点を探す（遅れない）。ほぼ同じ長さの点が2つある時は、前回の点を使う（入れ替わってちらつかない）
+    const e=this.e,cx=e.x+(e.jx||0),cy=e.y+(e.jy||0),R=(e.r||BR)*(e.hK!==undefined?e.hK:1);
+    const hx=h.b.x,hy=h.b.y,cost=a=>{const x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;return Math.hypot(x-q.pvx,y-q.pvy)+Math.hypot(x-hx,y-hy);};
+    let best=0,bc=1e9;const N=180;
+    for(let k=0;k<N;k++){const a=k*Math.PI*2/N,c=cost(a);if(c<bc){bc=c;best=a;}}
+    if(h.rA!==undefined){const pc=cost(h.rA);if(pc<=bc+0.6){best=h.rA;bc=pc;}}
+    for(let it=0;it<4;it++){const w=0.06/Math.pow(3,it);let b2=best;for(let k=-6;k<=6;k++){const a=best+k*w/6,c=cost(a);if(c<bc-1e-7){bc=c;b2=a;}}best=b2;} // 近くをだんだん細かく探す
+    h.rA=best;h.rX=cx+Math.cos(best)*R;h.rY=cy+Math.sin(best)*R;
+  }
+  underRope(r,q,h){
+    // 下の世界に行った銛の紐：out＝自機から窓の縁の点まで（窓の外。普通の層に描く）／full＝縁の点から銛まで含めた全体（窓の層に描くと、窓の中だけ見える）
+    const s0=(Math.hypot(r[0].x-q.pvx,r[0].y-q.pvy)<=Math.hypot(r[r.length-1].x-q.pvx,r[r.length-1].y-q.pvy))?r[0]:r[r.length-1]; // 紐の自機側の端
+    this.rimPoint(h,q);
+    const P={x:s0.x,y:s0.y},X={x:h.rX,y:h.rY};
+    const dd=Math.hypot(X.x-P.x,X.y-P.y)||1,O={x:X.x+(X.x-P.x)/dd*2.5,y:X.y+(X.y-P.y)/dd*2.5}; // 窓の外の紐は縁より少し中まで描く（縁で切れ目が出ない）
+    return{out:[P,O],full:[P,X,{x:h.b.x,y:h.b.y}]};
+  }
+  spaceWin(e){
+    // 宇宙のボスの窓：世界に固定された星空と星雲を、ボスの円の中だけに見せる。ボスが動くと、見える場所も変わる
+    const s=this.spc,m=this.spcM;s.clear();m.clear();
+    if(!e||e.kind!=='space'||e.dead)return;
+    const x=e.x+(e.jx||0),y=e.y+(e.jy||0),r=(e.r||BR)*(e.hK!==undefined?e.hK:1),R=r+4,t=this.time.now/1000;
+    m.fillStyle(0xffffff,1);m.fillCircle(x,y,r);
+    s.fillStyle(0x04050d,1);s.fillCircle(x,y,R);
+    const hs=(i,j,k)=>{let n=(Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(k,2147483647))|0;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296;};
+    const NC=[0x5b3fd0,0x1f6fd6,0xc03fa0,0x2fb3c9]; // 星雲：大きな格子ごとに、やわらかい色のかたまり
+    const CN=220,i0=Math.floor((x-R-CN)/CN),i1=Math.floor((x+R+CN)/CN),j0=Math.floor((y-R-CN)/CN),j1=Math.floor((y+R+CN)/CN);
+    for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){
+      if(hs(i,j,1)<0.35)continue;
+      const cx=(i+hs(i,j,2))*CN,cy=(j+hs(i,j,3))*CN,rr=70+110*hs(i,j,4),c=NC[Math.floor(hs(i,j,5)*NC.length)];
+      for(let k=0;k<7;k++){s.fillStyle(c,0.045);s.fillCircle(cx,cy,rr*(1-k*0.13));}
+    }
+    const CS=26,a0=Math.floor((x-R)/CS),a1=Math.floor((x+R)/CS),b0=Math.floor((y-R)/CS),b1=Math.floor((y+R)/CS); // 星：小さな格子ごとに、あれば1つ
+    for(let i=a0;i<=a1;i++)for(let j=b0;j<=b1;j++){
+      if(hs(i,j,7)>0.5)continue;
+      const px=(i+hs(i,j,8))*CS,py=(j+hs(i,j,9))*CS,sz=0.7+2.2*hs(i,j,10)*hs(i,j,10),tw=0.65+0.35*Math.sin(t*(1+3*hs(i,j,11))+hs(i,j,12)*6.283);
+      s.fillStyle(hs(i,j,13)<0.2?0xffd9a8:hs(i,j,13)<0.4?0xa8c8ff:0xffffff,tw);s.fillCircle(px,py,sz);
+      if(sz>2.2){s.fillStyle(0xffffff,0.25*tw);s.fillCircle(px,py,sz*2.2);}
+    }
+  }
   drawBoss(g,e,pal,q){ // ボス（本体の座標系：+xが正面）
     const r=e.r,armed=e.arms.some(a=>a.alive);
+    if(e.kind==='fire'){this.drawFireBoss(g,e);return;}
     g.fillStyle(pal.c1,1);
     for(let i=0;i<pal.n;i++){
       const a=i*Math.PI*2/pal.n+0.15,c=Math.cos(a),s=Math.sin(a),r0=r-5*BK;
       crystalSpike(g,pal,c*r0-s*10*BK,s*r0+c*10*BK,c*r0+s*10*BK,s*r0-c*10*BK,c*(r+12*BK),s*(r+12*BK),a,GLASS_ROT,1);
     }
+    if(e.kind==='space'){g.lineStyle(4,pal.c2,1);g.strokeCircle(0,0,r);return;} // 宇宙のボス：本体は塗らない（穴）。裏の宇宙は spaceWin() が別の層に描く
     g.fillStyle(pal.c0,1);g.fillCircle(0,0,r);glassOv(g,r,pal,e.a);
     g.lineStyle(4,pal.c2,1);g.strokeCircle(0,0,r);
     g.lineStyle(2,pal.c2,0.55);g.strokeCircle(0,0,r*0.62);
@@ -5361,6 +5654,7 @@ const w=Math.max(2,w0*LASER_THICK*gr*kb),a=Math.min(1,al*(1+4*fl))*fa;gl.lineSty
   draw(q){
     const g=this.dyn;g.clear();this.glow.clear();
     const e=this.e,h=this.h;
+    this.spaceWin(e);
     // 壁のフラッシュ＆衝撃リング
     this.drawSpikes(g);
     this.drawPlRing(g);
@@ -5401,7 +5695,7 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
     if(!this.gone){ // 敵より下に描く。銛は本体・左右とも、真ん中の銛（装飾つき）を一番上に描く（左右の銛・紐は本体の下、紐は本体の上）
       const hl=[{h,rope:this.rope,main:true,taut:undefined}];for(const x of this.ex)hl.push({h:x.h,rope:x.rope,main:false,taut:x.taut});
       hl.sort((a,b)=>(a.h&&!a.h.slot?1:0)-(b.h&&!b.h.slot?1:0));
-      for(const o of hl)this.drawHarp(g,q,o.h,o.rope,o.main,o.taut,'harp');
+      for(const o of hl)this.drawHarp(g,q,o.h,o.rope,o.main,o.taut,'harp'); // 穴の下の世界に行った銛は、drawHarp の中で窓の層に描き替わる（窓の中だけ見える。描き方は外と同じ）
     }
     // 敵
     for(const e of this.es){
@@ -5412,7 +5706,7 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
         g.lineStyle(2,0xff3355,0.35);g.lineBetween(e.x,e.y,q.p.x,q.p.y);
       }
       g.save();g.translateCanvas(e.x+(e.jx||0),e.y+(e.jy||0));g.rotateCanvas(e.a);GLASS_ROT=e.a;GLASS_CAM=this.cameras.main.rotation||0;
-      const pal=(e.kind==='glass'||e.mn)?EPAL.gboss:e.kind==='iron'?EPAL.iboss:e.kind==='ice'?EPAL.iceboss:e.kind==='eyes'?EPAL.eyes:e.kind==='prism'?EPAL.prism:(EPAL[e.type]||EPAL.norm);
+      const pal=(e.kind==='glass'||e.mn)?EPAL.gboss:e.kind==='iron'?EPAL.iboss:e.kind==='ice'?EPAL.iceboss:e.kind==='fire'?EPAL.fireboss:e.kind==='space'?EPAL.spaceboss:e.kind==='eyes'?EPAL.eyes:e.kind==='prism'?EPAL.prism:(EPAL[e.type]||EPAL.norm);
       if(e.mn){const k=e.r/ER;g.scaleCanvas(k,k);}if(e.hK!==undefined)g.scaleCanvas(e.hK,e.hK); // ブラックホールに吸われる時・吐き出された後の大きさ // 小さい敵は、普通の敵を縮めた姿
       if(e.kind==='prism')this.drawTurret(g,0,0,e.r/ER,Math.atan2(e.pr.cy-e.y,e.pr.cx-e.x)-e.a,e.chg>0?1-e.chg/PB_CHG:(e.emit>0?1:0),0,1,'prism'); // 水色の大きな目玉。黒目は常にプリズムを向く
       else if(e.type==='boss')this.drawBoss(g,e,pal,q);
@@ -5457,6 +5751,7 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
       for(const[w,c,al]of[[9,0xffd21f,1],[4,0xffffff,1]]){g.lineStyle(w,c,c===0xffffff?1:al*a) /* 白い芯は常に不透明 */;g.beginPath();g.moveTo(P[0].x,P[0].y);for(let i=1;i<P.length;i++)g.lineTo(P[i].x,P[i].y);g.strokePath();}
     }
     this.drawBlocks(g);
+    this.drawFire(g);
     if(this.es.length)for(const b of this.bul)this.drawLaser(g,b);
     for(const e of this.es)if(e.type==='beamer'&&!e.dead&&(e.chg>0||e.emit>0))this.drawBeamer(g,e);
      // ロングビームの敵の予告線・ビーム
@@ -5617,7 +5912,12 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
     this.draw(q);
     {let hs=0,ms=0;for(const x of this.es){if(x.mn)continue;hs+=Math.max(0,x.hp);ms+=x.max;}ms=Math.max(ms,this.hpMax0||0);ebf.style.width=(ms?hs/ms*100:0)+'%';} // 敵が複数のときは全員の合計HP。最大値はステージ開始時の合計（倒した敵の分も含む）
     {const w=33*knX;kn.style.transform=isCirc()?`translate(${w}px,${33*knY}px)`:`translate(${w}px,0)`;stf.style.width=Math.abs(w)+'px';stf.style.left=(w<0?58+w:58)+'px';stk.classList.toggle('sl',knX<-0.15);stk.classList.toggle('sr',knX>0.15);}
-    fb.classList.toggle('on',this.rep?this.rep.held:held());fb.classList.toggle('reel',this.reeling);
+    {const hd=this.rep?this.rep.held:held();
+      fb.classList.toggle('on',hd);
+      // 押した瞬間（押していない→押した）に、輪を出し直す
+      if(hd&&!this.fbPrev){fb.classList.remove('go');void fb.offsetWidth;fb.classList.add('go');}
+      this.fbPrev=hd;}
+    fb.classList.toggle('reel',this.reeling);
     fb.style.boxShadow=this.reeling?`0 0 ${14+30*(this.reeling?1:0)}px rgba(255,${Math.round(179-100*(this.reeling?1:0))},71,.8)`:'';
     const lbl=this.h?'REEL':'FIRE';if(lbl!==this.lbl){fb.textContent=lbl;this.lbl=lbl;}
   }
