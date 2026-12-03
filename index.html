@@ -2988,7 +2988,8 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   kill(e=this.e){
     if(!e||e.dead)return;
     const cam=this.cameras.main,boss=e.type==='boss';
-    e.dead=true;this.es=this.es.filter(x=>x!==e);
+    e.dead=true;this.es=this.es.filter(x=>x!==e);if(e.hum){beamHumStop(e.hum);e.hum=null;} // ビームを撃っている途中で倒したら、持続音も止める
+    
     if(e.kind==='glass'){for(const m of this.es)if(m.mn){m.dead=true;this.breakEnemy(m);}this.es=this.es.filter(x=>!x.mn);} // ガラスのボスを倒したら、小さい敵も一緒に砕ける
     this.hitE.explode(boss?220:110,e.x,e.y);
     cam.shake(boss?800:450,0.025);this.softFlash(250,255,255,255,0.35);
@@ -3645,7 +3646,10 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   }
   bmHalf(s){const u=Math.min(1,s/BM_GROW);return BM_W/2*(1-(1-u)*(1-u));} // 根もとからの距離sでのビームの半分の太さ：根もとは細く、先へ向かって膨らみ、BM_GROWで最大になって、あとは一定
   beamHit(q,e){ // ビームが自機の当たり判定に触れているか（当たり判定の四角の中の格子点で調べる）
-    const p=q.p,A=e.aimA,ca=Math.cos(A),sa=Math.sin(A),ox=e.x+ca*EYE_PO,oy=e.y+sa*EYE_PO,k=Math.min(1,(e.bt||0)/0.12);
+    return this.beamHitAt(q,e.x+Math.cos(e.aimA)*EYE_PO,e.y+Math.sin(e.aimA)*EYE_PO,e.aimA,e.bt||0);
+  }
+  beamHitAt(q,ox,oy,A,bt){ // 原点(ox,oy)から向きAに出ているビーム（出始めからbt秒）が自機に触れているか（ロングビームの敵と三つ目のボスで共通）
+    const p=q.p,ca=Math.cos(A),sa=Math.sin(A),k=Math.min(1,bt/0.12);
     if(k<0.5)return false; // 出始めの一瞬は細いので、当たらない
     for(let i=0;i<5;i++)for(let j=0;j<5;j++){
       const lx=(HB_X0+(HB_X1-HB_X0)*i/4)*BS,ly=(-1+2*j/4)*HB_Y*BS,wx=p.x+lx*q.nx+ly*p.tx,wy=p.y+lx*q.ny+ly*p.ty,rx=wx-ox,ry=wy-oy,s=rx*ca+ry*sa;
@@ -3654,8 +3658,8 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     }
     return false;
   }
-  drawBeamer(g,e){ // ロングビームの敵：予告線（点滅）と、発射中の太いオレンジのビーム（白い芯・太さが少し振動）。レールには当たり判定なし＝壁で止まらず、そのまま先まで伸びる
-    const gl=this.glow,A=e.aimA||0,ca=Math.cos(A),sa=Math.sin(A),ox=e.x+(e.jx||0)+ca*EYE_PO,oy=e.y+(e.jy||0)+sa*EYE_PO,L=BM_LEN;
+  drawBeamer(g,e,col){ // ロングビームの敵：予告線（点滅）と、発射中の太いオレンジのビーム（白い芯・太さが少し振動）。レールには当たり判定なし＝壁で止まらず、そのまま先まで伸びる
+    const BC=col||BM_COL,gl=this.glow,A=e.aimA||0,ca=Math.cos(A),sa=Math.sin(A),ox=e.x+(e.jx||0)+ca*EYE_PO,oy=e.y+(e.jy||0)+sa*EYE_PO,L=BM_LEN;
     if(e.chg>0){
       const a=Math.max(0,Math.min(1,0.5+1.3*Math.sin(e.bph||0)));
       if(a>0.02){ // 赤い点線（短い線を等間隔に並べる）。点滅はそのまま、だんだん速くなる
@@ -3671,9 +3675,9 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     for(let i=0;i<=12;i++)S.push(BM_GROW*i/12);
     for(let s=BM_GROW+40;s<L;s+=40)S.push(s);S.push(L);
     const poly=m=>{const up=[],dn=[];for(const s of S){const vf=1+0.05*Math.sin(t*47-s*0.004)+0.035*Math.sin(t*71+s*0.003+1),h=this.bmHalf(s)*vf*m*k,px=ox+ca*s,py=oy+sa*s;up.push({x:px-sa*h,y:py+ca*h});dn.push({x:px+sa*h,y:py-ca*h});}return up.concat(dn.reverse());};
-    for(const[m,al]of[[2.6,0.07],[1.9,0.12]]){gl.fillStyle(BM_COL,al*k);gl.fillPoints(poly(m),true);} // ぼんやりした光
-    for(const[m,c,al]of[[1.0,BM_COL,0.95],[0.64,lerpC(BM_COL,0xffffff,0.6),1],[0.3,0xffffff,1]]){g.fillStyle(c,al);g.fillPoints(poly(m),true);} // オレンジ→明るいオレンジ→白い芯
-    const f=0.8+0.2*Math.sin(t*60);g.fillStyle(BM_COL,0.5*k);g.fillCircle(ox,oy,15*f*k);g.fillStyle(0xffffff,0.95*k);g.fillCircle(ox,oy,5*f*k); // 出口の光
+    for(const[m,al]of[[2.6,0.07],[1.9,0.12]]){gl.fillStyle(BC,al*k);gl.fillPoints(poly(m),true);} // ぼんやりした光
+    for(const[m,c,al]of[[1.0,BC,0.95],[0.64,lerpC(BC,0xffffff,0.6),1],[0.3,0xffffff,1]]){g.fillStyle(c,al);g.fillPoints(poly(m),true);} // オレンジ→明るいオレンジ→白い芯
+    const f=0.8+0.2*Math.sin(t*60);g.fillStyle(BC,0.5*k);g.fillCircle(ox,oy,15*f*k);g.fillStyle(0xffffff,0.95*k);g.fillCircle(ox,oy,5*f*k); // 出口の光
   }
   shootBeam(ang,owner,org,opt){ // 黒目から角度angの向きへ光線を撃つ。出ている間(emit)は尾が黒目につながったまま伸びる。opt＝{sp:速さ,emit:出続ける時間,col:色,hc:当たった点の色,snd:音を変える}
     const o=org();if(!o)return;
@@ -4488,14 +4492,14 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(!playSnd('glassbreak',1)){sfx(300,30,0.8,0.7,'sawtooth');sfx(900,100,0.5,0.4,'square');} // 貝のシールドが砕けた音：敵が砕ける音（glassbreak）と同じ
     this.note('Shield shattered! Slam it into the wall!');
   }
-  deflect(tx,ty,pm,wallSnd){ // ボス本体は盾が残っている間、銛を弾く（pm＝キーン音の音程の倍率。wallSnd＝trueなら、音は壁で2回目に跳ね返る時の音と同じ。貝のシールドが使う）
+  deflect(tx,ty,pm,wallSnd,nh){ // ボス本体は盾が残っている間、銛を弾く（pm＝キーン音の音程の倍率。wallSnd＝trueなら、音は壁で2回目に跳ね返る時の音と同じ。貝のシールドが使う）
     const h=this.h;
     {const sv=Math.min(this.spd,SPD_SAFE);h.dvx=-h.ux*sv*0.2;h.dvy=-h.uy*sv*0.2;}h.ang=Math.atan2(h.uy,h.ux);h.dw=rnd(-5,5);
     h.st='drift';h.trail.length=0;
     this.hitE.explode(12,tx,ty);this.cameras.main.shake(90,0.005);
     if(wallSnd)pingSfx(0.12,1.5,0.35); // 壁に当たったあと、漂う銛が2回目に跳ね返る音と同じ設定（小さくて軽い金属音）
     else pingSfx(0.4,pm||0.85,1.3);
-    if(!this.hintDef){this.hintDef=true;this.note('The body is tough... aim for the shield!');}
+    if(!nh&&!this.hintDef){this.hintDef=true;this.note('The body is tough... aim for the shield!');}
   }
 
   /* --- 盾に刺さった状態でボタン連打：ちぎり進行 --- */
@@ -5450,7 +5454,8 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
     }
     this.drawBlocks(g);
     if(this.es.length)for(const b of this.bul)this.drawLaser(g,b);
-    for(const e of this.es)if(e.type==='beamer'&&!e.dead&&(e.chg>0||e.emit>0))this.drawBeamer(g,e); // ロングビームの敵の予告線・ビーム
+    for(const e of this.es)if(e.type==='beamer'&&!e.dead&&(e.chg>0||e.emit>0))this.drawBeamer(g,e);
+     // ロングビームの敵の予告線・ビーム
     // ちぎれた盾
     for(const pc of this.pieces){
       const left=PC_LIFE-pc.t,al=(left<2.5&&Math.floor(pc.t*8)%2)?0.35:1,pal=EPAL.boss,L=pc.L||PC_L; // 板の長さは、ちぎる前の盾と同じ
