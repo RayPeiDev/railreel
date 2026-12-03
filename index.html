@@ -614,6 +614,83 @@ const LASER_KB=1500; // レーザーで刺された敵が吹き飛ぶ速さの�
 const BOSS_REST_ADD=0.06;  // ボスの壁との反発：通常の反発に足す量（上限なし。空気抵抗で勢いは減る）
 const KB_V=320;         // 銛が刺さった時に敵が押される速さ（px/秒）
 const EPAL={prism:{n:6,c1:0x57c8ff,c0:0x0b2a40,c2:0x9fe4ff},norm:{n:8,c1:0xff5e7a,c0:0x3a1624,c2:0xff6e8c},chaser:{n:6,c1:0x4fd8ff,c0:0x0e2a3a,c2:0x7fe3ff},eyes:{n:6,c1:0xc77dff,c0:0x1a0f2a,c2:0xd9a6ff},boss:{n:10,c1:0xffb347,c0:0x2a1a0a,c2:0xffd27a},clam:{n:6,c1:0x5be3b0,c0:0x0c2a24,c2:0x9ff5d3},beamer:{n:6,c1:0xff9a3c,c0:0x2a1608,c2:0xffc27a},gboss:{n:10,c1:0x9aa3b2,c0:0x1d2028,c2:0xc9d0dc},iboss:{n:10,c1:0x8a94a0,c0:0x3a4048,c2:0xd5dce4},iceboss:{n:10,c1:0xf2f8ff,c0:0xc3cfdc,c2:0xffffff},fireboss:{n:10,c1:0xff7a1a,c0:0x7a1604,c2:0xffd24a},spaceboss:{n:10,c1:0x3a3f8a,c0:0x05060f,c2:0xb9b4ff}}; // 敵の種類ごとの見た目（トゲの数・色）
+/* 惑星の敵：見た目の定義。pal＝砕けた時の破片の色（EPALと同じ形）／draw(g,R,lx,ly)＝半径R・原点中心に描く（lx,ly＝光が来る向きの単位ベクトル。惑星の回転に関係なく世界で固定）。新しい惑星は、ここに足すだけ */
+const PLANETS={
+  mars:{type:'chaser',hpK:0.75,rk:1,pal:{n:6,c1:0xc1440e,c0:0x8a3216,c2:0xe27b4a}, // type＝攻撃パターン（chaser＝追尾／norm＝うろうろ＆突進）／hpK＝HP倍率／rk＝大きさ（通常の敵に対する倍率）
+    draw(g,R,lx,ly){
+      g.fillStyle(0xb5502c,1);g.fillCircle(0,0,R);
+      g.fillStyle(0x7e2f17,0.9); // 暗い模様（大シルチス・マレ地方など）
+      for(const[x,y,r]of[[-0.35,0.12,0.26],[-0.12,0.22,0.2],[0.18,0.3,0.17],[-0.5,-0.2,0.16],[0.42,-0.05,0.18],[0.1,-0.35,0.12],[0.55,0.3,0.12]])g.fillCircle(x*R,y*R,r*R);
+      g.fillStyle(0xd98a55,0.85); // 明るい砂漠
+      for(const[x,y,r]of[[0.3,0.12,0.14],[-0.25,-0.5,0.13],[0.05,0.55,0.12]])g.fillCircle(x*R,y*R,r*R);
+      g.fillStyle(0xf4ecec,1);g.fillCircle(0,-0.76*R,0.2*R); // 極冠
+      g.lineStyle(R*0.24,0x3a0f06,0.3);g.strokeCircle(0,0,R*0.88); // ふちをやや暗く（球の丸み）
+      g.fillStyle(0xffd2b0,0.22);g.fillCircle(lx*R*0.38,ly*R*0.38,R*0.42); // ツヤ
+      g.lineStyle(3,0xe27b4a,1);g.strokeCircle(0,0,R);
+    }},
+  saturn:{type:'norm',hpK:1,rk:1.25,pal:{n:6,c1:0xc9a96a,c0:0x7a6238,c2:0xe8d6a0}, // 土星：赤い突進の敵と同じ攻撃。火星より少し大きい。輪っかは見た目だけ（当たり判定は本体の円 e.r だけなので、壁・自機・銛には当たらない）
+    draw(g,R,lx,ly,a){
+      const RT=-0.4,cr=Math.cos(RT),sr=Math.sin(RT),FL=0.32; // 輪っかの傾き（体に固定。体が回ると輪っかも一緒に回る）／FL＝輪っかの楕円のつぶれ具合
+      const ep=(r,t)=>[(Math.cos(t)*r*cr-Math.sin(t)*r*FL*sr)*R,(Math.cos(t)*r*sr+Math.sin(t)*r*FL*cr)*R];
+      const ring=(t0,t1)=>{ // 輪っかの半周分（外側と内側の楕円にはさまれた帯）
+        const N=22;
+        g.fillStyle(0xd8c394,0.92);g.beginPath();
+        for(let i=0;i<=N;i++){const[x,y]=ep(1.95,t0+(t1-t0)*i/N);if(i)g.lineTo(x,y);else g.moveTo(x,y);}
+        for(let i=N;i>=0;i--){const[x,y]=ep(1.42,t0+(t1-t0)*i/N);g.lineTo(x,y);}
+        g.closePath();g.fillPath();
+        g.lineStyle(R*0.07,0x6b5a36,0.55);g.beginPath(); // 輪っかのすき間（カッシーニの間隙）
+        for(let i=0;i<=N;i++){const[x,y]=ep(1.7,t0+(t1-t0)*i/N);if(i)g.lineTo(x,y);else g.moveTo(x,y);}
+        g.strokePath();
+      };
+      ring(Math.PI,Math.PI*2); // 奥側の半周（本体の後ろ）
+      g.fillStyle(0xd9c08a,1);g.fillCircle(0,0,R);
+      const band=(y1,y2,col,al)=>{g.fillStyle(col,al);g.beginPath();const N=8;for(let i=0;i<=N;i++){const y=(y1+(y2-y1)*i/N)*R;g.lineTo(-Math.sqrt(Math.max(0,R*R-y*y)),y);}for(let i=N;i>=0;i--){const y=(y1+(y2-y1)*i/N)*R;g.lineTo(Math.sqrt(Math.max(0,R*R-y*y)),y);}g.closePath();g.fillPath();}; // 本体の横じま
+      g.save();g.rotateCanvas(RT); // 縞模様の向きを輪っかの傾きにそろえる
+      band(-0.78,-0.5,0xb8955a,0.7);band(-0.3,-0.08,0xc7a567,0.75);band(0.12,0.36,0xa88548,0.65);band(0.5,0.72,0xbf9d62,0.7);
+      g.restore();
+      g.lineStyle(R*0.24,0x3a2c10,0.28);g.strokeCircle(0,0,R*0.88); // ふちをやや暗く（球の丸み）
+      g.fillStyle(0xfff0c8,0.2);g.fillCircle(lx*R*0.38,ly*R*0.38,R*0.42); // ツヤ
+      g.lineStyle(3,0xe8d6a0,1);g.strokeCircle(0,0,R);
+      ring(0,Math.PI); // 手前側の半周（本体の前）
+    }},
+  jupiter:{type:'beamer',hpK:1,rk:1.45,pal:{n:6,c1:0xc98f5e,c0:0x6e4a2c,c2:0xf0d9b0}, // 木星：ロングビームの敵と同じ攻撃。土星の本体より少し大きい。大赤斑（目のような模様）が黒目になって、ビームの根もとになる
+    draw(g,R,lx,ly,a,eye){
+      g.fillStyle(0xe9d5b0,1);g.fillCircle(0,0,R); // 地色（明るい「帯状の白い部分」＝ゾーン）
+      const band=(y1,y2,col,al)=>{g.fillStyle(col,al);g.beginPath();const N=8;for(let i=0;i<=N;i++){const y=(y1+(y2-y1)*i/N)*R;g.lineTo(-Math.sqrt(Math.max(0,R*R-y*y)),y);}for(let i=N;i>=0;i--){const y=(y1+(y2-y1)*i/N)*R;g.lineTo(Math.sqrt(Math.max(0,R*R-y*y)),y);}g.closePath();g.fillPath();}; // 本体の横じま
+      band(-0.92,-0.74,0xb98b62,0.7);band(-0.62,-0.4,0x9a5f3a,0.82);band(-0.34,-0.2,0xc89a6c,0.6); // 北の暗い茶色の縞（ベルト）
+      band(-0.1,0.16,0xa8683c,0.85);band(0.16,0.3,0xf6ecda,0.9); // 赤道の濃い縞と、その南の白い縞
+      band(0.36,0.5,0xb27b50,0.75);band(0.58,0.74,0x9a5f3a,0.78);band(0.8,0.94,0xc9a47a,0.65); // 南の縞
+      g.lineStyle(R*0.24,0x3a2410,0.28);g.strokeCircle(0,0,R*0.88); // ふちをやや暗く（球の丸み）
+      g.fillStyle(0xfff0d8,0.2);g.fillCircle(lx*R*0.38,ly*R*0.38,R*0.42); // ツヤ
+      if(eye){ // 大赤斑＝黒目：横長の楕円（幅は高さの約1.3倍）。まわりは白っぽく明るく、中は反時計回りの渦。ビームを撃つ向きへ寄り、溜めの間は光って光の輪がしぼんでいく
+        const k=eye.k,lit=Math.max(0,eye.lit),px=Math.cos(eye.ang)*EYE_PO*k,py=Math.sin(eye.ang)*EYE_PO*k,pr=EYE_PR*k*0.72,hw=pr*1.35,hh=pr;
+        g.fillStyle(BM_COL,0.12+0.2*lit);g.fillEllipse(px,py,(hw+6+12*lit)*2.4,(hh+6+12*lit)*2.4);
+        g.fillStyle(0xf6ead6,0.78);g.fillEllipse(px,py,hw*2.45,hh*2.45); // 斑のまわりの明るい「くぼみ」
+        g.fillStyle(0xd9703f,1);g.fillEllipse(px,py,hw*2,hh*2); // 外側はオレンジ
+        g.fillStyle(0xc4482f,1);g.fillEllipse(px,py,hw*1.5,hh*1.5); // 内側は赤
+        const sp=(ph,col,al,w)=>{g.lineStyle(w,col,al);g.beginPath();const N=26;for(let i=0;i<=N;i++){const t=i/N,an=ph-t*Math.PI*2.3,rd=(0.92-0.78*t),x=px+Math.cos(an)*rd*hw,y=py+Math.sin(an)*rd*hh;if(i)g.lineTo(x,y);else g.moveTo(x,y);}g.strokePath();}; // 反時計回りの渦（外から中心へ巻き込む）
+        sp(0.5,0x6e2414,0.7,R*0.04);sp(0.5+Math.PI,0xf0b088,0.6,R*0.03);sp(0.5+Math.PI*0.5,0x8a3220,0.5,R*0.025);
+        g.fillStyle(0x4a140c,1);g.fillEllipse(px,py,hw*0.62,hh*0.62); // 黒目の芯（渦の中心）
+        if(lit>0.02){g.fillStyle(BM_HIT,0.55*lit);g.fillEllipse(px,py,hw*2,hh*2);g.fillStyle(0xffffff,0.85*lit);g.fillEllipse(px,py,hw*0.9*lit,hh*0.9*lit);g.lineStyle(3,BM_HIT,0.85*lit);g.strokeEllipse(px,py,(hw+4+26*(1-lit))*2,(hh+4+26*(1-lit))*2);}
+      }
+      g.lineStyle(3,0xf0d9b0,1);g.strokeCircle(0,0,R);
+    }},
+  core:{type:'core',hpK:1.5,rk:1.3,pal:{n:8,c1:0x6f68e0,c0:0x1a1b4a,c2:0xd9d4ff}, // 宇宙のボスのコア：虚空の結晶。壊すとボス本体も倒れる。ゆっくり漂うだけで攻撃はしない（PLANETSに置いて、見た目・砕ける色・大きさの仕組みを惑星の敵と共通にしている）
+    draw(g,R){
+      const t=performance.now()/1000,pu=0.5+0.5*Math.sin(t*3.2); // pu＝脈打ち（0〜1）
+      g.fillStyle(0x8f7bff,0.12+0.08*pu);g.fillCircle(0,0,R*1.12); // まわりのぼんやりした光
+      const sh=(th,L,c1,c2)=>{ // 先のとがった結晶の破片（左半分と右半分で明るさを変えて、面に見せる）
+        const tx=Math.cos(th)*L,ty=Math.sin(th)*L,lx=Math.cos(th-0.42)*L*0.42,ly=Math.sin(th-0.42)*L*0.42,rx=Math.cos(th+0.42)*L*0.42,ry=Math.sin(th+0.42)*L*0.42;
+        g.fillStyle(c1,1);g.fillTriangle(0,0,tx,ty,lx,ly);g.fillStyle(c2,1);g.fillTriangle(0,0,tx,ty,rx,ry);
+        g.lineStyle(2,0xd9d4ff,0.8);g.beginPath();g.moveTo(lx,ly);g.lineTo(tx,ty);g.lineTo(rx,ry);g.strokePath();
+      };
+      for(let i=1;i<8;i+=2)sh(i*Math.PI/4,R*0.72,0x23266e,0x4a45b8); // 短い破片（奥）
+      for(let i=0;i<8;i+=2)sh(i*Math.PI/4,R,0x2c2f86,0x6a63e6); // 長い破片（手前）
+      g.fillStyle(0x15163f,1);g.fillCircle(0,0,R*0.4);g.lineStyle(2,0xb9b4ff,0.9);g.strokeCircle(0,0,R*0.4); // 中心の暗い結晶体
+      g.fillStyle(0xb9b4ff,0.3+0.2*pu);g.fillCircle(0,0,R*(0.3+0.04*pu)); // 中心の光（脈打つ）
+      g.fillStyle(0xe6e0ff,0.85);g.fillCircle(0,0,R*0.18);g.fillStyle(0xffffff,1);g.fillCircle(0,0,R*0.08);
+    }}
+};
 const SHAPES=['line','square','circle','tri']; // ステージ5つごとに、この順で変わる（直線→四角形→円→三角形→直線…）
 const BOSS_AT={5:'boss',10:'eboss',15:'gboss',20:'pboss',25:'iboss',30:'iceboss',35:'fireboss',40:'spaceboss'};
 const ICE_ORB=95,ICE_TIP=26,ICE_CHG=1.1,ICE_FIRE=3.2,ICE_ROT=0.25,ICE_W=36,ICE_WAIT=[1.8,2.8],ICE_FAR=2600,ICE_BRK=110,ICE_MINLEN=100,ICE_LIFE=10,ICE_REV=15,ICE_FADE=0.7,ICE_BF=0.5; // 氷のボス：ICE_ORB＝結晶が浮かぶ距離の目安／ICE_TIP＝雪の結晶の腕の長さ／ICE_CHG＝ビームの溜め（予告線）の秒数／ICE_FIRE＝ビームが出ている秒数／ICE_ROT＝ビームの回る速さ(rad/秒)／ICE_W＝ビームの太さ／ICE_WAIT＝次の攻撃までの間隔の範囲／ICE_FAR＝ビームの長さ（壁を突き抜けて画面の外まで）
@@ -656,6 +733,9 @@ const TURR=21,TUR_X=54,TUR_Y=23,EB_FIRE=6-EYE_CHG; // 新ボス：砲台の半�
 const turretPos=i=>({x:(i?1:-1)*TUR_X,y:0}); // 砲台i（0,1＝左の上下 2,3＝右の上下）の位置（本体の座標系）
 const armR=e=>e.kind==='eyes'?TURR:SH_R; // 盾・砲台の当たりの半径
 const SP_SZ=1.3; // 宇宙のボスの大きさ（ほかのボス＝1に対する倍率）
+const SP_PLANETS=['mars','saturn','jupiter']; // 宇宙のボスの窓から連れてくる敵の見た目（PLANETSのキー）。今後ほかの惑星を足したら、ここを切り替える／ランダムにする
+const SP_CARRY_MAX=Infinity; // 宇宙のボス：敵（ボス本体を含む）がこの数以上いて、まだコアが出ていなければ、次に引き出すものは確定でコア
+const CORE_SURE=8; // 宇宙のボス：窓の中から銛を引き出した時に、ついてくる赤い敵の同時の最大数
 const SP_ACC=60,SP_MAXV=55; // 宇宙のボス：自分で進む加速と最高速（ゆっくり）
 const BR=40,SH_R=18,BK=BR/46;         // ボス（本体の半径40。以前はBR=46・SH_R=21・TURR=24・TUR_X=62・TUR_Y=27で、全体を約0.87倍に縮めた。BK＝縮めた比率で、トゲや目の大きさに掛ける）：本体の半径・盾の板の半分の太さ（盾＝本体の円を内接円とする正三角形の前側の二辺）
 const SQ3=Math.sqrt(3);
@@ -1581,7 +1661,7 @@ const TURRETS=[
   {id:'turbo',name:'Turbo',desc:'Swept wings and speed stripes. The ship starts 50% faster.',fx:'Move speed +50%',price:4000},
   {id:'guard',name:'Guard',desc:'Hexagon armor and bumpers. You start with three shield layers.',fx:'Start with 3 shields',price:5000},
   {id:'elec',name:'Electric',desc:'A lightning bolt crosses the harpoon at the base of the arrowhead. Every second, electricity runs through the stuck enemy and lightning jumps to nearby enemies, shocking each for 20 damage.',price:5000,icon:IC.elec},
-  {id:'bhole',name:'Black Hole',desc:'A neon accretion disk circles the arrowhead. You start with the Black Hole card.',fx:'Start with Black Hole',price:6000},
+  {id:'bhole',name:'Black Hole',desc:'A neon accretion disk circles the arrowhead. You start with the Black Hole card.',price:6000},
   {soon:true}
 ];
 /* 砲台ごとの自機の見た目（定義の無い砲台は std と同じ）。一つずつ作っていく。
@@ -3010,7 +3090,7 @@ class Main extends Phaser.Scene{
   }
   breakEnemy(e){ // 敵が破片になって砕け散る：貝の盾・ボスのパーツと同じ、細かいガラスの欠片（shards）。数は体の大きさに比例
 if(e.pr)e.pr.gone=true;
-    const pal=(e.kind==='glass'||e.mn)?EPAL.gboss:e.kind==='iron'?EPAL.iboss:e.kind==='ice'?EPAL.iceboss:e.kind==='fire'?EPAL.fireboss:e.kind==='space'?EPAL.spaceboss:e.kind==='eyes'?EPAL.eyes:e.kind==='prism'?EPAL.prism:(EPAL[e.type]||EPAL.norm),r=e.r||ER,cs=[pal.c2,0xffffff,pal.c1,0x9fb0d6]; // 砲台のボスは紫の破片
+    const pal=(e.planet&&PLANETS[e.planet])?PLANETS[e.planet].pal:(e.kind==='glass'||e.mn)?EPAL.gboss:e.kind==='iron'?EPAL.iboss:e.kind==='ice'?EPAL.iceboss:e.kind==='fire'?EPAL.fireboss:e.kind==='space'?EPAL.spaceboss:e.kind==='eyes'?EPAL.eyes:e.kind==='prism'?EPAL.prism:(EPAL[e.type]||EPAL.norm),r=e.r||ER,cs=[pal.c2,0xffffff,pal.c1,0x9fb0d6]; // 砲台のボスは紫の破片
 const n=clamp(Math.round(64*Math.PI*r*r/(4*CL_S*CL_S)),36,110);
 for(let i=0;i<n;i++){
 const th=rnd(0,6.283),rr=r*Math.sqrt(Math.random()),x=e.x+Math.cos(th)*rr,y=e.y+Math.sin(th)*rr,a=Math.atan2(y-e.y,x-e.x)+rnd(-0.4,0.4),sp=rnd(250,760);
@@ -3031,32 +3111,38 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   }
   kill(e=this.e){
     if(!e||e.dead)return;
+    if(e.core){const sb=this.spBoss();if(sb&&!sb.dead){ // コアを壊した：ボス本体も一緒に倒れる（刺さっていた銛は、ボスに刺さっていたことにして外す）
+      this.breakEnemy(e);this.hitE.explode(70,e.x,e.y);e.dead=true;this.es=this.es.filter(x=>x!==e);
+      const h0=this.h;if(h0&&h0.st==='stuck'&&h0.tg===e)h0.tg=sb;
+      for(const x of this.ex)if(x.h&&x.h.tg===e)x.h.tg=sb;
+      sb.hp=0;this.kill(sb);return;}}
     const cam=this.cameras.main,boss=e.type==='boss';
     e.dead=true;this.es=this.es.filter(x=>x!==e);if(e.hum){beamHumStop(e.hum);e.hum=null;} // ビームを撃っている途中で倒したら、持続音も止める
     
     if(e.kind==='glass'){for(const m of this.es)if(m.mn){m.dead=true;this.breakEnemy(m);}this.es=this.es.filter(x=>!x.mn);} // ガラスのボスを倒したら、小さい敵も一緒に砕ける
+    if(e.kind==='space'){for(const m of this.es)if(m.sm){m.dead=true;this.breakEnemy(m);}this.es=this.es.filter(x=>!x.sm);} // 宇宙のボスを倒したら、連れてこられた敵も一緒に砕ける
     this.hitE.explode(boss?220:110,e.x,e.y);
     cam.shake(boss?800:450,0.025);this.softFlash(250,255,255,255,0.35);
     this.punch=0.45; // 画面は止めない
     this.breakEnemy(e);
     if(boss)this.breakEnemy(e); // ボスは破片が倍
     for(const pc of this.pieces.slice())if(!pc.crystal)this.breakPiece(pc,true); // ちぎれた盾も砕ける（結晶は残す）
-    if(!e.mn&&!e.tut&&!this.tutOn&&!this.free&&!this.rep&&(boss||Math.random()<CRY_DROP))this.dropCry(e); // ボスは必ず、雑魚は稀に、強化の結晶を落とす
-    if(!e.mn&&!e.tut&&!this.tutOn&&!this.free&&!this.rep){save.chp.tk=(save.chp.tk||0)+1;if(boss){save.chp.bk=(save.chp.bk||0)+1;if(!this.bossHit)save.chp.bnd=1;}} // チャレンジ用：総撃破数・ボス撃破数・ボスをダメージ無しで倒した
+    if(!e.mn&&!e.sm&&!e.tut&&!this.tutOn&&!this.free&&!this.rep&&(boss||Math.random()<CRY_DROP))this.dropCry(e); // ボスは必ず、雑魚は稀に、強化の結晶を落とす
+    if(!e.mn&&!e.sm&&!e.tut&&!this.tutOn&&!this.free&&!this.rep){save.chp.tk=(save.chp.tk||0)+1;if(boss){save.chp.bk=(save.chp.bk||0)+1;if(!this.bossHit)save.chp.bnd=1;}} // チャレンジ用：総撃破数・ボス撃破数・ボスをダメージ無しで倒した
     const h=this.h;
     if(h&&h.st==='stuck'&&h.tg===e){ // 刺さっていた銛は外れて、その場で漂う（引き戻さない）
       h.ang=h.rel+e.a;h.dvx=e.vx*0.35+rnd(-40,40);h.dvy=e.vy*0.35+rnd(-40,40);h.dw=rnd(-3,3);h.trail.length=0;
       this.jerkT=0;this.reeling=false;h.st='drift';h.tg=null;
-    }else if(h&&h.st!=='back'&&!(h.st==='stuck'&&this.es.includes(h.tg)))h.st='back'; // 別の敵に刺さっている銛はそのまま
+    }else if(h&&h.st!=='back'&&!(h.st==='stuck'&&(this.es.includes(h.tg)||(h.tg&&h.tg.crystal))))h.st='back'; // 別の敵・強化の結晶に刺さっている銛はそのまま
     for(const x of this.ex){ // 散弾：見た目だけ刺さっていた左右の銛も、本体と同じく外れてその場で漂う（引き戻さない）
       const xh=x.h;
       if(xh&&xh.st==='stuck'&&xh.tg===e){xh.ang=xh.rel+e.a;xh.dvx=e.vx*0.35+rnd(-40,40);xh.dvy=e.vy*0.35+rnd(-40,40);xh.dw=rnd(-3,3);xh.trail.length=0;xh.st='drift';xh.tg=null;}
     }
-    if(!e.mn)this.log.push(e.kind==='eyes'?'eboss':e.kind==='glass'?'gboss':e.kind==='prism'?'pboss':e.kind==='iron'?'iboss':e.kind==='ice'?'iceboss':e.kind==='fire'?'fireboss':e.kind==='space'?'spaceboss':e.type);
+    if(!e.mn&&!e.sm)this.log.push(e.kind==='eyes'?'eboss':e.kind==='glass'?'gboss':e.kind==='prism'?'pboss':e.kind==='iron'?'iboss':e.kind==='ice'?'iceboss':e.kind==='fire'?'fireboss':e.kind==='space'?'spaceboss':e.type);
     if(this.es.length){ // まだ敵が残っている：ステージは進まない
       for(const b of this.bul)if(b.owner===e&&b.dy===undefined){b.dy=BM_DIE;b.vx=b.vy=0;b.emit=0;}
-      this.e=this.es[0];if(!e.mn)this.kills++;this.pickFocus();
-      this.killSnd(e);if(!e.mn)this.note('DEFEATED!!');
+      this.e=this.es[0];if(!e.mn&&!e.sm)this.kills++;this.pickFocus();
+      this.killSnd(e);if(!e.mn&&!e.sm)this.note('DEFEATED!!');
       return;
     }
     if(this.free)this.freeEnd();this.e=null;this.bul=[];this.fbs=[];this.resT=boss?2.6:1.8;this.kills++;this.fs=(this.fs||0)+1;{const s0=this.stage;this.stage++;if(this.skTo&&s0<this.skTo&&bossFor(s0)){this.stage=s0+SK_STEP;this.skC=(this.skC||0)+(SK_STEP-1)*COIN_WAVE;}}this.autoRegen();chkCh(this);this.bossHit=false; // 強化の三択は、ドロップした結晶を自機に当てた時に出る
@@ -3683,6 +3769,20 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       else{let d=tg-e.eyeA;d-=6.2832*Math.round(d/6.2832);e.eyeA+=d*(1-Math.exp(-BM_EYE_K*STEP));}
     }
   }
+  planetLeave(e){ // 宇宙のボスの惑星：1回壁にぶつかると銛から外れ、以後は銛に刺さらず弾かれ（貝の殻と同じ）、照準も向かなくなる
+    e.pDone=true;
+    const rel=h=>{h.ang=h.rel+e.a;h.dvx=e.vx*0.35+rnd(-40,40);h.dvy=e.vy*0.35+rnd(-40,40);h.dw=rnd(-3,3);h.trail.length=0;h.st='drift';h.tg=null;}; // kill() で刺さっていた銛が外れる時と同じ
+    const h=this.h;if(h&&h.st==='stuck'&&h.tg===e){rel(h);this.jerkT=0;this.reeling=false;}
+    for(const x of this.ex){const xh=x.h;if(xh&&xh.st==='stuck'&&xh.tg===e)rel(xh);}
+    this.pickFocus();
+  }
+  coreAI(q,e,st){ // 宇宙のボスのコア：ゆっくり漂うだけ（攻撃はしない）
+    e.tele=0;
+    if(st)return; // 銛が刺さっている間は自分では動かない
+    e.next-=STEP;
+    if(e.next<=0){e.next=rnd(1.8,3.2);const a=rnd(0,6.283);e.vx+=Math.cos(a)*45;e.vy+=Math.sin(a)*45;}
+    const k=Math.exp(-0.8*STEP);e.vx*=k;e.vy*=k;
+  }
   beamStop(e,snd){ // ビームを撃ちやめる（待ち時間からやり直し・固定も解ける）
     e.emit=0;e.chg=0;e.fixed=false;e.fire=BM_WAIT;e.jx=e.jy=0;
     if(e.hum){beamHumStop(e.hum);e.hum=null;}
@@ -3690,7 +3790,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   }
   bmHalf(s){const u=Math.min(1,s/BM_GROW);return BM_W/2*(1-(1-u)*(1-u));} // 根もとからの距離sでのビームの半分の太さ：根もとは細く、先へ向かって膨らみ、BM_GROWで最大になって、あとは一定
   beamHit(q,e){ // ビームが自機の当たり判定に触れているか（当たり判定の四角の中の格子点で調べる）
-    return this.beamHitAt(q,e.x+Math.cos(e.aimA)*EYE_PO,e.y+Math.sin(e.aimA)*EYE_PO,e.aimA,e.bt||0);
+    const po=EYE_PO*(e.eK||1);return this.beamHitAt(q,e.x+Math.cos(e.aimA)*po,e.y+Math.sin(e.aimA)*po,e.aimA,e.bt||0);
   }
   beamHitAt(q,ox,oy,A,bt){ // 原点(ox,oy)から向きAに出ているビーム（出始めからbt秒）が自機に触れているか（ロングビームの敵と三つ目のボスで共通）
     const p=q.p,ca=Math.cos(A),sa=Math.sin(A),k=Math.min(1,bt/0.12);
@@ -3703,7 +3803,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     return false;
   }
   drawBeamer(g,e,col){ // ロングビームの敵：予告線（点滅）と、発射中の太いオレンジのビーム（白い芯・太さが少し振動）。レールには当たり判定なし＝壁で止まらず、そのまま先まで伸びる
-    const BC=col||BM_COL,gl=this.glow,A=e.aimA||0,ca=Math.cos(A),sa=Math.sin(A),ox=e.x+(e.jx||0)+ca*EYE_PO,oy=e.y+(e.jy||0)+sa*EYE_PO,L=BM_LEN;
+    const BC=col||BM_COL,gl=this.glow,A=e.aimA||0,ca=Math.cos(A),sa=Math.sin(A),po=EYE_PO*(e.eK||1),ox=e.x+(e.jx||0)+ca*po,oy=e.y+(e.jy||0)+sa*po,L=BM_LEN;
     if(e.chg>0){
       const a=Math.max(0,Math.min(1,0.5+1.3*Math.sin(e.bph||0)));
       if(a>0.02){ // 赤い点線（短い線を等間隔に並べる）。点滅はそのまま、だんだん速くなる
@@ -3842,11 +3942,12 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   }
 
   /* --- 敵の1ステップ --- */
+  spBoss(){return this.es.find(x=>x.kind==='space'&&!x.dead)||null;} // 宇宙のボス本体（連れてきた敵などに狙いが移っても、窓は本体のものを使う）
   pickFocus(){ // 狙い・表示の対象：銛が刺さっている敵、なければ自機に一番近い敵
     if(!this.es.length){this.e=null;return;}
     const h=this.h;if(h&&h.st==='stuck'&&this.es.includes(h.tg)){this.e=h.tg;return;}
     const p=at(this.s);
-    const ok=this.es.filter(e=>!(e.type==='clam'&&e.shell&&e.cs!=='dash'&&e.cs!=='tele')); // 貝（シールドが残っているもの）は、突進の予告中と突進中だけ狙う
+    const ok=this.es.filter(e=>!(e.type==='clam'&&e.shell&&e.cs!=='dash'&&e.cs!=='tele')&&!e.pDone); // 貝（シールドが残っているもの）は、突進の予告中と突進中だけ狙う／銛から外れた惑星は狙わない
     const pool=ok.length?ok:this.es; // 狙える敵がいなければ（貝だけ残った時など）全員から選ぶ
     let t=pool[0],bd=1e9;
     for(const e of pool){const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<bd){bd=d;t=e;}}
@@ -3978,7 +4079,8 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     }
     const A=this.es,hs=this.h&&this.h.st==='stuck'?this.h.tg:null; // hs＝銛が刺さって引かれている（振り回している）敵
     for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){ // 敵どうしが重なったら、少し押し離す
-      const a=A[i],b=A[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=(a.r||ER)+(b.r||ER)-6;if(a.hS||b.hS)continue;
+      const a=A[i],b=A[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=(a.r||ER)+(b.r||ER)-6;if(a.hS||b.hS)continue;if(a.kind==='space'||b.kind==='space')continue; // 宇宙のボス本体は、ほかの敵と押し合わない（すり抜ける）
+     
       if(d<m){
         const k=(m-d)/d;
         if(a.fixed&&b.fixed){/* どちらも固定：動かない */}
@@ -4042,6 +4144,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     else if(e.fr){if(e.emit>0||e.chg>0)this.beamStop(e,false);e.tele=0;e.fr.age=(e.fr.age||0)+STEP;if(e.fr.age>=FROST_LIFE)this.frostShatter(e);} // 凍っている敵：自分からは動かず、攻撃もしない（突進・追尾・弾・ビームなし。銛で引く／叩かれた勢いだけで動く）
     else if(e.type==='boss'){if(e.kind==='eyes')this.eyeBossAI(q,e,st);else if(e.kind==='prism')this.prismBossAI(q,e,st);else if(e.kind==='glass')this.glassBossAI(q,e,st);else if(e.kind==='iron')this.ironBossAI(q,e,st);else if(e.kind==='ice')this.iceBossAI(q,e,st);else if(e.kind==='fire')this.fireBossAI(q,e,st);else if(e.kind==='space')this.spaceBossAI(q,e,st);else this.bossAI(q,e,st);}
     else if(this.free||this.rally){} // Free practice・Combo Rally：敵は自分からは一切動かない（うろうろ・突進・追尾・攻撃なし。叩かれた勢いだけで動く）
+    else if(e.type==='core')this.coreAI(q,e,st);
     else if(e.type==='eyes')this.eyesAI(q,e,st);
     else if(e.type==='beamer')this.beamerAI(q,e,st);
     else if(e.type==='clam')this.clamAI(q,e,st);
@@ -4188,6 +4291,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
         e.w=clamp(e.w+(Math.random()-0.5)*vn/e.r*0.9,-14,14);
         this.wallHit(e.x+w.nx*e.r,e.y+w.ny*e.r,vn,e,w);
         if(e.dead)return;
+        if(e.planet&&!e.core&&!e.pDone&&vn>=HIT_MIN)this.planetLeave(e); // 惑星：最初に壁にぶつかったら銛から外れる
       }
     }
     if(spin){ // 速さは常に一定（他の力で変わっても戻す）。動き出す最初の1歩は、spHの向きで進む
@@ -4639,7 +4743,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   probe(tx,ty){
     if(this.exTg)return this.probeSame(tx,ty,this.exTg); // 散弾：本体が刺さっている間の左右の銛は、その敵にだけ刺さる
     for(const pc of this.pieces){
-      if(pc.crystal&&this.es.length)continue; // 結晶は、敵が全員いなくなるまで銛が当たらない
+      if(pc.crystal&&this.es.length&&!pc.sm)continue; // 結晶は、敵が全員いなくなるまで銛が当たらない（宇宙のボスの窓から出てきた結晶は除く）
       if(Math.hypot(tx-pc.x,ty-pc.y)<pc.r+(pc.crystal?8:2)){this.embed(tx,ty,pc);return true;}
     }
     for(const e of this.es)if(!e.hS&&this.probeE(tx,ty,e))return true;
@@ -4650,6 +4754,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(e.isPiece){if(Math.hypot(tx-e.x,ty-e.y)<e.r+(e.crystal?8:2)){this.embedVis(tx,ty,e,-1);return true;}return false;}
     if(!this.es.includes(e))return false;
     if(e.kind==='space')return false;
+    if(e.pDone)return false;
     if(e.type==='clam'&&e.shell)return false;
     if(e.type==='boss'){
       for(let i=0;i<e.arms.length;i++){
@@ -4666,6 +4771,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   probeE(tx,ty,e){
     if(e.dead)return false;
     if(e.kind==='space')return this.spaceDive(tx,ty,e); // 宇宙のボス：銛は刺さらず、窓の中（宇宙）へ入っていく
+    if(e.pDone){if(Math.hypot(tx-e.x,ty-e.y)<e.r+2){this.deflect(tx,ty,1.25,true);return true;}return false;} // 外れた惑星：銛は刺さらず弾かれる
     if(e.kind==='ice'&&e.cr&&!(e.cr.rv>0)&&Math.hypot(tx-e.cr.x,ty-e.cr.y)<ICE_TIP+6){this.iceCrystalBreak(e,tx,ty);return true;} // 氷のボスの結晶：銛が当たると砕ける（本体より先に判定）
     if(e.type==='clam'&&e.shell){ // 貝：シールドには弾かれる。割れて見えている本体にだけ刺さり、刺さるとシールドが砕け散る
       const c=Math.cos(e.a),sn=Math.sin(e.a),dx=tx-e.x,dy=ty-e.y,lx=dx*c+dy*sn,ly=-dx*sn+dy*c;
@@ -4818,7 +4924,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       pc.vx*=ns/sp;pc.vy*=ns/sp;
     }
     this.stepBody(pc,q);
-    if(pc.dead||this.es.length)return; // 敵が残っている間は、自機に当たっても取れない
+    if(pc.dead||(this.es.length&&!pc.sm))return; // 敵が残っている間は、自機に当たっても取れない（宇宙のボスの窓から出てきた結晶は除く）
     const p=q.p,mx=p.x+q.nx*9.5*BS,my=p.y+q.ny*9.5*BS;
     if(Math.hypot(mx-pc.x,my-pc.y)<pc.r+16)this.collectCry(pc);
   }
@@ -4877,7 +4983,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   }
   drawHarp(g,q,h,rope,main,taut,part){
     if(h&&h.under&&!this._ud){ // 穴の下の世界に行った銛：窓の層（窓でマスクされる）に、外と同じ描き方で描く。紐は縁の点で引っかかる
-      if(this.e&&this.e.kind==='space'&&!this.e.dead){
+      if(this.spBoss()){
         this._ud=true;
         if(rope&&part!=='harp'){const u=this.underRope(rope,q,h);this.drawHarp(g,q,h,u.out,main,taut,'rope');this.drawHarp(this.spc,q,h,u.full,main,taut,'rope');}
         if(part!=='rope')this.drawHarp(this.spc,q,h,null,main,taut,'harp');
@@ -5036,9 +5142,9 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(h.st==='back'){
       h.trail.length=0;
       let tx=pvx,ty=pvy;if(this.n('scatter')>0&&h.slot){tx-=Math.sin(q.psi)*h.slot*SC_OFF;ty+=Math.cos(q.psi)*h.slot*SC_OFF;} // 散弾：自分の砲身（左右は発射位置）へ戻る
-      const rimGo=!!h.under&&!!e&&e.kind==='space'&&!e.dead; // 下の世界の銛：紐に沿って、まず窓の縁の点まで戻り、そこから外に出てくる
+      const sbE=this.spBoss(),rimGo=!!h.under&&!!sbE; // 下の世界の銛：紐に沿って、まず窓の縁の点まで戻り、そこから外に出てくる
       if(rimGo){ // 下の世界の銛：窓の真ん中へ、一直線に浮かび上がる（胴体が窓の中にすっぽり収まった所で、上の世界に出る）
-        const cx=e.x+(e.jx||0),cy=e.y+(e.jy||0);
+        const cx=sbE.x+(sbE.jx||0),cy=sbE.y+(sbE.jy||0);
         if(h.bA0===undefined)h.bA0=Math.atan2(b.y-cy,b.x-cx); // 浮かび上がる軸：窓の中心から銛へ向かう向き（この軸に沿って進む）
         tx=cx-Math.cos(h.bA0)*LEN*0.5;ty=cy-Math.sin(h.bA0)*LEN*0.5; // 目標＝胴体の真ん中が窓の中心に来る位置（胴体の両端とも窓の中）
         h.bAng=h.bA0;
@@ -5047,7 +5153,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       b.x+=dx/d*sp;b.y+=dy/d*sp;
       this.ropeLen=Math.hypot(pvx-b.x,pvy-b.y)*1.03;
       if(rimGo){
-        if(d<=sp+0.5)h.under=false; // 胴体が窓の中に収まった：ここから先は普通に見える（見た目は下の世界と同じ）
+        if(d<=sp+0.5){h.under=false;if(h===this.h)this.spaceCarry(h,sbE);} // 胴体が窓の中に収まった：ここから先は普通に見える（見た目は下の世界と同じ）
       }else{
         if(h.bAng!==undefined){ // 出てきた直後：胴体の向きを、自機から見た普通の向きへ、なめらかに回す（急に外へ飛び出さない）
           const ta=Math.atan2(b.y-pvy,b.x-pvx);let df=Math.atan2(Math.sin(ta-h.bAng),Math.cos(ta-h.bAng));
@@ -5548,18 +5654,36 @@ const w=Math.max(2,w0*LASER_THICK*gr*kb),a=Math.min(1,al*(1+4*fl))*fa;gl.lineSty
       g.restore();
     }
   }
+  spaceCarry(h,sb){ // 宇宙のボスの窓の中から銛を引き出した：中にいた赤い通常の敵が、銛に刺さったままついてくる（同時に連れてこられるのは SP_CARRY_MAX 体まで）
+    if(!sb||sb.kind!=='space'||sb.dead||this.free||this.tutOn||this.rally||h.bA0===undefined)return;
+    if(this.es.filter(x=>x.sm).length>=SP_CARRY_MAX)return;
+    const ux=Math.cos(h.bA0),uy=Math.sin(h.bA0),b=h.b,dp=Math.max(16,ER);
+    const tipx=b.x+ux*LEN,tipy=b.y+uy*LEN,cx=tipx+ux*ER*0.5,cy=tipy+uy*ER*0.5; // 銛の先端のすぐ先に敵の中心
+    const noCore=!this.es.some(x=>x.core),pool=[...SP_PLANETS,'crystal'];if(noCore)pool.push('core'); // コアは1つだけ（壊すとボスが倒れるので、出たらそのまま残る）
+    const pk=(noCore&&this.es.length>=CORE_SURE)?'core':pool[Math.floor(Math.random()*pool.length)]; // 引き出すものはランダム（各惑星・強化の結晶・コアは同じ確率）。ただし敵が CORE_SURE 体以上いて、まだコアが出ていなければ、確定でコア
+    if(pk==='crystal'){ // 強化の結晶が銛に刺さって出てくる
+      const ccx=tipx+ux*CRY_R*0.5,ccy=tipy+uy*CRY_R*0.5,dpc=Math.max(16,CRY_R);
+      const pc={isPiece:true,crystal:true,sm:true,type:'crystal',r:CRY_R,m:1,I:CRY_R*CRY_R*2,L:CRY_R,x:ccx,y:ccy,a:rnd(0,6.283),vx:0,vy:0,w:rnd(-1.5,1.5),hp:1e9,max:1e9,flash:1,t:0,dead:false,cs:CRY_V}; // sm＝窓から出てきた結晶（敵が残っていても取れる）
+      this.pieces.push(pc);this.imps.push({x:ccx,y:ccy,t:0,c:0xb9b4ff,s:1});this.hitE.explode(24,ccx,ccy);sfx(1400,2600,0.18,0.25,'triangle');
+      h.ux=ux;h.uy=uy;this.embed(b.x+ux*(LEN-dpc),b.y+uy*(LEN-dpc),pc);return;
+    }
+    const pl=PLANETS[pk];
+    const mx=Math.max(20,Math.round(hpAt(this.stage,ENEMY_HP_SLOPE)*ENEMY_HP_K[1]*(pl.hpK||1))); // 元になった敵と同じHP倍率
+    const en={type:pl.type,planet:pk,sm:true,r:ER*(pl.rk||1),x:cx,y:cy,vx:0,vy:0,a:0,w:rnd(-2,2),hp:mx,max:mx,flash:0,next:1.2,tele:0,dead:false};
+    if(pk==='core'){en.core=true;en.w=rnd(-0.6,0.6);} // コア：壊すとボス本体も倒れる
+    if(pl.type==='beamer'){en.fire=1.8;en.chg=0;en.fixed=false;en.jx=0;en.jy=0;en.eK=pl.rk||1;} // ロングビームの敵と同じ状態（eK＝黒目の位置とビームの根もとの距離の倍率）
+    this.es.push(en);this.imps.push({x:cx,y:cy,t:0,c:0xb9b4ff,s:1});this.hitE.explode(14,cx,cy);
+    h.ux=ux;h.uy=uy;this.embed(b.x+ux*(LEN-dp),b.y+uy*(LEN-dp),en); // 銛の後端の位置はそのままで、先端が敵に刺さる
+  }
   spaceDive(tx,ty,e){
-    // 銛の先が窓に入った瞬間：波紋が広がり、小さな音が鳴る。刺さらずにそのまま通り抜ける（常にfalse）
+    // 銛の先が窓に入る：音も波紋もなし。刺さらずにそのまま通り抜ける（常にfalse）
     const r=(e.r||BR)*(e.hK!==undefined?e.hK:1),hh=this.h;
     if(hh&&!hh.under&&hh.st==='fly'&&Math.hypot(hh.b.x-e.x,hh.b.y-e.y)<r){hh.under=true;hh.uX=hh.b.x;hh.uY=hh.b.y;} // 銛の後端が窓に入った：以後は穴の下の世界を飛び続ける（反対側に出てこない）
-    if(Math.hypot(tx-e.x,ty-e.y)<r&&(e.gt-(e.spRip===undefined?-9:e.spRip))>0.3){
-      e.spRip=e.gt;this.imps.push({x:tx,y:ty,t:0,c:0xb9b4ff,s:0.7});this.hitE.explode(6,tx,ty);sfx(900,260,0.18,0.12,'sine');
-    }
     return false;
   }
   rimPoint(h,q){
     // 窓の縁の1点：「自機→縁→銛」の長さが一番短い点（紐が引っかかる点）。毎回、縁を一周して最短の点を探す（遅れない）。ほぼ同じ長さの点が2つある時は、前回の点を使う（入れ替わってちらつかない）
-    const e=this.e,cx=e.x+(e.jx||0),cy=e.y+(e.jy||0),R=(e.r||BR)*(e.hK!==undefined?e.hK:1);
+    const e=this.spBoss()||this.e,cx=e.x+(e.jx||0),cy=e.y+(e.jy||0),R=(e.r||BR)*(e.hK!==undefined?e.hK:1);
     const hx=h.b.x,hy=h.b.y,cost=a=>{const x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;return Math.hypot(x-q.pvx,y-q.pvy)+Math.hypot(x-hx,y-hy);};
     let best=0,bc=1e9;const N=180;
     for(let k=0;k<N;k++){const a=k*Math.PI*2/N,c=cost(a);if(c<bc){bc=c;best=a;}}
@@ -5654,7 +5778,7 @@ const w=Math.max(2,w0*LASER_THICK*gr*kb),a=Math.min(1,al*(1+4*fl))*fa;gl.lineSty
   draw(q){
     const g=this.dyn;g.clear();this.glow.clear();
     const e=this.e,h=this.h;
-    this.spaceWin(e);
+    this.spaceWin(this.spBoss());
     // 壁のフラッシュ＆衝撃リング
     this.drawSpikes(g);
     this.drawPlRing(g);
@@ -5706,10 +5830,11 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
         g.lineStyle(2,0xff3355,0.35);g.lineBetween(e.x,e.y,q.p.x,q.p.y);
       }
       g.save();g.translateCanvas(e.x+(e.jx||0),e.y+(e.jy||0));g.rotateCanvas(e.a);GLASS_ROT=e.a;GLASS_CAM=this.cameras.main.rotation||0;
-      const pal=(e.kind==='glass'||e.mn)?EPAL.gboss:e.kind==='iron'?EPAL.iboss:e.kind==='ice'?EPAL.iceboss:e.kind==='fire'?EPAL.fireboss:e.kind==='space'?EPAL.spaceboss:e.kind==='eyes'?EPAL.eyes:e.kind==='prism'?EPAL.prism:(EPAL[e.type]||EPAL.norm);
+      const pal=(e.planet&&PLANETS[e.planet])?PLANETS[e.planet].pal:(e.kind==='glass'||e.mn)?EPAL.gboss:e.kind==='iron'?EPAL.iboss:e.kind==='ice'?EPAL.iceboss:e.kind==='fire'?EPAL.fireboss:e.kind==='space'?EPAL.spaceboss:e.kind==='eyes'?EPAL.eyes:e.kind==='prism'?EPAL.prism:(EPAL[e.type]||EPAL.norm);
       if(e.mn){const k=e.r/ER;g.scaleCanvas(k,k);}if(e.hK!==undefined)g.scaleCanvas(e.hK,e.hK); // ブラックホールに吸われる時・吐き出された後の大きさ // 小さい敵は、普通の敵を縮めた姿
       if(e.kind==='prism')this.drawTurret(g,0,0,e.r/ER,Math.atan2(e.pr.cy-e.y,e.pr.cx-e.x)-e.a,e.chg>0?1-e.chg/PB_CHG:(e.emit>0?1:0),0,1,'prism'); // 水色の大きな目玉。黒目は常にプリズムを向く
       else if(e.type==='boss')this.drawBoss(g,e,pal,q);
+      else if(e.planet&&PLANETS[e.planet]){const pl=PLANETS[e.planet],ca=Math.cos(-e.a),sa=Math.sin(-e.a),L0=-0.6,L1=-0.8,ln=Math.hypot(L0,L1);pl.draw(g,e.r||ER,(L0*ca-L1*sa)/ln,(L0*sa+L1*ca)/ln,e.a,e.type==='beamer'?{ang:(e.eyeA!==undefined?e.eyeA:Math.atan2(q.p.y-e.y,q.p.x-e.x))-e.a,lit:e.chg>0?1-e.chg/BM_CHG:(e.emit>0?1:0),k:e.eK||1}:null);} // 惑星の敵：光の向きは世界で固定（体が回っても、ツヤは回らない）
       else if(this.rally&&e.type==='norm')this.drawMarble(g);
       else if(e.type==='clam')this.drawClam(g,e,pal);
       else if(e.type==='beamer')this.drawTurret(g,0,0,1,(e.eyeA!==undefined?e.eyeA:Math.atan2(q.p.y-e.y,q.p.x-e.x))-e.a,e.chg>0?1-e.chg/BM_CHG:(e.emit>0?1:0),0,1,'beamer'); // ロングビームの敵：目玉の敵と同じ姿でオレンジ
@@ -5910,7 +6035,7 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
     this.dmgT=this.dmgT.filter(t=>{if(t.age>=1){t.destroy();return false;}return true;});
 
     this.draw(q);
-    {let hs=0,ms=0;for(const x of this.es){if(x.mn)continue;hs+=Math.max(0,x.hp);ms+=x.max;}ms=Math.max(ms,this.hpMax0||0);ebf.style.width=(ms?hs/ms*100:0)+'%';} // 敵が複数のときは全員の合計HP。最大値はステージ開始時の合計（倒した敵の分も含む）
+    {let hs=0,ms=0;for(const x of this.es){if(x.mn||x.sm)continue;hs+=Math.max(0,x.hp);ms+=x.max;}ms=Math.max(ms,this.hpMax0||0);ebf.style.width=(ms?hs/ms*100:0)+'%';} // 敵が複数のときは全員の合計HP。最大値はステージ開始時の合計（倒した敵の分も含む）
     {const w=33*knX;kn.style.transform=isCirc()?`translate(${w}px,${33*knY}px)`:`translate(${w}px,0)`;stf.style.width=Math.abs(w)+'px';stf.style.left=(w<0?58+w:58)+'px';stk.classList.toggle('sl',knX<-0.15);stk.classList.toggle('sr',knX>0.15);}
     {const hd=this.rep?this.rep.held:held();
       fb.classList.toggle('on',hd);
