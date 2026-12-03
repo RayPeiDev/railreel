@@ -348,6 +348,12 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 .tnR{gap:12px}.tnR span{flex:none;min-width:112px}.tnR input[type=range]{flex:1;min-width:0;accent-color:#3cc8ff}.tnR b{flex:none;min-width:54px;text-align:right;font-size:15px}
 .srow{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font:700 18px/1 Rajdhani,system-ui,sans-serif}
 .stR{display:none}body.test .stR{display:flex;gap:12px}.stR span+span{text-align:right;font-size:15px;line-height:1.3}
+#volWrap{display:flex;align-items:center;gap:12px}#volVal{min-width:34px;text-align:right;font:700 18px/1 Rajdhani,system-ui,sans-serif}
+#volSl{-webkit-appearance:none;appearance:none;width:150px;height:28px;background:transparent;cursor:pointer;touch-action:none}
+#volSl::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#3cc8ff var(--p,100%),rgba(255,255,255,.2) var(--p,100%))}
+#volSl::-moz-range-track{height:8px;border-radius:999px;background:rgba(255,255,255,.2)}#volSl::-moz-range-progress{height:8px;border-radius:999px;background:#3cc8ff}
+#volSl::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:0}
+#volSl::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0}
 .sw{position:relative;flex:none;width:64px;height:36px;padding:0;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);cursor:pointer;transition:background .2s,border-color .2s}
 .sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
 .sw[aria-checked=true]{background:#3cc8ff;border-color:#3cc8ff}
@@ -453,7 +459,7 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 <div id="ralRes"><div id="rrT">RALLY OVER</div><canvas id="rrM" width="320" height="320"></canvas><div id="rrE"></div><div id="rrD"></div><div id="rrS"></div><div id="rrN">NEW BEST!</div><div id="rrRow"><button id="rrRetry" class="pill" type="button">Retry</button><button id="rrHome" class="pill" type="button">Home</button></div><div class="shr" id="rrShr"></div></div><button id="ralExit" type="button">Exit</button>
 <div id="over"><canvas id="pile"></canvas>
   <div id="ovc"><div id="ovNew">NEW RECORD!</div><b id="ovb"></b><span id="ovs"></span><div id="ovPk"></div><div id="tap">Tap to retry</div><button id="homeBtn" class="pill" type="button">Home</button><div class="shr" id="ovShr"></div></div><div id="ovCoin" class="coinBox"><i class="cn"></i><span id="ovCoinN">0</span></div><div id="ovGain"></div></div>
-<div id="rstCf"><div id="rstBox"><b>Reset all data?</b><p>Coins, upgrades, skins, records and codex will be erased. This cannot be undone.</p><div class="bt"><button id="rstNo" class="pill" type="button">Cancel</button><button id="rstYes" class="pill" type="button">Reset</button></div></div></div><div id="set"><div id="setTop"><button id="setBack" class="pill" type="button">Back</button><div id="setT">Settings</div></div><div id="setList"><div class="srow"><span>Sound FX</span><button id="sfxSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Sound FX"><i></i></button></div><div class="srow" id="fsRow"><span>Auto fullscreen</span><button id="fsSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto fullscreen"><i></i></button></div><div id="fsNote"></div><div class="srow"><span>Stick type</span><button id="ctlBtn" class="pill" type="button" style="margin:0;padding:10px 22px">Circle (Follow)</button></div><div class="srow"><span>Total play time</span><span id="ptVal">0m 0s</span></div><div class="srow stR"><span>Plays (all)</span><span id="stPl">-</span></div><div class="srow stR"><span>Time (all)</span><span id="stTm">-</span></div><div class="srow"><span>How to play</span><button id="tutRe" class="pill" type="button">Watch again</button></div><div class="srow rstRow"><span>Reset all data</span><button id="rstBtn" class="pill" type="button">Reset</button></div><div id="credits">Credits<br>Phaser &copy; 2024 Phaser Studio Inc. (MIT)<br>Matter.js &copy; 2014 Liam Brummitt (MIT)<br>Rajdhani &copy; 2014 Indian Type Foundry (OFL 1.1)<br>Bungee &copy; 2008 The Bungee Project Authors (OFL 1.1)</div></div></div>
+<div id="rstCf"><div id="rstBox"><b>Reset all data?</b><p>Coins, upgrades, skins, records and codex will be erased. This cannot be undone.</p><div class="bt"><button id="rstNo" class="pill" type="button">Cancel</button><button id="rstYes" class="pill" type="button">Reset</button></div></div></div><div id="set"><div id="setTop"><button id="setBack" class="pill" type="button">Back</button><div id="setT">Settings</div></div><div id="setList"><div class="srow"><span>Sound FX</span><div id="volWrap"><input id="volSl" type="range" min="0" max="100" step="1" value="100" aria-label="Sound FX volume"><b id="volVal">100</b></div></div><div class="srow" id="fsRow"><span>Auto fullscreen</span><button id="fsSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto fullscreen"><i></i></button></div><div id="fsNote"></div><div class="srow"><span>Digital move</span><button id="mvSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Digital move"><i></i></button></div><div class="srow"><span>Stick type</span><button id="ctlBtn" class="pill" type="button" style="margin:0;padding:10px 22px">Circle (Follow)</button></div><div class="srow"><span>Total play time</span><span id="ptVal">0m 0s</span></div><div class="srow stR"><span>Plays (all)</span><span id="stPl">-</span></div><div class="srow stR"><span>Time (all)</span><span id="stTm">-</span></div><div class="srow"><span>How to play</span><button id="tutRe" class="pill" type="button">Watch again</button></div><div class="srow rstRow"><span>Reset all data</span><button id="rstBtn" class="pill" type="button">Reset</button></div><div id="credits">Credits<br>Phaser &copy; 2024 Phaser Studio Inc. (MIT)<br>Matter.js &copy; 2014 Liam Brummitt (MIT)<br>Rajdhani &copy; 2014 Indian Type Foundry (OFL 1.1)<br>Bungee &copy; 2008 The Bungee Project Authors (OFL 1.1)</div></div></div>
 <div id="shop"><div id="shopTop"><button id="shopBack" class="pill" type="button">Back</button><div class="coinBox"><i class="cn"></i><span id="shopCoin">0</span></div></div><div id="shopTabs"><button type="button" data-t="up">Upgrades</button><button type="button" data-t="st">Skip</button><button type="button" data-t="sk">Skins</button></div><div id="shopRow"></div></div>
 <div id="ch"><div id="chTop"><button id="chBack" class="pill" type="button">Back</button><div id="chT">Challenges</div><div id="chTix" class="coinBox"><i class="cn"></i><span id="chCoin">0</span></div></div><div id="chList"></div></div>
 <div id="zk"><div id="zkTop"><button id="zkBack" class="pill" type="button">Back</button><div id="zkT">Upgrade Codex</div><div id="zkCnt"></div></div><div id="zkList"></div></div>
@@ -1086,7 +1092,8 @@ const LIFT_WALL=RW,LIFT_BAND=55,LIFT_UP=90,LIFT_S0=0.3,LIFT_S1=0.7,LIFT_LY0=150,
 const MAXHP=5;            // 自機のHP
 
 /* ===== 音（簡易） ===== */
-let AC=null,acDirty=false; // acDirty＝裏に回った／割り込まれたあと、最初の操作で音声を作り直す印（iPhoneのみ）
+function volGain(){const v=typeof save.vol==='number'?Math.max(0,Math.min(1,save.vol)):1;return v*v;} // 設定の音量(0〜1)→実際の倍率。2乗にして、スライダーの感覚を自然にする（1＝従来と同じ大きさ）
+let AC=null,MASTER=null,acDirty=false; // acDirty＝裏に回った／割り込まれたあと、最初の操作で音声を作り直す印（iPhoneのみ）
 const unlock=()=>{try{
   if(!save.sfx)return; // 効果音がオフなら、音声機能を起動しない（起動すると、他アプリの音楽などが止まることがある）
   if(navigator.audioSession){ // iPhone/iPadだけ：サイレントスイッチでも鳴るよう 'playback' にする（他の端末では何も変えない。他アプリの音楽は止まる）
@@ -1094,7 +1101,8 @@ const unlock=()=>{try{
     navigator.audioSession.type=ios?'playback':'ambient';
   }
   // 'suspended' だけでなく、iOS独自の 'interrupted' でも再開する
-  if(!AC){const c=AC=new(window.AudioContext||window.webkitAudioContext)();c.onstatechange=()=>{if(c===AC&&c.state==='interrupted')acDirty=true;};}if(AC.state!=='running')AC.resume();
+  if(!AC){const c=AC=new(window.AudioContext||window.webkitAudioContext)();{const real=c.destination,mg=c.createGain();mg.gain.value=volGain();mg.connect(real);MASTER=mg;Object.defineProperty(c,'destination',{configurable:true,get:()=>mg});} // 全ての音は AC.destination（＝このマスター）を通る。設定の音量はここで掛ける
+    c.onstatechange=()=>{if(c===AC&&c.state==='interrupted')acDirty=true;};}if(AC.state!=='running')AC.resume();
   loadSnds(); // 埋め込み音声（ファイル末尾のSOUNDS）のデコードを始める
 }catch(_){}};
 const IOS_AU=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); // iPhone/iPadか
@@ -1384,8 +1392,15 @@ addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0;if(e.key===' ')kfire=fa
 // iPhoneの長押し拡大鏡・選択・メニューを抑止
 const stop=e=>{if(e.target.closest&&e.target.closest('#shopRow,#zkList,#chList,#pick,#setList,#ovPk,#upgTl'))return;e.preventDefault();}; // ショップの横スクロールと、図鑑・テスト用の敵選択画面の縦スクロールだけは許可
 ['touchstart','touchmove','contextmenu','selectstart','gesturestart','dragstart'].forEach(t=>document.addEventListener(t,stop,{passive:false}));
+const MV_ON=0.4,MV_OFF=0.3;let mvBinDir=0; // 移動「0か最大」：中央の不感帯（この値まで倒さないと動かない）／いったん動き出したら、ここまで戻して初めて止まる（境目でのガタつき防止）
 function inputX(){
   const v=stickId!==null?sx:((keys.arrowright||keys.d)?1:0)-((keys.arrowleft||keys.a)?1:0);
+  if(save.mvBin!==false){ // 中央付近は0、少しでも左右に倒したら最大速度（−1／0／1）。加速・減速は自機側のなめらかな追従がそのまま効く
+    const a=Math.abs(v),sg=Math.sign(v);
+    if(mvBinDir!==0&&sg===mvBinDir&&a>=MV_OFF)return mvBinDir;
+    if(a>=MV_ON){mvBinDir=sg;return sg;}
+    mvBinDir=0;return 0;
+  }
   const dz=0.15,a=Math.abs(v);
   return a<dz?0:Math.sign(v)*(a-dz)/(1-dz);
 }
@@ -1396,8 +1411,8 @@ overEl.addEventListener('pointerup',e=>{ // ホーム画面へボタン以外は
 });
 
 /* ===== セーブ（コイン・買った砲台・装備中） ===== */
-const SAVE_KEY='railreel.save.v1',save={coins:0,owned:{std:1},equip:'std',best:0,maxDmg:0,sfx:true,fsAuto:true,stkMode:'follow',rallyBest:0,rallyBestC:0,tut:0,upg:{},playSec:0,tix:0,ch:{},chp:{},sk:0,skSel:0}; // tut＝チュートリアルを終えたら1
-try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(typeof d.coins==='number')save.coins=d.coins;if(typeof d.best==='number')save.best=d.best;if(typeof d.maxDmg==='number')save.maxDmg=d.maxDmg;if(typeof d.sfx==='boolean')save.sfx=d.sfx;if(typeof d.fsAuto==='boolean')save.fsAuto=d.fsAuto;if(d.stkMode==='follow'||d.stkMode==='fixed'||d.stkMode==='slider'||d.stkMode==='sfixed')save.stkMode=d.stkMode;if(typeof d.rallyBest==='number')save.rallyBest=d.rallyBest;if(typeof d.rallyBestC==='number')save.rallyBestC=d.rallyBestC;if(typeof d.tut==='number')save.tut=d.tut;if(typeof d.sk==='number'&&d.sk>0)save.sk=Math.min(4,Math.floor(d.sk));if(typeof d.skSel==='number'&&d.skSel>0)save.skSel=Math.min(4,Math.floor(d.skSel));if(typeof d.playSec==='number'&&d.playSec>=0)save.playSec=d.playSec;if(typeof d.tix==='number'&&d.tix>=0)save.tix=Math.floor(d.tix);if(d.ch&&typeof d.ch==='object')Object.assign(save.ch,d.ch);if(d.chp&&typeof d.chp==='object')Object.assign(save.chp,d.chp);if(d.owned)Object.assign(save.owned,d.owned);if(d.upg&&typeof d.upg==='object')Object.assign(save.upg,d.upg);if(d.equip&&save.owned[d.equip])save.equip=d.equip;}catch(e){}
+const SAVE_KEY='railreel.save.v1',save={coins:0,owned:{std:1},equip:'std',best:0,maxDmg:0,sfx:true,vol:1,mvBin:true,fsAuto:true,stkMode:'follow',rallyBest:0,rallyBestC:0,tut:0,upg:{},playSec:0,tix:0,ch:{},chp:{},sk:0,skSel:0}; // tut＝チュートリアルを終えたら1
+try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(typeof d.coins==='number')save.coins=d.coins;if(typeof d.best==='number')save.best=d.best;if(typeof d.maxDmg==='number')save.maxDmg=d.maxDmg;if(typeof d.sfx==='boolean')save.sfx=d.sfx;save.vol=(typeof d.vol==='number'&&isFinite(d.vol))?Math.max(0,Math.min(1,d.vol)):(save.sfx?1:0);save.sfx=save.vol>0; /* 音量0＝音オフ（従来のオフ設定は音量0として引き継ぐ） */if(typeof d.fsAuto==='boolean')save.fsAuto=d.fsAuto;if(typeof d.mvBin==='boolean')save.mvBin=d.mvBin;if(d.stkMode==='follow'||d.stkMode==='fixed'||d.stkMode==='slider'||d.stkMode==='sfixed')save.stkMode=d.stkMode;if(typeof d.rallyBest==='number')save.rallyBest=d.rallyBest;if(typeof d.rallyBestC==='number')save.rallyBestC=d.rallyBestC;if(typeof d.tut==='number')save.tut=d.tut;if(typeof d.sk==='number'&&d.sk>0)save.sk=Math.min(4,Math.floor(d.sk));if(typeof d.skSel==='number'&&d.skSel>0)save.skSel=Math.min(4,Math.floor(d.skSel));if(typeof d.playSec==='number'&&d.playSec>=0)save.playSec=d.playSec;if(typeof d.tix==='number'&&d.tix>=0)save.tix=Math.floor(d.tix);if(d.ch&&typeof d.ch==='object')Object.assign(save.ch,d.ch);if(d.chp&&typeof d.chp==='object')Object.assign(save.chp,d.chp);if(d.owned)Object.assign(save.owned,d.owned);if(d.upg&&typeof d.upg==='object')Object.assign(save.upg,d.upg);if(d.equip&&save.owned[d.equip])save.equip=d.equip;}catch(e){}
 applyCtl();
 try{save.pu={};const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(d.pu&&typeof d.pu==='object')for(const k in d.pu){const n=Math.floor(+d.pu[k]);if(n>0)save.pu[k]=n;}}catch(e){save.pu={};} // pu＝ショップで買う恒久強化（id→レベル）
 const persist=()=>{if(window.__rst)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}};
@@ -1522,8 +1537,9 @@ document.getElementById('fsHintX').addEventListener('pointerup',e=>{e.stopPropag
 ['fullscreenerror','webkitfullscreenerror'].forEach(t=>document.addEventListener(t,()=>fsHintShow()));
 if(!fsCan)fsHintShow(); // 最初から全画面にできないブラウザ（iPhoneのSafariなど）は、すぐ案内する
 fsBtn.addEventListener('pointerup',e=>{e.stopPropagation();fsAuto=false;if(!fsCan){fsHintShow(true);return;}if(fsOn())fsExit();else{fsEnter();setTimeout(()=>{if(!fsOn())fsHintShow(true);},700);}});
-const fsSw=document.getElementById('fsSw');
+const fsSw=document.getElementById('fsSw'),mvSw=document.getElementById('mvSw');
 if(!fsCan){document.getElementById('fsRow').classList.add('na');document.getElementById('fsNote').textContent=fsHintText();} // 非対応ブラウザは、スイッチの代わりに案内文
+mvSw.addEventListener('pointerup',e=>{e.stopPropagation();save.mvBin=save.mvBin===false;mvBinDir=0;persist();updSet();}); // 設定：移動を「0か最大」にする／従来のなめらかな傾き（保存される）
 fsSw.addEventListener('pointerup',e=>{e.stopPropagation();save.fsAuto=save.fsAuto===false;persist();updSet();}); // 設定画面：起動時の自動全画面のオン／オフ（保存される。今すぐの切り替えは左上のボタン）
 function fsFirst(e){
   if(!fsAuto||save.fsAuto===false)return;
@@ -2024,7 +2040,7 @@ document.getElementById('shopBtn').addEventListener('pointerup',()=>{renderShop(
 document.querySelectorAll('#shopTabs button').forEach(b=>b.addEventListener('pointerup',()=>{shopTab=b.dataset.t;renderShop();shopRow.scrollTop=0;}));
 document.getElementById('shopBack').addEventListener('pointerup',()=>{shopEl.style.display='none';updCoin();});
 updCoin();
-const setEl=document.getElementById('set'),sfxSw=document.getElementById('sfxSw');
+const setEl=document.getElementById('set'),volSl=document.getElementById('volSl'),volVal=document.getElementById('volVal');
 const fmtT=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60);return h?h+'h '+m+'m':m+'m '+(t%60)+'s';}; // 総合プレイ時間の表示（1時間以上は「h m」、それ未満は「m s」）
 const ptVal=document.getElementById('ptVal');
 const fmtHMS=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60);return h+'h '+m+'m '+(t%60)+'s';}; // テストモード用：秒を「時・分・秒」に直す
@@ -2043,7 +2059,7 @@ async function stShow(){ // テストモード用：全体の累計プレイ回�
     stTm.textContent=fmtHMS(sc)+' ('+sc+'s)';
   }catch(e){stPl.textContent=stTm.textContent='Failed';}
 }
-const updSet=()=>{ctlBtn.textContent=({follow:'Circle (Follow)',fixed:'Circle (Fixed)',slider:'Slider (Follow)',sfixed:'Slider (Fixed)'})[save.stkMode]||'Circle (Follow)';fsSw.setAttribute('aria-checked',save.fsAuto!==false?'true':'false');sfxSw.setAttribute('aria-checked',save.sfx?'true':'false');ptVal.textContent=fmtT(save.playSec||0);};
+const updSet=()=>{ctlBtn.textContent=({follow:'Circle (Follow)',fixed:'Circle (Fixed)',slider:'Slider (Follow)',sfixed:'Slider (Fixed)'})[save.stkMode]||'Circle (Follow)';fsSw.setAttribute('aria-checked',save.fsAuto!==false?'true':'false');mvSw.setAttribute('aria-checked',save.mvBin!==false?'true':'false');{const v=Math.round((save.vol||0)*100);volSl.value=v;volVal.textContent=v;volSl.style.setProperty('--p',v+'%');}ptVal.textContent=fmtT(save.playSec||0);};
 const ctlBtn=document.getElementById('ctlBtn');
 ctlBtn.addEventListener('pointerup',e=>{e.stopPropagation();save.stkMode=({follow:'fixed',fixed:'slider',slider:'sfixed',sfixed:'follow'})[save.stkMode]||'follow';applyCtl();persist();updSet();}); // 操作方法の切り替え（保存される）
 document.getElementById('tutRe').addEventListener('pointerup',e=>{save.tut=0;tutReset();persist();e.target.textContent='Starts next play';});
@@ -2054,7 +2070,11 @@ document.getElementById('rstBtn').addEventListener('pointerup',e=>{e.stopPropaga
 document.getElementById('rstNo').addEventListener('pointerup',e=>{e.stopPropagation();rstCf.classList.remove('on');});
 document.getElementById('rstYes').addEventListener('pointerup',e=>{e.stopPropagation();window.__rst=1;try{localStorage.removeItem(SAVE_KEY);}catch(_){}location.reload();}); // 全データ削除→再読み込み（離れる時の自動保存は止めてある）
 // オフにした時は、iPhoneの音声モードを 'ambient' に戻して、他アプリの音楽を邪魔しないようにする
-sfxSw.addEventListener('pointerup',()=>{save.sfx=!save.sfx;persist();updSet();if(save.sfx){unlock();sfx(900,1500,0.1,0.3,'triangle');}else{try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(_){}if(AC&&AC.state!=='suspended')AC.suspend();}}); // オフにしたら音声機能も止めて、他の再生を邪魔しない // 効果音のオン／オフ（オンにした時だけ確認音）
+const volApply=()=>{const v=Math.max(0,Math.min(100,+volSl.value||0))/100,was=save.sfx;save.vol=v;save.sfx=v>0;volVal.textContent=Math.round(v*100);volSl.style.setProperty('--p',Math.round(v*100)+'%');persist();
+  if(save.sfx){if(!was)unlock();if(MASTER&&AC)MASTER.gain.setTargetAtTime(volGain(),AC.currentTime,0.01);}
+  else{try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(_){}if(AC&&AC.state!=='suspended')AC.suspend();}}; // 音量0にしたら音声機能も止めて、他の再生を邪魔しない
+volSl.addEventListener('input',volApply);
+volSl.addEventListener('change',()=>{if(save.sfx){unlock();sfx(900,1500,0.1,0.3,'triangle');}}); // 指を離した時だけ確認音（今の音量で鳴る）
 /* ===== テストモード用の調整：設定画面のスライダー（壁の反発・空気抵抗・自機のサイズ・引く力）。値は端末に保存。通常モードでは作らない ===== */
 if(TEST_MODE){(()=>{
 const list=document.getElementById('setList'),how=document.getElementById('tutRe').parentNode;
@@ -3194,11 +3214,16 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     this.recoil=7;
     this.muzzE.explode(8,q.pvx+ux*LEN*0.8,q.pvy+uy*LEN*0.8);
     this.cameras.main.shake(60,0.003);
-    if(this.n('laser')>0){
+    if(this.n('laser')>0&&!this.aimsAtSpaceWindow(q,ux,uy)){ // 宇宙のボスの窓に向けて撃つ時だけ、レーザーではなく通常の銛にする（レーザーは窓の中に入れないため）
       this.fireLaser(q,ux,uy);
       return;
     }
     if(!playSnd('shoot',1)){const fb=()=>{if(!playSnd('shoot',1))sfx(520,120,0.12,0.25,'square');};if(SND_PEND.shoot)SND_PEND.shoot.then(fb);else fb();} // 銛を打ち出した音：shoot（初めての人は、最初の操作が「撃つ」で読み込みがその時に始まるので、終わるのを待ってから鳴らす。読み込みに失敗した時だけ合成音。レーザーは専用の音のまま）
+  }
+  aimsAtSpaceWindow(q,ux,uy){ // 発射口から狙いの向きに伸ばした線が、宇宙のボスの窓（円）を通るか
+    const sb=this.spBoss();if(!sb)return false;
+    const cx=sb.x+(sb.jx||0),cy=sb.y+(sb.jy||0),r=(sb.r||BR)*(sb.hK!==undefined?sb.hK:1),dx=cx-q.pvx,dy=cy-q.pvy;
+    return dx*ux+dy*uy>0&&Math.abs(dx*uy-dy*ux)<r; // 窓が前にあり、線から窓の中心までの距離が半径より小さい
   }
   fireLaser(q,ux,uy,noHit,lim,side){ // レーザー：飛ばずに、狙いの線上を一瞬でたどって最初に当たったものへ刺す（刺さった後は普通の銛と同じ）
     const h=this.h,b=h.b,px=q.pvx,py=q.pvy,cam=this.cameras.main;
@@ -3957,7 +3982,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   /* --- Black Hole --- */
   holeTry(x,y,e,w){ // 叩きつけた時：一定の確率で、その場所にブラックホールが出る（敵は吸い込み対象。ボスは対象外）
     if(this.hole||this.n('bhole')<1||this.free||this.rally||this.tutOn||Math.random()>=HOLE_P)return;
-    if(!this.es.some(z=>!z.dead&&!z.isPiece&&!z.tut))return; // ボス（本体）も吸い込み対象
+    if(!this.es.some(z=>!z.dead&&!z.isPiece&&!z.tut&&z.kind!=='space'))return; // 宇宙のボス本体は吸い込み対象外（それ以外のボスと敵は対象）
     const nx=w?w.nx:0,ny=w?w.ny:0,P=[];
     for(let i=0;i<240;i++){const u=Math.random();P.push({u,r:HOLE_RI+(HOLE_RO-HOLE_RI)*Math.pow(u,1.3),th:Math.random()*6.283,z:Math.random(),c:holeCol(u)});}
     const hx=x-nx*HOLE_R*0.6,hy=y-ny*HOLE_R*0.6,cx=AR.sx-hx,cy=AR.sy-hy,sa=Math.hypot(cx,cy)>60?Math.atan2(cy,cx):rnd(0,6.283); // sa＝吐き出す向き（反対側の辺へ向けて。光の線もこの向きに出る）
@@ -3982,7 +4007,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       for(const r of this.bul)if(r.dy===undefined&&!r.hl){r.hl={t:0,hd:false,t2:0};r.emit=0;r.vx=r.vy=0;if(r.owner)r.owner.emit=0;} // 光線：まず片方の端（頭）が吸われ、そのあと尾が動き出す
       let left=0;
       for(const e of this.es){
-        if(e.dead||e.isPiece||e.tut)continue;
+        if(e.dead||e.isPiece||e.tut||e.kind==='space')continue; // 宇宙のボス本体は吸わない
         if(!e.hS&&!e.hIn){this.holeMark(e,h);}
         if(!e.hS||e.hIn)continue;
         left++;
