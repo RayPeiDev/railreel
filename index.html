@@ -396,6 +396,8 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 .gcb.buy{border:none;background:linear-gradient(145deg,#ffb347,#ff5e7a)}.gcb.off{opacity:.45}
 .gcb .cn{width:16px;height:16px;}
 #shopRow.up .tc .lv{gap:3px;flex-wrap:wrap}#shopRow.up .tc .lv i{width:12px}
+.tc .pgw{margin-top:8px}.tc .pg{height:7px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}.tc .pg i{display:block;height:100%;border-radius:4px;background:#ffb347}.tc .pg.done i{background:#5df2d6}.tc .pgt{margin-top:3px;font-size:11px;opacity:.8;letter-spacing:.3px}
+#shopRow.up .tc .pgw{grid-column:2;grid-row:3;margin-top:6px}
 #shopRow.up .tc button{grid-column:3;grid-row:1/4;width:auto;min-width:72px;padding:12px 14px}
 /* パソコンなど横長の画面：ショップ・チャレンジのカードは半分の幅で2列に並べる（宝箱ガチャのカードだけは全幅のまま上に固定） */
 @media (min-width:760px) and (orientation:landscape){
@@ -440,7 +442,7 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 <div id="over"><canvas id="pile"></canvas>
   <div id="ovc"><div id="ovNew">NEW RECORD!</div><b id="ovb"></b><span id="ovs"></span><div id="ovPk"></div><div id="tap">Tap to retry</div><button id="homeBtn" class="pill" type="button">Home</button><div class="shr" id="ovShr"></div></div><div id="ovCoin" class="coinBox"><i class="cn"></i><span id="ovCoinN">0</span></div><div id="ovGain"></div></div>
 <div id="rstCf"><div id="rstBox"><b>Reset all data?</b><p>Coins, upgrades, skins, records and codex will be erased. This cannot be undone.</p><div class="bt"><button id="rstNo" class="pill" type="button">Cancel</button><button id="rstYes" class="pill" type="button">Reset</button></div></div></div><div id="set"><div id="setTop"><button id="setBack" class="pill" type="button">Back</button><div id="setT">Settings</div></div><div id="setList"><div class="srow"><span>Sound FX</span><button id="sfxSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Sound FX"><i></i></button></div><div class="srow" id="fsRow"><span>Auto fullscreen</span><button id="fsSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto fullscreen"><i></i></button></div><div id="fsNote"></div><div class="srow"><span>Stick type</span><button id="ctlBtn" class="pill" type="button" style="margin:0;padding:10px 22px">Circle (Follow)</button></div><div class="srow"><span>Total play time</span><span id="ptVal">0m 0s</span></div><div class="srow stR"><span>Plays (all)</span><span id="stPl">-</span></div><div class="srow stR"><span>Time (all)</span><span id="stTm">-</span></div><div class="srow"><span>How to play</span><button id="tutRe" class="pill" type="button">Watch again</button></div><div class="srow rstRow"><span>Reset all data</span><button id="rstBtn" class="pill" type="button">Reset</button></div><div id="credits">Credits<br>Phaser &copy; 2024 Phaser Studio Inc. (MIT)<br>Matter.js &copy; 2014 Liam Brummitt (MIT)<br>Rajdhani &copy; 2014 Indian Type Foundry (OFL 1.1)<br>Bungee &copy; 2008 The Bungee Project Authors (OFL 1.1)</div></div></div>
-<div id="shop"><div id="shopTop"><button id="shopBack" class="pill" type="button">Back</button><div class="coinBox"><i class="cn"></i><span id="shopCoin">0</span></div></div><div id="shopTabs"><button type="button" data-t="up">Upgrades</button><button type="button" data-t="st">Start</button><button type="button" data-t="sk">Skins</button></div><div id="shopRow"></div></div>
+<div id="shop"><div id="shopTop"><button id="shopBack" class="pill" type="button">Back</button><div class="coinBox"><i class="cn"></i><span id="shopCoin">0</span></div></div><div id="shopTabs"><button type="button" data-t="up">Upgrades</button><button type="button" data-t="st">Skip</button><button type="button" data-t="sk">Skins</button></div><div id="shopRow"></div></div>
 <div id="ch"><div id="chTop"><button id="chBack" class="pill" type="button">Back</button><div id="chT">Challenges</div><div id="chTix" class="coinBox"><i class="cn"></i><span id="chCoin">0</span></div></div><div id="chList"></div></div>
 <div id="zk"><div id="zkTop"><button id="zkBack" class="pill" type="button">Back</button><div id="zkT">Upgrade Codex</div><div id="zkCnt"></div></div><div id="zkList"></div></div>
 <div id="gacha"><div id="gcFlash"></div><div id="gcScene"></div><div class="gcRes"><div id="gcTag"></div><div id="gcName"></div></div><div class="gcBtns"><button id="gcAgain" class="gcb buy" type="button"></button><button id="gcOk" class="gcb" type="button">OK</button></div></div>
@@ -1791,7 +1793,7 @@ function renderShop(){
     for(let l=1;l<=SK_N;l++){
       const st=l*SK_STEP,own=(save.sk||0)>=l,price=TEST_MODE?0:SK_PRICE[l-1],need=skReq(l),reached=TEST_MODE||save.best>=need,prev=(save.sk||0)>=l-1;
       const bs=[];for(let k=SK_STEP;k<=st;k+=SK_STEP)bs.push(k);
-      const c=mk('Start: Stage '+st,'Fight the bosses of Stage '+bs.join(', ')+' first. Stages in between are skipped.'+(own?'':'<br>Reach Stage '+need+' first (best: '+save.best+')'),own&&cur===l),b=document.createElement('button');
+      const c=mk('Skip to Stage '+st,'Fight the bosses of Stage '+bs.join(', ')+' first. Stages in between are skipped.',own&&cur===l),b=document.createElement('button');
       if(own){
         if(cur===l){b.textContent='Selected';b.className='off';}
         else{b.textContent='Select';b.addEventListener('pointerup',()=>{save.skSel=l;persist();renderShop();});}
@@ -1801,6 +1803,8 @@ function renderShop(){
         b.addEventListener('pointerup',()=>{
           if(save.coins<price){b.textContent='Not enough coins';setTimeout(renderShop,1000);return;}
           save.coins-=price;save.sk=l;save.skSel=l;persist();buySnd();renderShop();});}
+      {const bt=TEST_MODE?need:Math.min(save.best||0,need),pw=document.createElement('div');pw.className='pgw'; // 進捗バー：開始位置を買うのに必要なステージ（開始ステージの2倍）まで、あとどれくらいか
+       pw.innerHTML='<div class="pg'+(own||bt>=need?' done':'')+'"><i style="width:'+(own?100:Math.round(bt/need*100))+'%"></i></div><div class="pgt">'+(own?'Unlocked':'Best Stage '+bt+' / '+need)+'</div>';c.appendChild(pw);}
       c.appendChild(b);shopRow.appendChild(c);
     }
     return;}
