@@ -705,7 +705,8 @@ const BOSS_HP_SLOPE=45.6,BOSS_HP_K=2; // ボスのHPのステージごとの伸�
 const GL_MAX=6,GL_SW=0.8,GL_KR=20,GL_KHP=10,GL_KNX=[3.5,6]; // GL_KNX＝小さい敵が次に動く（突進する）までの間隔(秒)の範囲。大きくするほど突進が減る
 // // ガラスのボス：小さい敵が同時にいられる数／玉が膨らんで分離するまでの時間(秒)／小さい敵の半径／小さい敵のHP
 const startStage=()=>({boss:5,eboss:10,gboss:15,pboss:20,iboss:25,iceboss:30,fireboss:35,spaceboss:40}[testPick])||(/[?&]eboss/.test(TEST_URL)?10:/[?&]boss/.test(TEST_URL)?5:(skLvSel()?SK_STEP:1)); // 開始ステージ：テストの選択画面でボスを選んだ時は、そのボスが出るステージから始まる（盾5・ビーム10・ガラス15）。URLの?boss ?ebossも同じ
-const bossFor=st=>BOSS_AT[st]||(st%10===0?'eboss':st%5===0?'boss':null);
+const BOSS_LOOP=['gboss','iceboss','fireboss','iboss','spaceboss']; // STAGE45以降のボス：5ステージごとに、この順で繰り返す（ガラス→氷→炎→鉄→宇宙→ガラス…）
+const bossFor=st=>BOSS_AT[st]||(st>=45&&st%5===0?BOSS_LOOP[((st-45)/5)%BOSS_LOOP.length]:st%10===0?'eboss':st%5===0?'boss':null);
 const TEST_MODE=(()=>{try{const v=localStorage.getItem('railreel.test');return v==='1';}catch(e){return false;}})(); // ★テストモード：true＝テスト用の機能を有効（敵・形状の選択画面／URLの?boss ?eboss ?shape=／右上のステージスキップボタン）。false＝通常プレイ（すべて無効）。何も保存されていない時はfalse＝通常モード
 if(TEST_MODE)document.body.classList.add('test');
 const TEST_URL=TEST_MODE?location.search:''; // テストモードでなければURLの指定は無視する
