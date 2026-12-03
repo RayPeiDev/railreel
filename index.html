@@ -440,7 +440,7 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 <div id="over"><canvas id="pile"></canvas>
   <div id="ovc"><div id="ovNew">NEW RECORD!</div><b id="ovb"></b><span id="ovs"></span><div id="ovPk"></div><div id="tap">Tap to retry</div><button id="homeBtn" class="pill" type="button">Home</button><div class="shr" id="ovShr"></div></div><div id="ovCoin" class="coinBox"><i class="cn"></i><span id="ovCoinN">0</span></div><div id="ovGain"></div></div>
 <div id="rstCf"><div id="rstBox"><b>Reset all data?</b><p>Coins, upgrades, skins, records and codex will be erased. This cannot be undone.</p><div class="bt"><button id="rstNo" class="pill" type="button">Cancel</button><button id="rstYes" class="pill" type="button">Reset</button></div></div></div><div id="set"><div id="setTop"><button id="setBack" class="pill" type="button">Back</button><div id="setT">Settings</div></div><div id="setList"><div class="srow"><span>Sound FX</span><button id="sfxSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Sound FX"><i></i></button></div><div class="srow" id="fsRow"><span>Auto fullscreen</span><button id="fsSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto fullscreen"><i></i></button></div><div id="fsNote"></div><div class="srow"><span>Stick type</span><button id="ctlBtn" class="pill" type="button" style="margin:0;padding:10px 22px">Circle (Follow)</button></div><div class="srow"><span>Total play time</span><span id="ptVal">0m 0s</span></div><div class="srow stR"><span>Plays (all)</span><span id="stPl">-</span></div><div class="srow stR"><span>Time (all)</span><span id="stTm">-</span></div><div class="srow"><span>How to play</span><button id="tutRe" class="pill" type="button">Watch again</button></div><div class="srow rstRow"><span>Reset all data</span><button id="rstBtn" class="pill" type="button">Reset</button></div><div id="credits">Credits<br>Phaser &copy; 2024 Phaser Studio Inc. (MIT)<br>Matter.js &copy; 2014 Liam Brummitt (MIT)<br>Rajdhani &copy; 2014 Indian Type Foundry (OFL 1.1)<br>Bungee &copy; 2008 The Bungee Project Authors (OFL 1.1)</div></div></div>
-<div id="shop"><div id="shopTop"><button id="shopBack" class="pill" type="button">Back</button><div class="coinBox"><i class="cn"></i><span id="shopCoin">0</span></div></div><div id="shopTabs"><button type="button" data-t="up">Upgrades</button><button type="button" data-t="sk">Skins</button></div><div id="shopRow"></div></div>
+<div id="shop"><div id="shopTop"><button id="shopBack" class="pill" type="button">Back</button><div class="coinBox"><i class="cn"></i><span id="shopCoin">0</span></div></div><div id="shopTabs"><button type="button" data-t="up">Upgrades</button><button type="button" data-t="st">Start</button><button type="button" data-t="sk">Skins</button></div><div id="shopRow"></div></div>
 <div id="ch"><div id="chTop"><button id="chBack" class="pill" type="button">Back</button><div id="chT">Challenges</div><div id="chTix" class="coinBox"><i class="cn"></i><span id="chCoin">0</span></div></div><div id="chList"></div></div>
 <div id="zk"><div id="zkTop"><button id="zkBack" class="pill" type="button">Back</button><div id="zkT">Upgrade Codex</div><div id="zkCnt"></div></div><div id="zkList"></div></div>
 <div id="gacha"><div id="gcFlash"></div><div id="gcScene"></div><div class="gcRes"><div id="gcTag"></div><div id="gcName"></div></div><div class="gcBtns"><button id="gcAgain" class="gcb buy" type="button"></button><button id="gcOk" class="gcb" type="button">OK</button></div></div>
@@ -608,7 +608,7 @@ const PB_N=6,PB_GAP=0.32,PB_WAIT=2.6,PB_CHG=0.14,PB_SPD=500,PB_EMIT=0.1,PB_IN=PB
 const BOSS_HP_SLOPE=45.6,BOSS_HP_K=2; // ボスのHPのステージごとの伸び（雑魚はENEMY_HP_SLOPE）／ボスのHPの倍率。HP＝(100＋伸び×(ステージ−1))×倍率
 const GL_MAX=6,GL_SW=0.8,GL_KR=20,GL_KHP=10,GL_KNX=[3.5,6]; // GL_KNX＝小さい敵が次に動く（突進する）までの間隔(秒)の範囲。大きくするほど突進が減る
 // // ガラスのボス：小さい敵が同時にいられる数／玉が膨らんで分離するまでの時間(秒)／小さい敵の半径／小さい敵のHP
-const startStage=()=>({boss:5,eboss:10,gboss:15,pboss:20,iboss:25,iceboss:30}[testPick])||(/[?&]eboss/.test(TEST_URL)?10:/[?&]boss/.test(TEST_URL)?5:1); // 開始ステージ：テストの選択画面でボスを選んだ時は、そのボスが出るステージから始まる（盾5・ビーム10・ガラス15）。URLの?boss ?ebossも同じ
+const startStage=()=>({boss:5,eboss:10,gboss:15,pboss:20,iboss:25,iceboss:30}[testPick])||(/[?&]eboss/.test(TEST_URL)?10:/[?&]boss/.test(TEST_URL)?5:(skLvSel()?SK_STEP:1)); // 開始ステージ：テストの選択画面でボスを選んだ時は、そのボスが出るステージから始まる（盾5・ビーム10・ガラス15）。URLの?boss ?ebossも同じ
 const bossFor=st=>BOSS_AT[st]||(st%10===0?'eboss':st%5===0?'boss':null);
 const TEST_MODE=(()=>{try{const v=localStorage.getItem('railreel.test');return v==='1';}catch(e){return false;}})(); // ★テストモード：true＝テスト用の機能を有効（敵・形状の選択画面／URLの?boss ?eboss ?shape=／右上のステージスキップボタン）。false＝通常プレイ（すべて無効）。何も保存されていない時はfalse＝通常モード
 if(TEST_MODE)document.body.classList.add('test');
@@ -984,7 +984,7 @@ const LIFT_WALL=RW,LIFT_BAND=55,LIFT_UP=90,LIFT_S0=0.3,LIFT_S1=0.7,LIFT_LY0=150,
 const MAXHP=5;            // 自機のHP
 
 /* ===== 音（簡易） ===== */
-let AC=null;
+let AC=null,acDirty=false; // acDirty＝裏に回った／割り込まれたあと、最初の操作で音声を作り直す印（iPhoneのみ）
 const unlock=()=>{try{
   if(!save.sfx)return; // 効果音がオフなら、音声機能を起動しない（起動すると、他アプリの音楽などが止まることがある）
   if(navigator.audioSession){ // iPhone/iPadだけ：サイレントスイッチでも鳴るよう 'playback' にする（他の端末では何も変えない。他アプリの音楽は止まる）
@@ -992,15 +992,24 @@ const unlock=()=>{try{
     navigator.audioSession.type=ios?'playback':'ambient';
   }
   // 'suspended' だけでなく、iOS独自の 'interrupted' でも再開する
-  if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
+  if(!AC){const c=AC=new(window.AudioContext||window.webkitAudioContext)();c.onstatechange=()=>{if(c===AC&&c.state==='interrupted')acDirty=true;};}if(AC.state!=='running')AC.resume();
   loadSnds(); // 埋め込み音声（ファイル末尾のSOUNDS）のデコードを始める
 }catch(_){}};
-['pointerdown','pointerup','touchend','keydown'].forEach(t=>addEventListener(t,unlock,{passive:true}));
+const IOS_AU=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); // iPhone/iPadか
+// iPhoneのPWA：画面ロックや裏に回したあと、音声が 'running' のまま無音になる／操作の外では再開できないことがある。そこで、裏に回った後の最初の操作の中で、音声コンテキストごと新しく作り直す（デコード済みの音はそのまま使える。コンテキストに紐づく共有ノードは作り直させる）
+const acRenew=()=>{
+  acDirty=false;
+  try{holeHumStopAll();}catch(_){}
+  const old=AC;AC=null;SND_LIM=null;BH_LIM=null;GC_M=null;GC_BUS=null;
+  try{const q=old&&old.close();if(q&&q.catch)q.catch(()=>{});}catch(_){}
+};
+['pointerdown','pointerup','touchend','keydown'].forEach(t=>addEventListener(t,()=>{if(acDirty&&AC&&save.sfx)acRenew();unlock();},{passive:true,capture:true}));
+addEventListener('pagehide',()=>{if(IOS_AU)acDirty=true;});
 // 裏から復帰した時にも再開を試す（失敗しても次のタップで unlock が再試行する）
 // 裏→表に戻った時：iPhoneなどでは、音声の状態が 'running' のまま実際には無音になることがある（設定でオフ→オンにすると直る）。同じ手順（一度止めてから、音声モードを付け直して再開）を自動で行う
 const acReset=()=>{if(!AC||!save.sfx)return;let p;try{p=AC.suspend();}catch(_){}Promise.resolve(p).catch(()=>{}).then(()=>{try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(_){}unlock();});};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(AC)acReset();else unlock();}});
-addEventListener('pageshow',e=>{if(e.persisted)acReset();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(IOS_AU)acDirty=true;return;}if(AC)acReset();else unlock();});
+addEventListener('pageshow',e=>{if(IOS_AU)acDirty=true;if(e.persisted)acReset();});
 /* --- 埋め込み音声：ファイル末尾近く（<script id="rep"> の1つ前）の <script id="snd"> に window.SOUNDS={名前:'data:audio/...;base64,...'} で入れてある。playSnd('名前',音量) で鳴らす（まだ読み込めていない時はfalseを返すので、従来の合成音に切り替える） --- */
 const SND_BUF={};
 const SND_PEND={}; // デコード中の音の目印（終わったら解決する）。最初の操作が「撃つ」のとき、読み込みを待って本物の音を鳴らすのに使う
@@ -1285,11 +1294,14 @@ overEl.addEventListener('pointerup',e=>{ // ホーム画面へボタン以外は
 });
 
 /* ===== セーブ（コイン・買った砲台・装備中） ===== */
-const SAVE_KEY='railreel.save.v1',save={coins:0,owned:{std:1},equip:'std',best:0,maxDmg:0,sfx:true,fsAuto:true,stkMode:'follow',rallyBest:0,rallyBestC:0,tut:0,upg:{},playSec:0,tix:0,ch:{},chp:{}}; // tut＝チュートリアルを終えたら1
-try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(typeof d.coins==='number')save.coins=d.coins;if(typeof d.best==='number')save.best=d.best;if(typeof d.maxDmg==='number')save.maxDmg=d.maxDmg;if(typeof d.sfx==='boolean')save.sfx=d.sfx;if(typeof d.fsAuto==='boolean')save.fsAuto=d.fsAuto;if(d.stkMode==='follow'||d.stkMode==='fixed'||d.stkMode==='slider'||d.stkMode==='sfixed')save.stkMode=d.stkMode;if(typeof d.rallyBest==='number')save.rallyBest=d.rallyBest;if(typeof d.rallyBestC==='number')save.rallyBestC=d.rallyBestC;if(typeof d.tut==='number')save.tut=d.tut;if(typeof d.playSec==='number'&&d.playSec>=0)save.playSec=d.playSec;if(typeof d.tix==='number'&&d.tix>=0)save.tix=Math.floor(d.tix);if(d.ch&&typeof d.ch==='object')Object.assign(save.ch,d.ch);if(d.chp&&typeof d.chp==='object')Object.assign(save.chp,d.chp);if(d.owned)Object.assign(save.owned,d.owned);if(d.upg&&typeof d.upg==='object')Object.assign(save.upg,d.upg);if(d.equip&&save.owned[d.equip])save.equip=d.equip;}catch(e){}
+const SAVE_KEY='railreel.save.v1',save={coins:0,owned:{std:1},equip:'std',best:0,maxDmg:0,sfx:true,fsAuto:true,stkMode:'follow',rallyBest:0,rallyBestC:0,tut:0,upg:{},playSec:0,tix:0,ch:{},chp:{},sk:0,skSel:0}; // tut＝チュートリアルを終えたら1
+try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(typeof d.coins==='number')save.coins=d.coins;if(typeof d.best==='number')save.best=d.best;if(typeof d.maxDmg==='number')save.maxDmg=d.maxDmg;if(typeof d.sfx==='boolean')save.sfx=d.sfx;if(typeof d.fsAuto==='boolean')save.fsAuto=d.fsAuto;if(d.stkMode==='follow'||d.stkMode==='fixed'||d.stkMode==='slider'||d.stkMode==='sfixed')save.stkMode=d.stkMode;if(typeof d.rallyBest==='number')save.rallyBest=d.rallyBest;if(typeof d.rallyBestC==='number')save.rallyBestC=d.rallyBestC;if(typeof d.tut==='number')save.tut=d.tut;if(typeof d.sk==='number'&&d.sk>0)save.sk=Math.min(4,Math.floor(d.sk));if(typeof d.skSel==='number'&&d.skSel>0)save.skSel=Math.min(4,Math.floor(d.skSel));if(typeof d.playSec==='number'&&d.playSec>=0)save.playSec=d.playSec;if(typeof d.tix==='number'&&d.tix>=0)save.tix=Math.floor(d.tix);if(d.ch&&typeof d.ch==='object')Object.assign(save.ch,d.ch);if(d.chp&&typeof d.chp==='object')Object.assign(save.chp,d.chp);if(d.owned)Object.assign(save.owned,d.owned);if(d.upg&&typeof d.upg==='object')Object.assign(save.upg,d.upg);if(d.equip&&save.owned[d.equip])save.equip=d.equip;}catch(e){}
 applyCtl();
 try{save.pu={};const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(d.pu&&typeof d.pu==='object')for(const k in d.pu){const n=Math.floor(+d.pu[k]);if(n>0)save.pu[k]=n;}}catch(e){save.pu={};} // pu＝ショップで買う恒久強化（id→レベル）
 const persist=()=>{if(window.__rst)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}};
+const SK_PRICE=[3000,7000,16000,30000],SK_N=SK_PRICE.length,SK_STEP=5; // スタート強化：Lv1〜4＝STAGE5/10/15/20のボスから始める（Lvごとの値段）。途中のボス戦は飛ばせない
+const skReq=l=>l*SK_STEP*2; // Lv l を買うのに必要な自己ベスト（開始ステージの2倍。save.best）
+const skLvSel=()=>(testPick==='default'&&!/[?&]e?boss/.test(TEST_URL))?Math.min(save.sk||0,save.skSel||0):0; // 今回の挑戦で使うスタート強化のレベル（0＝STAGE1から）。テスト用の開始指定がある時は使わない
 /* ===== テストモード用の調整値（設定画面のスライダー）：壁の反発(0.3〜1)／空気抵抗の倍率／自機のサイズの倍率／引く力の倍率。通常モードでは常に初期値 ===== */
 const TUNE_DEF={rest:REST,air:1,size:1,pull:1,rb:1,rbk:1,rbs:1,lk:1,lkT:0.35,rp:0,rpT:0.4,rp0:0.15},TUNE=Object.assign({},TUNE_DEF);
 if(TEST_MODE){try{const v=JSON.parse(localStorage.getItem('railreel.tune')||'{}');for(const k in TUNE_DEF)if(typeof v[k]==='number'&&isFinite(v[k]))TUNE[k]=v[k];}catch(e){}}
@@ -1737,7 +1749,7 @@ const PU=[ // 恒久強化：max＝上限レベル／base×mul^現在Lv（add �
   {id:'hp',nm:'Max HP',max:10,base:100,mul:1.4597,ic:'<svg viewBox="0 0 64 64"><path d="M32 54C10 38 8 24 16 16c6-6 14-3 16 3 2-6 10-9 16-3 8 8 6 22-16 38z"/></svg>',now:l=>'Start with '+(MAXHP+l)+' HP',ds:'+1 starting max HP per level'},
   {id:'coin',nm:'Coin Bonus',max:10,base:300,mul:1.25,ic:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M32 21v22M21 32h22"/></svg>',now:l=>'Coins +'+(l*10)+'%',ds:'+10% coins earned per run, per level'},
   {id:'slot',nm:'Weapon Slot',max:10,base:1000,add:1000,cap:5000,ic:'<svg viewBox="0 0 64 64"><rect x="10" y="10" width="18" height="18" rx="4"/><rect x="36" y="10" width="18" height="18" rx="4" stroke-dasharray="4 4"/><rect x="10" y="36" width="18" height="18" rx="4" stroke-dasharray="4 4"/><path d="M45 38v14M38 45h14"/></svg>',now:l=>(1+l)+' slot'+(l?'s':''),ds:'+1 weapon slot per level (start: 1). Each weapon card you take uses one slot, even duplicates'},
-  {id:'rev',nm:'Extra Life',max:1,base:10000,mul:1,ic:'<svg viewBox="0 0 64 64"><path d="M50 24a20 20 0 1 0 2 14"/><path d="M52 10v14H38"/></svg>',now:l=>l?'Start with 1 revive':'No revive',ds:'Start every run with 1 revive'}
+  {id:'rev',nm:'Extra Life',max:1,base:20000,mul:1,ic:'<svg viewBox="0 0 64 64"><path d="M50 24a20 20 0 1 0 2 14"/><path d="M52 10v14H38"/></svg>',now:l=>l?'Start with 1 revive':'No revive',ds:'Start every run with 1 revive'}
 ];
 const puLv=id=>(save.pu&&save.pu[id])||0,puPrice=(u,l)=>Math.min(u.cap||Infinity,u.add?u.base+u.add*l:Math.round(u.base*Math.pow(u.mul,l)/50)*50); // add＝1レベルごとに足す額（等差）／cap＝値段の上限 // 50刻みに丸める
 
@@ -1766,6 +1778,32 @@ function renderShop(){
     c.appendChild(b);shopRow.appendChild(c);
   }
   return;}
+  if(shopTab==='st'){ // Startタブ：ボスから始める強化（STAGE5/10/15/20）。レベルを順に買い、使う開始位置を選ぶ。買うには開始ステージの2倍のステージまで行ったことが必要
+    const ff='<svg viewBox="0 0 64 64"><path d="M12 14l20 18-20 18z"/><path d="M34 14l20 18-20 18z"/></svg>';
+    const mk=(nm,tx,on)=>{const c=document.createElement('div');c.className='tc'+(on?' eq':'');c.innerHTML=ff+'<b>'+nm+'</b><p>'+tx+'</p><div class="sp"></div>';return c;};
+    const cur=Math.min(save.sk||0,save.skSel||0);
+    { // 通常（STAGE1から）
+      const c=mk('Stage 1','Start from the beginning (default)',cur===0),b=document.createElement('button');
+      if(cur===0){b.textContent='Selected';b.className='off';}
+      else{b.textContent='Select';b.addEventListener('pointerup',()=>{save.skSel=0;persist();renderShop();});}
+      c.appendChild(b);shopRow.appendChild(c);
+    }
+    for(let l=1;l<=SK_N;l++){
+      const st=l*SK_STEP,own=(save.sk||0)>=l,price=TEST_MODE?0:SK_PRICE[l-1],need=skReq(l),reached=TEST_MODE||save.best>=need,prev=(save.sk||0)>=l-1;
+      const bs=[];for(let k=SK_STEP;k<=st;k+=SK_STEP)bs.push(k);
+      const c=mk('Start: Stage '+st,'Fight the bosses of Stage '+bs.join(', ')+' first. Stages in between are skipped.'+(own?'':'<br>Reach Stage '+need+' first (best: '+save.best+')'),own&&cur===l),b=document.createElement('button');
+      if(own){
+        if(cur===l){b.textContent='Selected';b.className='off';}
+        else{b.textContent='Select';b.addEventListener('pointerup',()=>{save.skSel=l;persist();renderShop();});}
+      }else if(!prev){b.textContent='Locked';b.className='off';}
+      else if(!reached){b.textContent='Stage '+need+' needed';b.className='off';}
+      else{b.className='buy'+(save.coins>=price?'':' off');b.innerHTML=TEST_MODE?'Free (test)':'<i class="cn"></i>'+price;
+        b.addEventListener('pointerup',()=>{
+          if(save.coins<price){b.textContent='Not enough coins';setTimeout(renderShop,1000);return;}
+          save.coins-=price;save.sk=l;save.skSel=l;persist();buySnd();renderShop();});}
+      c.appendChild(b);shopRow.appendChild(c);
+    }
+    return;}
   { // 宝箱ガチャ：スキンタブの一番上
     const c=document.createElement('div'),b=document.createElement('button'),price=TEST_MODE?0:GACHA_PRICE;
     c.className='tc gc';
@@ -2438,7 +2476,7 @@ class Main extends Phaser.Scene{
     setShape((this.tutOn||this.prac)?'line':shapeFor(startStage()),this.scale.width,this.scale.height);
     this.s=RAIL.s0;this.vel=0;this.acc=0;this.freeze=0;this.punch=0;this.ts=1;this.slowT=0;this.slowLen=0;this.slowCD=0;this.recoil=0;this.cool=0;this.hcool=0;
     this.h=null;this.ex=[];this.ld=new Array(LDN).fill(0);this.rope=null;this.ropeLen=0;this.holdT=0;this.reeling=false;this.taut=false;this.lbl='';
-    this.maxhp=MAXHP+(this.tutOn?0:puLv('hp'));this.php=this.maxhp;this.rev=this.tutOn?0:puLv('rev');this.pickOn=false;this.upgT=0;this.inv=0;this.shn=this.eq()==='guard'?3:0;this.shMx=this.shn;this.arS=0;this.arH=0;this.arSc=0;this.arHc=0;this.shInv=0;this.shA=0;this.over=false;this.gone=false;this.stage=this.tutOn?0:this.prac?1:startStage();this.kills=0;this.runMax=0;this.spkN=0;this.log=[];this.tc={};this.tcOrder=[];if(!this.tutOn&&TC.some(z=>z.id===this.eq())){this.tc[this.eq()]=1;this.tcOrder.push(this.eq());}this.dmgTaken=false;this.bossHit=false;this.runJp=0;this.shN=0;this.runSec=0;this.f10done=false;this.picks=[];this.dmgAdd=0;this.drones=[];this.dbul=[];this.tcHud();this.pieces=[];this.bul=[];this.hintArm=false;this.hintDef=false;
+    this.maxhp=MAXHP+(this.tutOn?0:puLv('hp'));this.php=this.maxhp;this.rev=this.tutOn?0:puLv('rev');this.pickOn=false;this.upgT=0;this.inv=0;this.shn=this.eq()==='guard'?3:0;this.shMx=this.shn;this.arS=0;this.arH=0;this.arSc=0;this.arHc=0;this.shInv=0;this.shA=0;this.over=false;this.gone=false;this.stage=this.tutOn?0:this.prac?1:startStage();this.fs=0;this.skTo=(this.tutOn||this.prac)?0:skLvSel()*SK_STEP;this.skC=this.skTo?(SK_STEP-1)*COIN_WAVE:0;this.kills=0;this.runMax=0;this.spkN=0;this.log=[];this.tc={};this.tcOrder=[];if(!this.tutOn&&TC.some(z=>z.id===this.eq())){this.tc[this.eq()]=1;this.tcOrder.push(this.eq());}this.dmgTaken=false;this.bossHit=false;this.runJp=0;this.shN=0;this.runSec=0;this.f10done=false;this.picks=[];this.dmgAdd=0;this.drones=[];this.dbul=[];this.tcHud();this.pieces=[];this.bul=[];this.hintArm=false;this.hintDef=false;
     holeHumStopAll();this.hole=null;this.es=[];(this.dmgT||[]).forEach(t=>t.destroy());this.dmgT=[];this.combo=0;this.comboT=0;this.wallF=0;this.imps=[];this.bolts=[];this.shards=[];this.fwk=[];this.fwf=[];this.chunks=[];this.resT=0;this.msgT=0;this.yankC=0;
     this.reelGrace=0;this.wasHeld=false;this.pressFired=false;this.jerkT=0;this.pullCD=0;this.snapT=0;this.tautT=0;this.jerkFx=false;
     this.rerolls=1;this.mv=1+(this.eq()==='turbo'?0.5:0);this.rest=TUNE.rest;this.spd=SPD_BASE;this.stuckT=STUCK_BASE;this.pullM=1;this.lb=0;this.od=0;this.odT=0;fxLb.style.opacity=0;fxOd.style.opacity=0;this.dg=this.eq()==='teleport'?3:0;this.dgT=[];this.dgPop=[];this.dgR=0;this.dgD=1;this.dgAc=0;this.afi=[];this.cells=null;this.spkCD=0;this.wp=wallPath(); // 強化で変わる値（銛の速さ・刺さっていられる時間・引く力の倍率）とトゲ地帯
@@ -2976,7 +3014,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
       this.killSnd(e);if(!e.mn)this.note('DEFEATED!!');
       return;
     }
-    if(this.free)this.freeEnd();this.e=null;this.bul=[];this.resT=boss?2.6:1.8;this.kills++;this.stage++;this.autoRegen();chkCh(this);this.bossHit=false; // 強化の三択は、ドロップした結晶を自機に当てた時に出る
+    if(this.free)this.freeEnd();this.e=null;this.bul=[];this.resT=boss?2.6:1.8;this.kills++;this.fs=(this.fs||0)+1;{const s0=this.stage;this.stage++;if(this.skTo&&s0<this.skTo&&bossFor(s0)){this.stage=s0+SK_STEP;this.skC=(this.skC||0)+(SK_STEP-1)*COIN_WAVE;}}this.autoRegen();chkCh(this);this.bossHit=false; // 強化の三択は、ドロップした結晶を自機に当てた時に出る
     this.killSnd(e);
     this.note(boss?'BOSS DOWN!!':'DEFEATED!!');
   }
@@ -3145,16 +3183,16 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   droneAdd(){ // カードを取った：ドローンが現れる（弾は1〜3秒おきに撃つ）
     const a=rnd(0,6.283),r=rnd(40,200),p=arIn(Math.cos(a)*r,Math.sin(a)*r,DR_R);
     if(!this.drones)this.drones=[];
-    const dn={x:p.x,y:p.y,vx:0,vy:0,born:this.stage,ph:'hover',pt:rnd(0.4,0.9),dur:1,ha:rnd(0,6.283),sw:rnd(0,6.283),t:0,shot:rnd(DR_T0,DR_T1),spin:rnd(0,6.283),rot:0,fl:0,ap:0};dn.si=dn.shot;this.drones.push(dn);
+    const dn={x:p.x,y:p.y,vx:0,vy:0,born:this.fs||0,ph:'hover',pt:rnd(0.4,0.9),dur:1,ha:rnd(0,6.283),sw:rnd(0,6.283),t:0,shot:rnd(DR_T0,DR_T1),spin:rnd(0,6.283),rot:0,fl:0,ap:0};dn.si=dn.shot;this.drones.push(dn);
     this.imps.push({x:p.x,y:p.y,t:0,s:0.7,c:0x9fe4ff});sfx(600,1500,0.14,0.2,'triangle');
   }
   droneExpire(){ // 取ってから DR_STAGES ステージたったドローンは消える
     if(!this.drones)return;
-    for(const d of this.drones)if(this.stage>=d.born+DR_STAGES){
+    for(const d of this.drones)if((this.fs||0)>=d.born+DR_STAGES){
       this.imps.push({x:d.x,y:d.y,t:0,s:0.7,c:0x9fe4ff});
       for(let i=0;i<10;i++){const a=rnd(0,6.283),sp=rnd(120,420),cc=Math.random();this.shards.push({x:d.x,y:d.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:rnd(0,6.283),w:rnd(-22,22),t:0,c:cc<0.5?0xffffff:cc<0.8?0xcfe8ff:0x66e0ff});}
     }
-    this.drones=this.drones.filter(d=>this.stage<d.born+DR_STAGES);
+    this.drones=this.drones.filter(d=>(this.fs||0)<d.born+DR_STAGES);
   }
   droneFire(d){ // 凍っていない・銛が刺さっていない敵を1体選んで撃つ（ほかの弾がもう狙っている敵は、なるべく避ける）。撃てたらtrue
     const stuck=new Set();if(this.h&&this.h.st==='stuck')stuck.add(this.h.tg);for(const x of this.ex||[])if(x.h&&x.h.st==='stuck')stuck.add(x.h.tg);
@@ -3512,7 +3550,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(this.php<=0)this.finish();
   }
   finish(){ // ゲームオーバー（やられた時／一時停止メニューの「終了」）：結果を確定して、倒された瞬間の画面をしばらく見せてから結果画面を出す
-      if(this.hole)this.holeClear();this.over=true;const gain=Math.round(coinsFor(this.stage)*(1+0.1*puLv('coin'))),isNew=this.stage>save.best;if(isNew)save.best=this.stage;const rm=this.runMax||0,isNewD=rm>save.maxDmg;if(isNewD)save.maxDmg=rm;save.coins+=gain;if(!this.tutOn&&!this.free){save.chp.runs=(save.chp.runs||0)+1;if(gain>(save.chp.rc||0))save.chp.rc=gain;}persist();chkCh(this);document.getElementById('ovNew').style.display=isNew?'block':'none';updCoin();lastGain=gain;document.getElementById('ovCoinN').textContent=save.coins-gain;ovGainEl.classList.remove('show');
+      if(this.hole)this.holeClear();this.over=true;const gain=Math.round(Math.max(0,coinsFor(this.stage)-(this.skC||0))*(1+0.1*puLv('coin'))),isNew=this.stage>save.best;if(isNew)save.best=this.stage;const rm=this.runMax||0,isNewD=rm>save.maxDmg;if(isNewD)save.maxDmg=rm;save.coins+=gain;if(!this.tutOn&&!this.free){save.chp.runs=(save.chp.runs||0)+1;if(gain>(save.chp.rc||0))save.chp.rc=gain;}persist();chkCh(this);document.getElementById('ovNew').style.display=isNew?'block':'none';updCoin();lastGain=gain;document.getElementById('ovCoinN').textContent=save.coins-gain;ovGainEl.classList.remove('show');
       {const sg=this.stage,kl=this.kills,rmx=this.runMax||0,lg=this.log.slice();mkShare('ovShr',()=>'Rail Reel: reached STAGE '+sg+' ('+kl+' kills)',()=>({label:'GAME OVER',big:'STAGE '+sg,sub:'Kills '+kl+'  /  Max damage '+rmx,marble:false,log:lg}));}document.getElementById('ovb').textContent='STAGE '+this.stage;this.fillPicks();ovs.innerHTML='Kills <span class="ovK">'+this.kills+'</span> / Coins <span class="ovC">+'+gain+'</span><br>Max damage '+rm+(isNewD?' <em>NEW!</em>':' (Best: '+save.maxDmg+')');
       ovAt=performance.now()+DEATH_WAIT*1000;setTimeout(()=>{document.getElementById('ovc').classList.remove('fo');overEl.style.display='flex';ovAt=performance.now();startPile(this.log);},DEATH_WAIT*1000); // 倒された瞬間の画面をしばらく見せてから、結果画面を出す
   }
