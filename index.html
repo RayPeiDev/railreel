@@ -382,23 +382,34 @@ body:not(.play) #tcHud,body.free #tcHud{display:none}
 #gacha{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:40;color:#fff;font-family:Rajdhani,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 42%,#1c2750 0%,#0b1020 60%,#070a12 100%)}
 #gcScene{width:min(94vw,440px);position:relative}
 .gcPzImg{position:absolute;left:50%;top:28.2%;width:42.4%;height:auto;opacity:0;pointer-events:none;transform:translate(-50%,-50%) translateY(58%) scale(.17);image-rendering:auto}
-#gacha.go .gcPzImg{animation:gcUp2 .8s cubic-bezier(.2,1.3,.4,1) 3.2s forwards}
+#gacha.open .gcPzImg{animation:gcUp2 .8s cubic-bezier(.2,1.3,.4,1) 1.1s forwards}
 @keyframes gcUp2{0%{opacity:0;transform:translate(-50%,-50%) translateY(58%) scale(.17)}100%{opacity:1;transform:translate(-50%,-50%) translateY(0) scale(1)}}#gcScene svg{display:block;width:100%;height:auto;overflow:visible}
 #gcFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .gcSh{transform-origin:170px 196px}.gcLid{transform-origin:232px 104px}.gcPz,.gcCf{transform-origin:0 0}
-#gacha.go .gcSh{animation:gcSh .1s linear 20}
-#gacha.go .gcLk{animation:gcLk .2s ease-in-out 10}
-#gacha.go .gcLid{animation:gcLo .5s cubic-bezier(.3,1.5,.5,1) 2.1s forwards}
-#gacha.go .gcRay{animation:gcRin .4s ease-out 2.2s forwards,gcRp .6s ease-in-out 2.6s infinite alternate}
-#gacha.go .gcPz{animation:gcUp .8s cubic-bezier(.2,1.3,.4,1) 3.2s forwards}
-#gacha.go .gcCf{animation:gcCf .9s ease-out 3.2s forwards}
-#gacha.go #gcFlash{animation:gcFl .5s ease-out 3.2s forwards}
-#gacha.go .gcRes{animation:gcPop .5s cubic-bezier(.2,1.5,.4,1) 4.1s forwards}
+/* 演出の流れ：go＝レールが右から流れ込む→トロッコが右から走ってきて慣性でグラッと止まる／rat＝放置中のゴトゴト（横に振動）／tap＝Tap!表示／open＝タッチで蓋が開く（ここから先は従来と同じ） */
+#gacha.go .gcRail{animation:gcRail .7s cubic-bezier(.2,.7,.3,1) .1s both}
+#gacha.go .gcRun{animation:gcRun 1.3s cubic-bezier(.15,.7,.35,1) .6s both}
+#gacha.go .gcRock{animation:gcRock 1.1s ease-out 1.5s both}
+#gacha.rat .gcSh{animation:gcSh .1s linear 6}
+#gacha.rat .gcLk{animation:gcLk .2s ease-in-out 3}
+#gacha.open .gcLid{animation:gcLo .5s cubic-bezier(.3,1.5,.5,1) forwards}
+#gacha.open .gcRay{animation:gcRin .4s ease-out .1s forwards,gcRp .6s ease-in-out .5s infinite alternate}
+#gacha.open .gcPz{animation:gcUp .8s cubic-bezier(.2,1.3,.4,1) 1.1s forwards}
+#gacha.open .gcCf{animation:gcCf .9s ease-out 1.1s forwards}
+#gacha.open #gcFlash{animation:gcFl .5s ease-out 1.1s forwards}
+#gacha.open .gcRes{animation:gcPop .5s cubic-bezier(.2,1.5,.4,1) 2s forwards}
+@keyframes gcRail{from{transform:translateX(1600px)}to{transform:translateX(0)}}
+@keyframes gcRun{from{transform:translateX(1200px)}to{transform:translateX(0)}}
+@keyframes gcRock{0%{transform:rotate(0)}35%{transform:rotate(-8deg)}65%{transform:rotate(3deg)}85%{transform:rotate(-1deg)}100%{transform:rotate(0)}}
+.gcRock{transform-origin:170px 196px}
+.gcTap{position:absolute;left:50%;top:13%;transform:translateX(-50%);font:400 38px/1 Bungee,Rajdhani,system-ui,sans-serif;color:#ffd24a;text-shadow:0 0 16px rgba(255,210,74,.7),0 3px 0 #b8801a;opacity:0;pointer-events:none;white-space:nowrap}
+#gacha.tap .gcTap{opacity:1;animation:gcTap .7s ease-in-out infinite alternate}
+@keyframes gcTap{from{transform:translateX(-50%) scale(.9)}to{transform:translateX(-50%) scale(1.25)}}
 @keyframes gcSh{0%{transform:translateX(-3px) rotate(-1.5deg)}50%{transform:translateX(3px) rotate(1.5deg)}100%{transform:translateX(-3px) rotate(-1.5deg)}}
 @keyframes gcLk{0%,100%{opacity:0}50%{opacity:.9}}
 @keyframes gcLo{to{transform:rotate(100deg)}}
-@keyframes gcRin{to{opacity:.5}}
-@keyframes gcRp{from{opacity:.3}to{opacity:.65}}
+@keyframes gcRin{to{opacity:.4}}
+@keyframes gcRp{from{opacity:.22}to{opacity:.5}}
 @keyframes gcUp{0%{opacity:0;transform:translateY(0) scale(.17)}100%{opacity:1;transform:translateY(-80px) scale(1)}} /* 絵は最初から最終サイズ(144)で持ち、拡大でぼやけないよう最後は等倍(scale 1)にする */
 @keyframes gcCf{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
 @keyframes gcFl{0%{opacity:0}20%{opacity:.75}100%{opacity:0}}
@@ -1957,19 +1968,19 @@ const GC_CART='<g class="gcSh"><rect x="100" y="154" width="140" height="14" rx=
  +'<rect x="128" y="104" width="12" height="50" fill="#ffd24a" stroke="#b8801a" stroke-width="2"/><rect x="200" y="104" width="12" height="50" fill="#ffd24a" stroke="#b8801a" stroke-width="2"/>'
  +'<g class="gcLid"><path d="M108 104 Q108 66 170 66 Q232 66 232 104 Z" fill="#4a5fa0" stroke="#161a2b" stroke-width="4" stroke-linejoin="round"/><path d="M122 92 Q130 76 150 72" fill="none" stroke="#7a94e6" stroke-width="4" stroke-linecap="round"/>'
  +'<rect x="128" y="86" width="12" height="18" fill="#ffd24a" stroke="#b8801a" stroke-width="2"/><rect x="200" y="86" width="12" height="18" fill="#ffd24a" stroke="#b8801a" stroke-width="2"/></g>'
- +'<circle class="gcLk" cx="170" cy="124" r="22" fill="none" stroke="#ffd24a" stroke-width="4" opacity="0"/><circle cx="170" cy="124" r="13" fill="#ffd24a" stroke="#b8801a" stroke-width="4"/><circle cx="170" cy="124" r="7" fill="none" stroke="#ffe58a" stroke-width="3"/>'
+ +'<circle class="gcLk" cx="170" cy="124" r="22" fill="none" stroke="#ffd24a" stroke-width="4" opacity="0"/><path d="M170 114A6 6 0 0 1 173.6 125L175 136H165L166.4 125A6 6 0 0 1 170 114Z" fill="#161a2b" stroke="#ffd24a" stroke-width="2.5" stroke-linejoin="round"/>'
  +'<circle cx="116" cy="146" r="2.5" fill="#ffe58a"/><circle cx="224" cy="146" r="2.5" fill="#ffe58a"/></g>';
 const GC_ICON='<svg class="gcIcon" viewBox="92 56 156 150" aria-hidden="true">'+GC_CART+'</svg>';
 const GC_SCENE=(()=>{
-  const ties=[24,64,104,144,184,224,264,304].map(x=>'<rect x="'+x+'" y="199" width="12" height="7"/>').join('');
-  const ray=[-72,-36,0,36,72].map(a=>'<polygon points="0,0 -11,-105 11,-105" transform="rotate('+a+')"/>').join('');
+  const ties=Array.from({length:49},(_,i)=>-776+i*40).map(x=>'<rect x="'+x+'" y="199" width="12" height="7"/>').join(''); // 画面の端から端までレールが続く
+  const ray=[-60,-30,0,30,60].map(a=>'<polygon points="0,0 -150,-2000 150,-2000" transform="rotate('+a+')"/>').join(''); // 光は画面の外まで届く長さ。起点は箱の中（箱に隠れて、開いた口から放たれて見える）
   const coins=[[-80,-40],[-45,-80],[80,-40],[45,-80],[0,-92],[-100,-10],[100,-10],[-20,-104]].map(a=>'<g class="gcCf" opacity="0" style="--x:'+a[0]+'px;--y:'+a[1]+'px"><circle r="6" fill="#ffd24a" stroke="#b8801a" stroke-width="2"/></g>').join('');
-  return '<svg viewBox="0 -60 340 280" role="img" aria-label="Treasure chest"><rect x="10" y="195" width="320" height="4" rx="2" fill="#5a6488"/><g fill="#2a3350">'+ties+'</g>'
-   +'<g transform="translate(170 104)"><g class="gcRay" opacity="0" fill="#ffd24a">'+ray+'</g></g>'+GC_CART
+  return '<svg viewBox="0 -60 340 280" role="img" aria-label="Treasure chest"><g class="gcRail"><rect x="-800" y="195" width="1940" height="4" rx="2" fill="#5a6488"/><g fill="#2a3350">'+ties+'</g></g>'
+   +'<g transform="translate(170 122)"><g class="gcRay" opacity="0" fill="#ffd24a">'+ray+'</g></g><g class="gcRun"><g class="gcRock">'+GC_CART+'</g></g>'
    +'<g transform="translate(170 104)">'+coins+'<g class="gcPz" opacity="0"><circle r="83" fill="#ffd24a" opacity=".3"/></g></g></svg>';
 })();
 const gcEl=document.getElementById('gacha'),gcTm=[];
-document.getElementById('gcScene').innerHTML=GC_SCENE+'<img class="gcPzImg" alt="">'; // 景品の絵はSVGの外（HTMLのimg）に置く：SVGの中で拡大縮小しながら描くと、ぼやけて見えることがあるため
+document.getElementById('gcScene').innerHTML=GC_SCENE+'<img class="gcPzImg" alt=""><div class="gcTap">Tap!</div>'; // 景品の絵はSVGの外（HTMLのimg）に置く：SVGの中で拡大縮小しながら描くと、ぼやけて見えることがあるため
 function gachaRoll(){ // 引く：コインを払い、結果をすぐ保存する（持っていなければ入手して装備／持っていればチケット）。コインが足りなければnull
   const price=TEST_MODE?0:GACHA_PRICE;if(save.coins<price)return null;
   const pool=TURRETS.filter(t=>t.id&&t.id!=='std'),t=pool[Math.floor(Math.random()*pool.length)],isNew=!save.owned[t.id];
@@ -2004,32 +2015,64 @@ function jpFanfare(n){ // ジャックポットの音（パチンコの大当た
     ball(t+0.1,big?100:50,at-t+0.8,0.35,3000);
   }catch(_){}
 }
-function gcStop(){if(GC_BUS){try{GC_BUS.disconnect();}catch(_){}GC_BUS=null;}} // 途中で閉じた・引き直した時に、予約済みの残りの音を止める
-function gcSound(){ // 宝箱の音。0〜2秒＝ゴトゴト(重い宝箱がズシンズシン) → 2.1秒＝光がブワッと炸裂 → コインのジャラジャラ → 3.2秒＝ベル（このベルと同時に景品が出る。新規でも重複でも同じ音）
+function gcBus(){if(!GC_BUS){GC_BUS=AC.createGain();GC_BUS.connect(GC_M);}return GC_BUS;} // 1回の演出で鳴らす音は全部この出口につなぐ（途中で閉じたらまとめて止める）
+function gcRunSound(){ // 登場の音：レールがサーッ → トロッコがガタンゴトンと走ってきて、キィーッと減速 → ドスン
   if(!SYNTH_SFX||!AC||!save.sfx)return;
   try{
-    gcInit();
-    gcStop();const bus=GC_BUS=AC.createGain();bus.connect(GC_M);
+    gcInit();const bus=gcBus(),[T,N]=synthOn(bus),t0=AC.currentTime+0.03;
+    N(t0+0.1,0.7,0.22,'bandpass',6000,1500,1.2,0.2); // レールのサーッ
+    N(t0+0.6,1.3,0.35,'lowpass',500,160,1,0.3); // 走行音
+    let b=0.6,g=0.07;for(let i=0;i<12;i++){T(t0+b,'square',190,60,0.05,0.1);b+=g;g*=1.14;} // 継ぎ目のガタンゴトン（だんだん間隔が開く）
+    N(t0+1.45,0.45,0.13,'bandpass',3200,1300,5,0.05); // ブレーキのキィーッ
+    T(t0+1.9,'sine',110,35,0.3,0.85);N(t0+1.9,0.15,0.4,'lowpass',500,120,1); // 止まった時のドスン
+  }catch(_){}
+}
+function gcRattleSound(){ // 放置中のゴトゴト（重い宝箱がズシンズシン）
+  if(!SYNTH_SFX||!AC||!save.sfx)return;
+  try{
+    gcInit();const bus=gcBus(),[T,N]=synthOn(bus),t0=AC.currentTime+0.02;
+    for(let i=0;i<5;i++){const b=i*0.12;T(t0+b,'sine',95,35,0.2,0.55+i*0.03);N(t0+b,0.1,0.35,'lowpass',400,120,1);}
+  }catch(_){}
+}
+function gcStop(){if(GC_BUS){try{GC_BUS.disconnect();}catch(_){}GC_BUS=null;}} // 途中で閉じた・引き直した時に、予約済みの残りの音を止める
+function gcSound(){ // 蓋を開けた時の音。0秒＝光がブワッと炸裂 → コインのジャラジャラ → 1.1秒＝ベル（このベルと同時に景品が出る。新規でも重複でも同じ音）
+  if(!SYNTH_SFX||!AC||!save.sfx)return;
+  try{
+    gcInit();const bus=gcBus();
     const t0=AC.currentTime+0.03,R=(a,b)=>a+Math.random()*(b-a);
     const [T,N]=synthOn(bus); // 音程つきの音／帯域つきノイズ
-    for(let i=0;i<9;i++){const b=i*0.22;T(t0+b,'sine',95,35,0.2,0.7+i*0.035);N(t0+b,0.1,0.4,'lowpass',400,120,1);} // ① ゴトゴト（ブゥーンという持続音は無し）
-    const o=t0+2.1;N(o,0.6,0.75,'bandpass',500,9000,1,0.2);T(o+0.1,'sine',150,34,0.55,0.9);for(let k=0;k<6;k++)T(o+0.15+k*0.04,'sine',R(2000,4500),R(2000,4500),0.25,0.12); // ② 光がブワッと炸裂
-    const n=16,dt=0.05,bell=t0+3.2,r=bell-n*dt,F=[2093,2637,3136,4186]; // ベルの時刻は固定（景品が出る時刻）。コインはそこから逆算して始める // ③ コインのジャラジャラ→最後にベル
+    const o=t0;N(o,0.6,0.75,'bandpass',500,9000,1,0.2);T(o+0.1,'sine',150,34,0.55,0.9);for(let k=0;k<6;k++)T(o+0.15+k*0.04,'sine',R(2000,4500),R(2000,4500),0.25,0.12); // ② 光がブワッと炸裂
+    const n=16,dt=0.05,bell=t0+1.1,r=bell-n*dt,F=[2093,2637,3136,4186]; // ベルの時刻は固定（景品が出る時刻）。コインはそこから逆算して始める // ③ コインのジャラジャラ→最後にベル
     for(let i=0;i<n;i++){const x=F[Math.floor(Math.random()*4)],s=r+i*dt+R(0,0.02);T(s,'square',x,x,0.06,0.07);T(s,'triangle',x*1.335,x*1.335,0.22,0.08);}
     [1047,1319,1568].forEach(x=>T(bell,'sine',x,x*0.995,1,0.2,0.01));
   }catch(_){}
 }
+let gcSt=''; // 演出の段階：run＝登場中／wait＝止まってタッチ待ち／open＝開いた後
 function gachaPlay(r){
-  gcTm.forEach(clearTimeout);gcTm.length=0;gcEl.classList.remove('go','rdy');
+  gcTm.forEach(clearTimeout);gcTm.length=0;gcStop();gcEl.classList.remove('go','rdy','rat','tap','open');gcSt='run';
   gcEl.querySelector('.gcPzImg').src=shipCanvas(r.t.id,6).toDataURL(); // 大きく出るので高解像度（576px）で描く // 出てくる砲台の絵
   document.getElementById('gcName').textContent=r.t.name;
   document.getElementById('gcTag').innerHTML=r.isNew?'<span class="gcNew">NEW!</span>':'<span class="gcDup">DUPLICATE</span><span class="gcTk">+'+GACHA_DUP_TK+' '+TK_IC+'</span>';
   gcAgainLbl();gcEl.style.display='flex';void gcEl.offsetWidth;gcEl.classList.add('go');
   const T=(ms,f)=>gcTm.push(setTimeout(f,ms));
-  gcSound();T(2100,()=>{try{navigator.vibrate&&navigator.vibrate(40);}catch(e){}}); // 宝箱の音（gcSound：ゴトゴト→光が炸裂→コインのジャラジャラ。時間どおりに予約して鳴らす）／蓋が開く時の振動
-  T(4600,()=>gcEl.classList.add('rdy'));
+  gcRunSound(); // レール→トロッコ登場（1.9秒で止まる）
+  const rattle=ms=>T(ms,()=>{ // 放置中、ときどき横にゴトゴト揺れる
+    if(gcSt!=='wait')return;
+    gcEl.classList.remove('rat');void gcEl.offsetWidth;gcEl.classList.add('rat');gcRattleSound();
+    rattle(2400+Math.random()*2000);
+  });
+  T(1900,()=>{gcSt='wait';});
+  rattle(3400); // 止まって約1.5秒後に最初のゴトゴト
+  T(4900,()=>{if(gcSt==='wait')gcEl.classList.add('tap');}); // 止まって3秒後にTap!
 }
-document.getElementById('gcOk').addEventListener('pointerup',()=>{gcTm.forEach(clearTimeout);gcTm.length=0;gcStop();gcEl.style.display='none';gcEl.classList.remove('go','rdy');updCoin();renderShop();});
+function gachaOpen(){ // 画面タッチ → 蓋がパカッと開く（ここから先は従来と同じ流れ）
+  if(gcSt!=='wait')return;gcSt='open';
+  gcTm.forEach(clearTimeout);gcTm.length=0;gcEl.classList.remove('rat','tap');gcEl.classList.add('open');
+  gcSound();try{navigator.vibrate&&navigator.vibrate(40);}catch(e){}
+  gcTm.push(setTimeout(()=>gcEl.classList.add('rdy'),2500));
+}
+gcEl.addEventListener('pointerdown',gachaOpen);
+document.getElementById('gcOk').addEventListener('pointerup',()=>{gcTm.forEach(clearTimeout);gcTm.length=0;gcStop();gcSt='';gcEl.style.display='none';gcEl.classList.remove('go','rdy','rat','tap','open');updCoin();renderShop();});
 document.getElementById('gcAgain').addEventListener('pointerup',()=>{
   const r=gachaRoll();
   if(!r){const a=document.getElementById('gcAgain');a.textContent='Not enough coins';setTimeout(gcAgainLbl,1000);return;}
@@ -2600,10 +2643,10 @@ class Main extends Phaser.Scene{
     setShape((this.tutOn||this.prac)?'line':shapeFor(startStage()),this.scale.width,this.scale.height);
     this.s=RAIL.s0;this.vel=0;this.acc=0;this.freeze=0;this.punch=0;this.ts=1;this.slowT=0;this.slowLen=0;this.slowCD=0;this.recoil=0;this.cool=0;this.hcool=0;
     this.h=null;this.ex=[];this.ld=new Array(LDN).fill(0);this.rope=null;this.ropeLen=0;this.holdT=0;this.reeling=false;this.taut=false;this.lbl='';
-    this.maxhp=MAXHP+(this.tutOn?0:puLv('hp'));this.php=this.maxhp;this.rev=this.tutOn?0:puLv('rev');this.pickOn=false;this.gDone=false;this.upgT=0;this.inv=0;this.shn=this.eq()==='guard'?3:0;this.shMx=this.shn;this.arS=0;this.arH=0;this.arSc=0;this.arHc=0;this.shInv=0;this.shA=0;this.over=false;this.gone=false;this.stage=this.tutOn?0:this.prac?1:startStage();this.fs=0;this.skTo=(this.tutOn||this.prac)?0:skLvSel()*SK_STEP;this.skC=this.skTo?(SK_STEP-1)*COIN_WAVE:0;this.kills=0;this.runMax=0;this.spkN=0;this.log=[];this.tc={};this.tcOrder=[];if(!this.tutOn&&TC.some(z=>z.id===this.eq())){this.tc[this.eq()]=1;this.tcOrder.push(this.eq());}this.dmgTaken=false;this.bossHit=false;this.runJp=0;this.shN=0;this.runSec=0;this.f10done=false;this.picks=[];this.dmgAdd=0;this.drones=[];this.dbul=[];this.tcHud();this.pieces=[];this.bul=[];this.hintArm=false;this.hintDef=false;
+    this.maxhp=MAXHP+(this.tutOn?0:puLv('hp'));this.php=this.maxhp;this.rev=this.tutOn?0:puLv('rev');this.pickOn=false;this.upgT=0;this.inv=0;this.shn=this.eq()==='guard'?3:0;this.shMx=this.shn;this.arS=0;this.arH=0;this.arSc=0;this.arHc=0;this.shInv=0;this.shA=0;this.over=false;this.gone=false;this.stage=this.tutOn?0:this.prac?1:startStage();this.fs=0;this.skTo=(this.tutOn||this.prac)?0:skLvSel()*SK_STEP;this.skC=this.skTo?(SK_STEP-1)*COIN_WAVE:0;this.kills=0;this.runMax=0;this.spkN=0;this.log=[];this.tc={};this.tcOrder=[];if(!this.tutOn&&TC.some(z=>z.id===this.eq())){this.tc[this.eq()]=1;this.tcOrder.push(this.eq());}this.dmgTaken=false;this.bossHit=false;this.runJp=0;this.shN=0;this.runSec=0;this.f10done=false;this.picks=[];this.dmgAdd=0;this.drones=[];this.dbul=[];this.tcHud();this.pieces=[];this.bul=[];this.hintArm=false;this.hintDef=false;
     holeHumStopAll();this.hole=null;this.es=[];(this.dmgT||[]).forEach(t=>t.destroy());this.dmgT=[];this.combo=0;this.comboT=0;this.wallF=0;this.imps=[];this.bolts=[];this.shards=[];this.fwk=[];this.fwf=[];this.chunks=[];this.resT=0;this.msgT=0;this.yankC=0;
     this.reelGrace=0;this.wasHeld=false;this.pressFired=false;this.jerkT=0;this.pullCD=0;this.snapT=0;this.tautT=0;this.jerkFx=false;
-    this.rerolls=3;this.mv=1+(this.eq()==='turbo'?0.5:0);this.rest=TUNE.rest;this.spd=SPD_BASE;this.stuckT=STUCK_BASE;this.pullM=1;this.lb=0;this.od=0;this.odT=0;fxLb.style.opacity=0;fxOd.style.opacity=0;this.dg=this.eq()==='teleport'?3:0;this.dgT=[];this.dgPop=[];this.dgR=0;this.dgD=1;this.dgAc=0;this.afi=[];this.cells=null;this.spkCD=0;this.wp=wallPath(); // 強化で変わる値（銛の速さ・刺さっていられる時間・引く力の倍率）とトゲ地帯
+    this.rerolls=1;this.mv=1+(this.eq()==='turbo'?0.5:0);this.rest=TUNE.rest;this.spd=SPD_BASE;this.stuckT=STUCK_BASE;this.pullM=1;this.lb=0;this.od=0;this.odT=0;fxLb.style.opacity=0;fxOd.style.opacity=0;this.dg=this.eq()==='teleport'?3:0;this.dgT=[];this.dgPop=[];this.dgR=0;this.dgD=1;this.dgAc=0;this.afi=[];this.cells=null;this.spkCD=0;this.wp=wallPath(); // 強化で変わる値（銛の速さ・刺さっていられる時間・引く力の倍率）とトゲ地帯
     this.cameras.main.setBackgroundColor(this.rally?RAL_OUT:0x101728); // Combo Rally：ステージの外側を明るく、内側（床）を暗くして、玉を見やすくする
     this.tp='fire';this.tutNx=false;this.mv0=this.tutOn&&!mvDone&&!freeNext;this.mvT=0;this.mvFin=0;this.mvBar=null;this.sh0=this.tutOn&&mvDone&&!shDone&&!freeNext;this.shFin=0;this.pl0=this.tutOn&&shDone&&!plDone&&!freeNext;this.pu0=this.tutOn&&shDone&&plDone&&!puDone&&!freeNext;this.puS='fire';this.puFin=0;this.puKey='';this.plS='fire';this.plRing=null;this.plRL=false;this.plPT=0;this.plFin=0;this.plMsg=0;this.plKey=''; // pl0＝3番目の「巻いて避ける」フェーズ（plS＝fire→pull→dodge→ok）； // sh0＝2番目の「撃つ」フェーズ（敵が現れて、それを撃つ。刺さったら終わり）； // 最初の「移動」フェーズ（敵なし・直線ステージ）：初めての人は、見本より前にこれをやる
     {const w=document.getElementById('mvw');if(this.mv0){w.innerHTML='Move<small>'+(TUT_TOUCH?'Drag the stick':'WASD / Arrow keys')+'</small><i><b></b></i>';w.className='on';this.mvBar=w.querySelector('b');}else if(this.pu0){w.innerHTML='Shoot<small>'+(TUT_TOUCH?'Tap FIRE':'Space key')+' ('+(puCnt+1)+' / '+PU_N+')</small><i><b></b></i>';w.className='on';this.mvBar=w.querySelector('b');if(this.mvBar)this.mvBar.style.width=(puCnt/PU_N*100)+'%';}else if(this.sh0||this.pl0){w.innerHTML='Shoot<small>'+(TUT_TOUCH?'Tap FIRE':'Space key')+(this.sh0?' ('+(shCnt+1)+' / '+SH_N+')':'')+'</small>'+(this.sh0?'<i><b></b></i>':'');w.className='on';if(this.sh0){this.mvBar=w.querySelector('b');if(this.mvBar)this.mvBar.style.width=(shCnt/SH_N*100)+'%';}}else w.className='';}
@@ -3603,7 +3646,6 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     this.updRr();
     const pool=UPG.filter(u=>!this.arGone(u)).concat(this.tcPool()),pick=[];
     while(pick.length<3){let r=Math.random()*pool.reduce((a,u)=>a+u.w,0),i=0;for(;i<pool.length-1&&r>=pool[i].w;i++)r-=pool[i].w;pick.push(pool.splice(i,1)[0]);} // 重みつきで、重ならない3つ
-    if(save.best===0&&!this.gDone&&!this.tutOn){const GW=['laser','bomb','frost','bhole'],g=this.tcPool().filter(u=>GW.includes(u.tid));if(g.length&&!pick.some(u=>u.tc&&GW.includes(u.tid)))pick[Math.floor(Math.random()*pick.length)]=g[Math.floor(Math.random()*g.length)];} // 初めてのプレイの最初の三択：レーザー・爆弾・フロスト・ブラックホールのどれかを必ず1枚入れる（引き直しても、1つ取るまでは入る）
     {const jn=this.jpN||0;upgT.innerHTML=jn?'<span class="jpT">JACKPOT'+(jn>1?' ×'+jn:'')+'!</span>':'Choose an upgrade!';const js=document.getElementById('upgJs');if(js)js.innerHTML=jn?'<b>+'+jn+'</b>Pick one more upgrade!':'';}upgHp.innerHTML=hpEl.innerHTML;upgRow.innerHTML='';
     pick.forEach((u,i)=>{
       const b=document.createElement('button');b.type='button';b.className=u.tc?'uc sp':'uc r'+u.rk;b.style.setProperty('--i',i);
@@ -3615,7 +3657,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(upgTl.classList.contains('on'))this.fillUpgTest(); // テスト用の一覧が開いていたら、条件つきカードの出入りを反映して作り直す
   }
   takeUpg(id){ // 強化を1つ取る（三択のカードも、テスト用の一覧も、ここを通る）
-    this.gDone=true;this.applyUpg(id);chkCh(this);if(Math.random()<this.jpP()){this.jackpot();return;}this.jpEnd();upgEl.style.display='none';upgTl.classList.remove('on');this.pickOn=false;if(!this.e)this.resT=Math.min(this.resT,0.3);fireQ=false;sfx(500,1100,0.25,0.35,'triangle');
+    this.applyUpg(id);chkCh(this);if(Math.random()<this.jpP()){this.jackpot();return;}this.jpEnd();upgEl.style.display='none';upgTl.classList.remove('on');this.pickOn=false;if(!this.e)this.resT=Math.min(this.resT,0.3);fireQ=false;sfx(500,1100,0.25,0.35,'triangle');
   }
   toggleUpgTest(){if(!TEST_MODE||!this.pickOn)return;if(upgTl.classList.toggle('on'))this.fillUpgTest();}
   fillUpgTest(){ // テストモード：取れる強化を全部並べる（ランク色の札。特殊カードは水色）
