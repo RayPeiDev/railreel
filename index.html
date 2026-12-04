@@ -218,7 +218,8 @@ body.circ #vdw .vdK{top:calc(33px*var(--s));box-shadow:0 calc(2px*var(--s)) calc
 #vdw .vdFb.reel{border-color:#ffb347;box-shadow:0 0 18px rgba(255,179,71,.6)}
 #vdw .vdC b{display:inline-block;min-width:26px;height:26px;margin-right:10px;border-radius:13px;background:#ffb347;color:#2a1800;font-size:16px;line-height:26px}
 body.vd #hud,body.vd #stk,body.vd #fb{visibility:hidden}
-body.vd #tutc{top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:8} /* 動画窓（z-index:6）より前に出して、画面の一番下に置く */
+body.vd #tutc{top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:8}
+body.vd.vdL #tutc{left:var(--vdBx,60%);top:var(--vdBy,50%);bottom:auto;margin-top:-26px} /* landscape: button beside the video (keeps translateX(-50%) for the tutn animation) */ /* 動画窓（z-index:6）より前に出して、画面の一番下に置く */
 body.free #hp{display:none} /* 自由に試すパート：ライフの概念がないのでハートは出さない */
 #pauseDim{display:none;position:fixed;inset:0;background:rgba(5,8,16,.7);color:#fff;font:700 34px/1 Rajdhani,system-ui,sans-serif;letter-spacing:8px;text-shadow:0 2px 8px rgba(0,0,0,.7);flex-direction:column;align-items:center;justify-content:center;gap:26px}
 #pauseRow{display:flex;gap:24px}
@@ -741,9 +742,9 @@ const VD_CAPS=[{t:0,tx:'Pull the enemy in, then dodge it'}]; // お手本の動�
 const VD_LOOP=9,VD_AR=0.62,VD_NEXT_T=2; // 録画データがない時の仮の長さ(秒)／仮の窓の縦横比(幅÷高さ)／動画が始まってからNextボタンを出すまでの秒数
 const TUT_TOUCH=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
 const PL_PULL_K=0,PL_AWAY=90; // 「巻いて避ける」フェーズ：本編の引く力の倍率（0＝使わない。かわりに、引いた瞬間に plKick が敵を自機の位置へ確実に飛ばす）／引いた時の自機の位置（目印の輪）から、これだけ離れたら「避けた」
-const PU_N=3,PU_NEAR=85,PU_KICK=230,PU_SLOW=0.01; // 「引っ張る」フェーズ：繰り返す回数／敵が自機または床にこの距離(敵の縁から)まで来たら時間を止める／連打1回で敵が自機へ向かう速さ／止まっている間の時間の進み
-const SH_N=3,SH_END=1.2; // 「撃つ」フェーズ：刺す回数／刺さってから、リセットして撃ち直すまでの秒数
-const MV_T=5,MV_END=0.9; // 最初の「移動」フェーズ：動いた時間がこの秒数(MV_T)に達したら終わり／終わりの「Good!」を見せる秒数
+const PU_N=2,PU_NEAR=85,PU_KICK=230,PU_SLOW=0.01; // 「引っ張る」フェーズ：繰り返す回数／敵が自機または床にこの距離(敵の縁から)まで来たら時間を止める／連打1回で敵が自機へ向かう速さ／止まっている間の時間の進み
+const SH_N=2,SH_END=1.2; // 「撃つ」フェーズ：刺す回数／刺さってから、リセットして撃ち直すまでの秒数
+const MV_T=3,MV_END=0.9; // 最初の「移動」フェーズ：動いた時間がこの秒数(MV_T)に達したら終わり／終わりの「Good!」を見せる秒数
 const SLOW_PRED=true; // true：自機が今の入力を押し続けた場合の動きを予測して「当たりそうか」を判定／false：自機は今の位置のまま判定（従来）
 const SLOW_AHEAD=0.25,SLOW_V=0.35,SLOW_MAX=1.0,SLOW_CD=1.5; // スローモーション：光線が自機に当たりそうな（この秒数以内に当たる）とき、時間の進みがSLOW_V倍になる。最長SLOW_MAX秒で、終わったらSLOW_CD秒は再発動しない
 const EYE_BV=520,EYE_BN=4,EYE_LEN=160; // 光線の速さ(px/秒)・壁で跳ね返れる回数・光線の長さ(px)
@@ -2840,8 +2841,9 @@ class Main extends Phaser.Scene{
   vdLayout(){ // 窓の位置と大きさ（録画の縦横比に合わせる）。DOMの枠とカメラの表示範囲を同じ場所にそろえる
     const gw=gameEl.clientWidth||innerWidth,gh=gameEl.clientHeight||innerHeight,W=this.scale.width,H=this.scale.height,k=W/gw;
     const ar=this.rep?this.rep.vw/this.rep.vh:VD_AR;
-    const sk=document.getElementById('tutSkip'),skB=sk?sk.getBoundingClientRect().bottom:0,topM=Math.max(72,skB+8+32),botM=96,availW=gw*0.97,availH=gh-topM-botM; // 上＝左上のSkipボタン＋タイトル帯、下＝Startボタンの分だけ空けて、あとは画面いっぱい
-    const ww=Math.min(availW,availH*ar),wh=ww/ar,left=(gw-ww)/2,top=topM+(availH-wh)/2;
+    const sk=document.getElementById('tutSkip'),skB=sk?sk.getBoundingClientRect().bottom:0,land=gw>gh,BTN_W=210,GAP=20,topM=land?40:Math.max(72,skB+8+32),botM=land?10:96,availW=Math.max(80,land?gw*0.97-BTN_W-GAP:gw*0.97),availH=gh-topM-botM; // 上＝左上のSkipボタン＋タイトル帯、下＝Startボタンの分だけ空けて、あとは画面いっぱい
+    const ww=Math.min(availW,availH*ar),wh=ww/ar,left=land?(gw-(ww+GAP+BTN_W))/2:(gw-ww)/2,top=topM+(availH-wh)/2;
+    document.body.classList.toggle('vdL',land);if(land){const bs=document.body.style;bs.setProperty('--vdBx',(left+ww+GAP+BTN_W/2).toFixed(1)+'px');bs.setProperty('--vdBy',(top+wh/2).toFixed(1)+'px');}
     const st=document.getElementById('vdw').style;st.left=left+'px';st.top=top+'px';st.width=ww+'px';st.height=wh+'px';st.setProperty('--s',(ww/(this.rep?this.rep.vw:gw)).toFixed(4));
     this.vdRect={x:Math.round(left*k),y:Math.round(top*k),w:Math.round(ww*k),h:Math.round(wh*k)};
     const r=this.vdRect;this.cameras.main.setViewport(r.x,r.y,r.w,r.h);this.cameras.main.setBackgroundColor('#0b1020'); // 窓の中は不透明（後ろのステージが透けない）
@@ -3024,6 +3026,7 @@ class Main extends Phaser.Scene{
     return 1;
   }
   /* --- ダメージ数値：当たった位置（世界座標）に出して、その場に固定。文字は画面に対して常に正立（カメラが回っても傾かない）・大きさも画面上で一定。盾が残っているボスへの軽減ダメージは小さく灰色 --- */
+  dmgScale(){const r=this.vd&&this.rep&&this.vdRect;return r?Math.min(1.5,Math.max(0.35,r.w/this.rep.vw)):1;} // same ratio as the example-video UI (--s)
   dmgNum(x,y,v,weak){
     const n=Math.max(1,Math.round(v));if(this.rally)this.ralAdd(n);else if(this.free&&!this.freeFin){this.freeDmg=(this.freeDmg||0)+n;if(this.freeDmg>=FREE_DMG){this.freeFin=true;const gb=document.getElementById('frGo');if(gb)gb.classList.add('on');sfx(880,1320,0.1,0.2,'sine');}} // 実践パート：ダメージの合計が200になったら、敵は倒さず「先へ進む」ボタンを出す
     if(n>(this.runMax||0)){this.runMax=n;if(n>200)chkCh(this);} // この挑戦での最大ダメージ
@@ -3033,10 +3036,11 @@ class Main extends Phaser.Scene{
       st=dmgStyle(v);col=hex(st.col);stk=hex(st.stk);
       sz=Math.round(DMG_SZ_MIN+(DMG_SZ_TOP-DMG_SZ_MIN)*Math.pow(Math.min(1,v/DMG_SZ_MAX),0.5)); // 大きいダメージほど大きく（上限あり）。序盤から大きくなりやすい曲線
     }
-    const t=this.add.text(x+rnd(-12,12),y+rnd(-12,12),String(n),{fontFamily:'Bungee,Impact,\"Arial Black\",system-ui,sans-serif',fontStyle:'italic',fontSize:sz+'px',color:col,stroke:stk,strokeThickness:Math.round(sz*0.26),padding:{left:Math.ceil(sz*0.2+(st.shine?20:10)),right:Math.ceil(sz*0.2+(st.shine?20:10))}}).setOrigin(0.5).setDepth(4).setResolution(2); // 左右に余白：斜体の文字は右端が文字枠の外へはみ出して途切れるので、広げる（左右同じ幅なので位置はずれない）。光る影の分も含む
-    if(st.shine)t.setShadow(0,0,'#ffffff',20,true,true); // 白・虹は強く輝く
-    else if(st.tier===4)t.setShadow(0,0,'#a64dff',10,true,true); // 黒は紫の光で浮かせる
-    else t.setShadow(0,3,'#000000',5,true,true);
+    const vs=this.dmgScale();sz=Math.max(10,Math.round(sz*vs));
+    const t=this.add.text(x+rnd(-12,12),y+rnd(-12,12),String(n),{fontFamily:'Bungee,Impact,\"Arial Black\",system-ui,sans-serif',fontStyle:'italic',fontSize:sz+'px',color:col,stroke:stk,strokeThickness:Math.round(sz*0.26),padding:{left:Math.ceil(sz*0.2+(st.shine?20:10)*vs),right:Math.ceil(sz*0.2+(st.shine?20:10)*vs)}}).setOrigin(0.5).setDepth(4).setResolution(2); // 左右に余白：斜体の文字は右端が文字枠の外へはみ出して途切れるので、広げる（左右同じ幅なので位置はずれない）。光る影の分も含む
+    if(st.shine)t.setShadow(0,0,'#ffffff',20*vs,true,true); // 白・虹は強く輝く
+    else if(st.tier===4)t.setShadow(0,0,'#a64dff',10*vs,true,true); // 黒は紫の光で浮かせる
+    else t.setShadow(0,3*vs,'#000000',5*vs,true,true);
     { // 出すときだけ、画面からはみ出さないよう端の内側に収める（カメラが回る・ズームするレールでも）。出した後は世界に固定のまま
       const cam=this.cameras.main,cx=cam.scrollX+cam.width/2,cy=cam.scrollY+cam.height/2,cr=Math.cos(cam.rotation),sr=Math.sin(cam.rotation),zz=cam.zoom||1;
       const wx=t.x-cx,wy=t.y-cy;let sx=(wx*cr-wy*sr)*zz,sy=(wx*sr+wy*cr)*zz;
