@@ -192,7 +192,8 @@ body.play.vd #vdw{display:block}
 #vdw .vdPh small{margin-top:8px;font-size:12px;letter-spacing:.08em;opacity:.7}
 #vdw .vdP{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.5)}
 #vdw .vdP b{display:block;height:100%;width:0;background:#ff3b3b}
-#vdw .vdC{position:absolute;left:12px;right:12px;bottom:calc(24px + 130px*var(--s,.5));text-align:center;color:#fff;font:700 22px/1.25 Rajdhani,system-ui,sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+#vdw .vdC{position:absolute;left:12px;right:12px;bottom:calc(24px + 130px*var(--s,.5));text-align:center;box-sizing:border-box;padding:12px 18px;border-radius:16px;background:rgba(0,0,0,.6);border:1.5px solid rgba(255,179,71,.75);color:#fff;font:700 19px/1.3 Rajdhani,system-ui,sans-serif} /* 操作チュートリアル（#tut）と同じ見た目の枠 */
+body.vdL #vdw .vdC{left:calc(100% + 20px);right:auto;width:210px;bottom:calc(50% + 40px)} /* 横画面：動画の右の列（Startボタンの上）に置く。20px＝GAP、210px＝BTN_W（vdLayout と合わせる） */
 #vdw .vdUi{position:absolute;inset:0;overflow:hidden;pointer-events:none;--s:.5} /* 窓を「画面全体」と見立てて、本物のスティックと発射ボタンの位置に、録画した入力どおりに動く見本を描く（--s＝録画した画面に対する窓の縮尺） */
 #vdw .vdStk{position:absolute;left:calc(16px*var(--s));bottom:calc(63px*var(--s));width:calc(120px*var(--s));height:calc(54px*var(--s));border-radius:calc(27px*var(--s));box-sizing:border-box;overflow:hidden;background:rgba(255,255,255,.06);border:calc(2px*var(--s)) solid rgba(255,255,255,.26)} /* 本物のスティック（横長カプセル）と同じ作り・同じ縮尺 */
 #vdw .vdStk>*{position:absolute}
@@ -844,6 +845,7 @@ const DMG_SMOOTH=false;       // ダメージ数値の色の変わり方：false
 // 色の区切り：0〜35 白／35〜60 オレンジ／60〜120 赤／120〜200 紫／200〜300 黒／300〜400 白／400以上 虹（各値以上で次の色）
 const DMG_TH=[35,60,120,200,300,400];
 const DMG_COL=[0xffffff,0xff9a2e,0xff3b3b,0xa64dff,0x14141e,0xffffff],DMG_STK=[0x2a3a7a,0x4a1c00,0x3a0000,0x1a0838,0xe0e0ff,0x2a3a7a]; // 各段階の文字色／縁取りの色（虹は毎フレーム色相を回す）
+const DMG_UP=1.2; // ダメージ数値の全体倍率（スマホ・PC共通。1.0＝基準の大きさ。大きくしたい時はここを上げる）
 const DMG_SZ_MIN=26,DMG_SZ_TOP=72,DMG_SZ_MAX=300; // ダメージ数値のサイズ(px)：最小／最大、最大になるダメージ量（これ以上は同じ大きさ）
 function dmgStyle(v){
   let t=0;while(t<DMG_TH.length&&v>=DMG_TH[t])t++; // 0〜6（6＝虹）
@@ -3026,10 +3028,10 @@ class Main extends Phaser.Scene{
     return 1;
   }
   /* --- ダメージ数値：当たった位置（世界座標）に出して、その場に固定。文字は画面に対して常に正立（カメラが回っても傾かない）・大きさも画面上で一定。盾が残っているボスへの軽減ダメージは小さく灰色 --- */
-  dmgScale(){const r=this.vd&&this.rep&&this.vdRect;return r?Math.min(1.5,Math.max(0.35,r.w/this.rep.vw)):1;} // same ratio as the example-video UI (--s)
+  dmgScale(){const r=this.vd&&this.rep&&this.vdRect;return r?Math.min(1.5,Math.max(0.35,r.w/this.rep.vw)):DPR/2*DMG_UP;} // same ratio as the example-video UI (--s)。通常プレイ：数字は内部ピクセル固定（カメラのズームを打ち消す）なので、DPRで見た目の大きさが変わる。DPR2（スマホ）を基準にして、PC(DPR1)でも同じ見た目の大きさにそろえる
   dmgNum(x,y,v,weak){
     const n=Math.max(1,Math.round(v));if(this.rally)this.ralAdd(n);else if(this.free&&!this.freeFin){this.freeDmg=(this.freeDmg||0)+n;if(this.freeDmg>=FREE_DMG){this.freeFin=true;const gb=document.getElementById('frGo');if(gb)gb.classList.add('on');sfx(880,1320,0.1,0.2,'sine');}} // 実践パート：ダメージの合計が200になったら、敵は倒さず「先へ進む」ボタンを出す
-    if(n>(this.runMax||0)){this.runMax=n;if(n>200)chkCh(this);} // この挑戦での最大ダメージ
+    if(!this.free&&!this.tutOn&&n>(this.runMax||0)){this.runMax=n;if(n>200)chkCh(this);} // この挑戦での最大ダメージ。チュートリアル・実践（フリープラクティス）・Combo Rally（実践の一種）のダメージは数えない
     let sz,col,stk,st={tier:-1,rb:false,shine:false};
     if(weak){sz=Math.round(DMG_SZ_MIN+(DMG_SZ_TOP-DMG_SZ_MIN)*Math.pow(Math.min(1,v/DMG_SZ_MAX),0.5));col='#c4cde2';stk='#161c2c';} // 盾・砲台が残っているボスへの軽減ダメージ：大きさは弱い方の白（通常と同じ曲線）、色だけ灰色
     else{
