@@ -3222,7 +3222,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
 
   /* --- 狙い（敵の動きを少し先読み） --- */
   aim(){
-    const e=this.e||this.cryAim();if(!e)return{x:0,y:0};
+    const e=this.aimTarget();if(!e)return{x:0,y:0}; // 窓から出てきた強化の結晶も、コアと同じく近い順に狙う
     const p=at(this.s),pvx=p.x+p.ty*14*BS,pvy=p.y-p.tx*14*BS;
     let tx=e.x,ty=e.y;
     if(e.type==='boss'&&!(e.sp===1||e.sp===2)){ // 盾が残っている間は、盾（近い方）を狙う（盾の回転攻撃中は本体）
@@ -4022,6 +4022,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     if(!this.es.length){this.e=null;return;}
     const h=this.h;if(h&&h.st==='stuck'&&this.es.includes(h.tg)){this.e=h.tg;return;}
     const p=at(this.s);
+    const core=this.es.find(e=>e.core&&!e.dead);if(core){this.e=core;return;} // コアがある間は、コアだけを狙う
     const ok=this.es.filter(e=>!(e.type==='clam'&&e.shell&&e.cs!=='dash'&&e.cs!=='tele')&&!e.pDone); // 貝（シールドが残っているもの）は、突進の予告中と突進中だけ狙う／銛から外れた惑星は狙わない
     const pool=ok.length?ok:this.es; // 狙える敵がいなければ（貝だけ残った時など）全員から選ぶ
     let t=pool[0],bd=1e9;
@@ -4040,6 +4041,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
   }
   holeMark(e,h){ // 吸い込み対象にする（ビームの敵は撃つのをやめる）
     e.hS=true;e.hIn=false;e.hV=0;e.hD0=Math.hypot(h.x-e.x,h.y-e.y);e.hK=1;e.vx=e.vy=0;e.w=0;e.tele=0;
+    if(e.kind==='ice'&&e.cr){e.ib=null;e.iw=Math.max(e.iw||0,1.5);e.cr.gl=0;e.cr.vx=e.cr.vy=0;e.ofx=e.cr.x-e.x;e.ofy=e.cr.y-e.y;} // 氷のボス：ビームは消し、結晶はボスとの位置関係を覚えて一緒に吸われる
     if(e.emit>0||e.chg>0||e.fixed){this.beamStop(e,true);e.fixed=false;}
   }
   holeStep(q){
@@ -4210,6 +4212,7 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     }
   }
   stepOne(q){
+    {const ie=this.e;if(ie.kind==='ice'&&ie.cr&&ie.ofx!==undefined&&(ie.hS||ie.hF)){const k=ie.hK===undefined?1:ie.hK,w=arIn(ie.x+ie.ofx*k,ie.y+ie.ofy*k,14);ie.cr.x=w.x;ie.cr.y=w.y;ie.cr.vx=ie.cr.vy=0;}} // 氷のボスの結晶：吸われている間・吐き出されて飛んでいる間は、ボスについて行く
     if(this.e.hS)return; // ブラックホールに吸い込まれている間は、動かない・攻撃しない
     const e=this.e,h=this.h,st=!!h&&h.st==='stuck'&&h.tg===e;
     if(e.type==='boss'){if(e.limp>0)e.limp=Math.max(0,e.limp-STEP);else e.grip=Math.max(0,(e.grip||0)-GRIP_DECAY*STEP);} // 本体の連打ゲージは時間で戻る
@@ -4981,6 +4984,19 @@ skipStage(){ // テストモード用：今のステージの敵を倒したこ�
     }
   }
   /* --- 強化の結晶：敵と同じように漂い、壁に当たると貝のシールドに銛が弾かれた時と同じ音。敵が全員いなくなると、狙えて銛が刺さるようになり、自機に当てると強化の選択画面へ --- */
+  smCry(){ // 宇宙のボスの窓から出てきた強化の結晶（敵が残っていても取れる）のうち、自機に一番近いもの
+    const p=at(this.s);let t=null,bd=1e9;
+    for(const pc of this.pieces)if(pc.crystal&&pc.sm&&!pc.dead){const d=Math.hypot(pc.x-p.x,pc.y-p.y);if(d<bd){bd=d;t=pc;}}
+    return t;
+  }
+  aimTarget(){ // 狙う対象：窓から出てきた結晶も、コアなどの敵と同じ扱いで、自機に一番近いものを狙う
+    const co=this.es.find(x=>x.core&&!x.dead);if(co)return co; // コアがある間は、コアだけを狙う（結晶・ほかの敵は狙わない）
+    const c=this.smCry(),e=this.e;
+    if(!c)return e||this.cryAim();
+    if(!e)return c;
+    const p=at(this.s);
+    return Math.hypot(c.x-p.x,c.y-p.y)<Math.hypot(e.x-p.x,e.y-p.y)?c:e;
+  }
   cryAim(){ // 狙える結晶（敵が全員いない時だけ）
     if(this.es.length)return null;
     for(const pc of this.pieces)if(pc.crystal&&!pc.dead)return pc;
@@ -5645,6 +5661,7 @@ const w=Math.max(2,w0*LASER_THICK*gr*kb),a=Math.min(1,al*(1+4*fl))*fa;gl.lineSty
   }
   drawIce(g,e){ // 氷のボスの結晶（雪の花）とビーム（世界の座標）
     const ib=e.ib,cr=e.cr,pc={c0:0x8fc4e8,c2:0xf2fbff};
+    if(e.hIn)return; // ブラックホールの中に入った間は、結晶も見えない
     if(ib){
       const c=Math.cos(ib.ang),s=Math.sin(ib.ang),fx=ib.ox+c*ICE_FAR,fy=ib.oy+s*ICE_FAR;
       if(ib.ph===0){ // 予告：細い線（固定されたら点滅）
@@ -5977,7 +5994,7 @@ g.lineStyle(2,sh.c,al);g.lineBetween(ax,ay,bx,by);}
     }
     if(this.gone)return; // 「終了」で爆発した後は、自機（照準線・銛・本体・砲身・シールド）を描かない
     // 照準線
-    const aimT=e||(!h?this.cryAim():null);
+    const aimT=this.aimTarget();
     if(aimT&&!h){
       const ux=Math.cos(q.psi),uy=Math.sin(q.psi),dist=Math.hypot(aimT.x-q.pvx,aimT.y-q.pvy);
       g.lineStyle(2,aimT.crystal?0x7fe9ff:0xffb347,0.28);
